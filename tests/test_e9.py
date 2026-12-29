@@ -164,3 +164,32 @@ def test_e9_s8_ac1_fail_sale_1(home_copy):
 
 def test_e9_s8_ac2_pass_sale_0(home_copy):
     assert juez.main(["--home", str(home_copy.home), "--quick", "--only", "V2", "V3", "V5"]) == 0
+
+
+def test_e9_s3_iceberg_ids_are_not_pans(tmp_path):
+    """Iceberg snapshot ids and epoch-ms timestamps are structural ints; a PAN in a string still counts."""
+    import random
+
+    from cardplat.synth.pan import luhn_ok, make_pan
+
+    snap = next(n for n in range(7351442580756399280, 7351442580756399300) if luhn_ok(str(n)))
+    paths = get_paths(tmp_path).ensure()
+    meta = paths.lake / "iceberg/t/metadata/00001-x.metadata.json"
+    meta.parent.mkdir(parents=True)
+    doc = {
+        "current-snapshot-id": snap,
+        "snapshots": [
+            {
+                "snapshot-id": snap,
+                "timestamp-ms": 1798556106961,
+                "manifest-list": f"file:///x/metadata/snap-{snap}-0-ab.avro",
+            }
+        ],
+    }
+    meta.write_text(json.dumps(doc))
+    (paths.runs / "ev.json").write_text(json.dumps({"snapshots": [{"snapshot_id": snap}]}))
+    assert K.v3_security(paths).status == "PASS"
+
+    doc["properties"] = {"note": make_pan(random.Random(3))}
+    meta.write_text(json.dumps(doc))
+    assert K.v3_security(paths).status == "FAIL"

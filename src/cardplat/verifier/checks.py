@@ -239,6 +239,33 @@ def v2_money(paths: Paths) -> Check:
 
 
 # ---------------------------------------------------------------------- V3 seguridad del dato
+# Structural integers that are not data: Iceberg snapshot ids (random 63-bit) and epoch-ms timestamps (13 digits).
+# Each one passes Luhn with ~10% probability, so scanning them makes V3 flaky.
+STRUCTURAL_INT_KEY_RE = re.compile(r"(^|[-_])(snapshot[-_]id|ms)$")
+# Iceberg manifest-list paths embed the snapshot id: .../snap-<id>-<attempt>-<uuid>.avro
+ICEBERG_SNAP_PATH_RE = re.compile(r"snap-\d+-")
+
+
+def _strip_structural_ints(node, key: str = ""):
+    if isinstance(node, dict):
+        return {k: _strip_structural_ints(v, k) for k, v in node.items()}
+    if isinstance(node, list):
+        return [_strip_structural_ints(v, key) for v in node]
+    if isinstance(node, int) and not isinstance(node, bool) and STRUCTURAL_INT_KEY_RE.search(key):
+        return None
+    if isinstance(node, str):
+        return ICEBERG_SNAP_PATH_RE.sub("snap-", node)
+    return node
+
+
+def _json_text(raw: str) -> str:
+    """JSON as text for the scanner, without structural ids/timestamps. Not JSON: the raw text."""
+    try:
+        return json.dumps(_strip_structural_ints(json.loads(raw)), ensure_ascii=False)
+    except ValueError:
+        return raw
+
+
 def _texts(path: Path):
     if path.suffix == ".parquet":
         import pyarrow.parquet as pq
@@ -253,7 +280,12 @@ def _texts(path: Path):
             rows = con.execute(f"select * from {tbl}").fetchall()
             yield f"{path}:{tbl}", "\n".join(" ".join(str(v) for v in r) for r in rows)
         con.close()
-    elif path.suffix in (".json", ".jsonl", ".csv", ".md", ".log", ".txt", ".yaml", ".yml"):
+    elif path.suffix == ".json":
+        yield str(path), _json_text(path.read_text(errors="ignore"))
+    elif path.suffix == ".jsonl":
+        lines = path.read_text(errors="ignore").splitlines()
+        yield str(path), "\n".join(_json_text(line) for line in lines)
+    elif path.suffix in (".csv", ".md", ".log", ".txt", ".yaml", ".yml"):
         yield str(path), path.read_text(errors="ignore")
 
 
