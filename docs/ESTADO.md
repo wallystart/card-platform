@@ -61,9 +61,9 @@ de E2-S8).
   `fx_tolerance_edge` 0,510, 0 matches equivocados de 38.640 (antes: 82). A esa escala `usdc_missing` da recall 0,5:
   un lote liquidado el último día todavía está dentro de la tolerancia de confirmación (ver `docs/BLOQUEOS.md`).
 
-V2 cierra la plata en 35 (moneda, día), 72 días de presentaciones y 72 lotes; 0 PAN/PII en 3.707 objetos escaneados;
-reproducible por hash en 29 tablas; 158 tareas de agentes con evidencia verificada. 128 tests (124 AC de 55 specs);
-Juez en PASS en los 8 chequeos (`runs/verify/latest.md`). `make demo` completo: 240 s.
+V2 cierra la plata en 35 (moneda, día), 72 días de presentaciones y 72 lotes; 0 PAN/PII en 3.821 objetos escaneados;
+reproducible por hash en 29 tablas; 160 tareas de agentes con evidencia verificada. 132 tests (127 AC de 56 specs);
+Juez en PASS en los 8 chequeos (`runs/verify/latest.md`). `make demo` completo: 250 s.
 
 ## Qué no está hecho
 - **Iceberg** (E3-S4) cubre solo `bronze.presentments` (un snapshot por día, time travel probado); el pipeline
