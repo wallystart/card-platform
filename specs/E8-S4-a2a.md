@@ -1,11 +1,11 @@
-# E8-S4 Comunicación A2A-lite
+# E8-S4 Comunicación agente a agente (A2A-lite)
 
 ## Por qué
-Los agentes no se llaman directo: así se pueden reemplazar, auditar y escalar.
+Los agentes no se llaman directo: así cada agente se puede reemplazar, auditar y escalar.
 
 ## Qué
-- Publican y toman tareas del ledger; se descubren por Agent Card (tabla `agents`). Mensajes JSON con `from`,
-  `to|role`, `task_id`, `payload`.
+- Los agentes publican y toman tareas del ledger y se descubren por Agent Card (tabla `agents`).
+- Mensajes JSON con `from`, `to|role`, `task_id` y `payload`.
 
 ## Criterios
 - **AC-1** Dada una tarea publicada para un rol, cuando leo `messages`, entonces hay un mensaje con from, to, role,

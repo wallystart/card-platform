@@ -4,7 +4,7 @@
 "Dijo que hizo y no hay evidencia" es el modo de falla típico de un agente.
 
 ## Qué
-- Para cada tarea `done` del ledger, verifica sus artefactos (archivo + hash, filas, commit, test, excepción).
+- Para cada tarea `done` del ledger, V6 verifica sus artefactos: archivo y hash, filas, commit, test o excepción.
 
 ## Criterios
 - **AC-1** Dada una tarea `done` sin artefactos o con un archivo inexistente, cuando corre V6, entonces FAIL y la lista.

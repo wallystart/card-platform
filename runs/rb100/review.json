@@ -745,7 +745,15 @@
    "fix": "\"Si dos ejecuciones con la misma semilla dan resultados distintos\""
   }
  ],
- "E9-S5-calidad.md": [],
+ "E9-S5-calidad.md": [
+  {
+   "line": "13",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"match\" (TERMS: emparejamiento). Agregado al reescribir: faltaba en la primera pasada",
+   "fix": "\"emparejamiento\""
+  }
+ ],
  "E9-S6-afirmaciones.md": [],
  "E9-S7-gobierno.md": [
   {
@@ -763,6 +771,14 @@
    "fix": "\"activo del catálogo en gold sin dueño\""
   }
  ],
- "E9-S8-reporte.md": [],
+ "E9-S8-reporte.md": [
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"corrida\" (TERMS: ejecución). Agregado al reescribir: faltaba en la primera pasada",
+   "fix": "\"ejecución\""
+  }
+ ],
  "TEMPLATE.md": []
 }

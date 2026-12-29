@@ -1,6 +1,7 @@
 # RB-100 paso 2 — modo `review` sobre `specs/`
 
 Perfil `docs`, idioma de la prosa: español. Términos: `TERMS.md`. Un hallazgo `meaning` pasa la prueba de los dos lectores (la columna Problem da las dos lecturas); el resto es `style`.
+Nota: los hallazgos de `E9-S5` y `E9-S8` aparecieron en el paso 3; la primera pasada del paso 2 los había omitido.
 
 ## `E0-S1-esqueleto.md`
 
@@ -458,9 +459,11 @@ Sin hallazgos.
 
 ## `E9-S5-calidad.md`
 
-Sin hallazgos.
+| Line | Rule | Impact | Problem | Fix |
+|---|---|---|---|---|
+| 13 | W2 | style | "match" (TERMS: emparejamiento). Agregado al reescribir: faltaba en la primera pasada | "emparejamiento" |
 
-0 meaning findings, 0 style findings.
+0 meaning findings, 1 style findings.
 
 ## `E9-S6-afirmaciones.md`
 
@@ -479,9 +482,11 @@ Sin hallazgos.
 
 ## `E9-S8-reporte.md`
 
-Sin hallazgos.
+| Line | Rule | Impact | Problem | Fix |
+|---|---|---|---|---|
+| 4 | W2 | style | "corrida" (TERMS: ejecución). Agregado al reescribir: faltaba en la primera pasada | "ejecución" |
 
-0 meaning findings, 0 style findings.
+0 meaning findings, 1 style findings.
 
 ## `TEMPLATE.md`
 
@@ -491,7 +496,7 @@ Sin hallazgos.
 
 ## Total
 
-57 specs revisadas. 16 meaning findings, 78 style findings.
+57 specs revisadas. 16 meaning findings, 80 style findings.
 
 | Rule | meaning | style |
 |---|---|---|
@@ -501,7 +506,7 @@ Sin hallazgos.
 | S4 | 0 | 2 |
 | T3 | 1 | 0 |
 | W1 | 3 | 6 |
-| W2 | 0 | 27 |
+| W2 | 0 | 29 |
 | W4 | 7 | 7 |
 | W5 | 0 | 4 |
 | W6 | 5 | 2 |

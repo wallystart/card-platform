@@ -60,3 +60,4 @@ Una línea por decisión: fecha · decisión · por qué.
 - 2026-12-29 · RB-100: "día de negocio" y no "fecha de negocio" · el código usa `day`; "día" solo puede ser el día calendario de la ejecución.
 - 2026-12-29 · RB-100: "activo" siempre calificado ("cliente activo" o "activo del catálogo"); "token" siempre calificado (de tarjeta, de acceso, del modelo); "bloqueo" siempre calificado (de tarjeta, conflicto `block`, agente bloqueado) · cada palabra sola tenía dos o tres significados en las specs.
 - 2026-12-29 · RB-100: "playbook" queda como término del proyecto aunque no está en la lista de préstamos · es el nombre del concepto en todo el repo y en el código (`MarketPlaybook`, `ClientPlaybook`).
+- 2026-12-29 · RB-100 paso 3: E10-S1 dice que `make gilbert-cron-on` instala el cron, no `make gilbert-deploy` · desde E10-S2 `gilbert-deploy` ya no lo instala; el requisito (hay una ejecución programada por cron) no cambia.

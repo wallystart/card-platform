@@ -1,11 +1,11 @@
 # E4-S2 FX e inflación
 
 ## Por qué
-En AR comparar meses en pesos nominales engaña: hay que ver nominal vs real y USD.
+En AR, comparar meses en pesos nominales engaña. El tablero muestra nominal, real y USD.
 
 ## Qué
-- `dim_fx_inflation` (tasa oficial/paralela, brecha, índice, deflactor); montos en USD y en moneda local real.
-- `rpt_ar_nominal_vs_real` por día y mes.
+- `dim_fx_inflation`: tasa oficial y paralela, brecha, índice y deflactor. Montos en USD y en moneda local real.
+- `rpt_ar_nominal_vs_real` por día y por mes.
 
 ## Criterios
 - **AC-1** Dado el reporte de AR, cuando lo leo, entonces muestra nominal, real y USD por día y por mes, y el real es
