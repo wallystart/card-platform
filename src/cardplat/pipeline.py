@@ -1,4 +1,4 @@
-"""Orquestación determinista de etapas (sin agentes). Los agentes (E8) llaman a estas mismas herramientas."""
+"""Deterministic orchestration of stages (no agents). The agents (E8) call these same tools."""
 
 from __future__ import annotations
 
@@ -33,13 +33,13 @@ def generate(m, paths, args):
     from cardplat.core.paths import get_paths
     from cardplat.synth.generator import generate as gen
 
-    # las acciones de operadores (consola/API) son entradas externas: sobreviven a la regeneración
+    # operator actions (console/API) are external inputs: they survive regeneration
     ops_src = get_paths(args.ops_inputs) if getattr(args, "ops_inputs", None) else paths
     ops_files = {
         f.relative_to(ops_src.lake): f.read_bytes()
         for f in (ops_src.landing / "internal" / "events").glob("date=*/region=*/console.jsonl")
     }
-    for sub in ("landing", "_truth"):  # regenerar desde cero es parte de la reproducibilidad
+    for sub in ("landing", "_truth"):  # regenerating from scratch is part of reproducibility
         shutil.rmtree(paths.lake / sub, ignore_errors=True)
     counts = gen(
         paths.lake,
@@ -88,7 +88,7 @@ def reconcile(m, paths, args):
     from cardplat.ingest.bronze import landing_days
     from cardplat.recon.engine import reconcile as rec
 
-    # corte = último día del horizonte: igual que la corrida diaria incremental (V4 compara ambas)
+    # cut-off = last day of the horizon: same as the incremental daily run (V4 compares both)
     return rec(paths, landing_days(paths)[-1], paths.runs / m.run_id)
 
 

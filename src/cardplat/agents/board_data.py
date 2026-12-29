@@ -1,4 +1,4 @@
-"""Datos del tablero de agentes y del panel de ROI (E11-S1/S2). Todo sale de logs: ledger + recon. Sin "horas ahorradas"."""
+"""Data for the agent board and the ROI panel (E11-S1/S2). Everything comes from logs: ledger + recon. No "hours saved"."""
 
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ def pending_human(paths: Paths) -> list[dict]:
     return rows
 
 
-# ---------------------------------------------------------------------- E11-S2 ROI medido por logs
+# ---------------------------------------------------------------------- E11-S2 ROI measured from logs
 def roi(paths: Paths) -> dict:
     led = Ledger(paths.state / "agents.db")
     db = led.db
@@ -150,7 +150,7 @@ def roi(paths: Paths) -> dict:
         resolved_n = duckdb.sql(
             f"select count(*) from read_parquet('{exc_p}') where resolution='RESOLVED_LATE_ARRIVAL'"
         ).fetchall()[0][0]
-        # desde que se abrió MISSING (auth + 4 d) hasta que llegó la presentación tardía
+        # from the moment MISSING opened (auth + 4 d) to the arrival of the late presentment
         lags = duckdb.sql(f"""select avg(cast(json_extract_string(evidence,'$.lag_dias') as int) - 4)
                               from read_parquet('{exc_p}') where resolution='RESOLVED_LATE_ARRIVAL'""").fetchall()[
             0
@@ -185,7 +185,7 @@ def roi(paths: Paths) -> dict:
 
 
 def before_after(paths: Paths) -> list[dict]:
-    """Misma data: qué entrega la corrida 'solo reglas' (pipeline determinista) vs 'con agentes'. Solo conteos de logs."""
+    """Same data: what the 'rules only' run (deterministic pipeline) delivers vs 'with agents'. Log counts only."""
     exc_p = paths.lake / "recon" / "recon_exceptions.parquet"
     n_exc = (
         duckdb.sql(f"select count(*) from read_parquet('{exc_p}')").fetchall()[0][0] if exc_p.exists() else 0

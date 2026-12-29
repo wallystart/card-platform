@@ -1,6 +1,6 @@
-"""Plataforma como producto (E10-S3): un manifiesto declarativo `domains/<dominio>.yaml` provisiona el dominio:
-carpetas del lake, esqueleto dbt con tests mínimos, entrada de catálogo con owner y su tarea en el DAG de
-Airflow de la plataforma (E10-S2), que se genera desde todos los manifiestos."""
+"""Platform as a product (E10-S3): a declarative manifest `domains/<domain>.yaml` provisions the domain:
+lake folders, a dbt skeleton with minimal tests, a catalog entry with an owner and its task in the platform's Airflow
+DAG (E10-S2), which is generated from every manifest."""
 
 from __future__ import annotations
 

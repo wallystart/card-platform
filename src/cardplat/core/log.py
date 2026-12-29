@@ -1,4 +1,4 @@
-"""Logs JSON estructurados (una línea por evento)."""
+"""Structured JSON logs (one line per event)."""
 
 from __future__ import annotations
 

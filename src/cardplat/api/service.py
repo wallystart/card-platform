@@ -1,5 +1,5 @@
-"""Capa de servicio de operaciones (la usan la API y la consola). Lee silver/recon; escribe auditoría en
-state/ops.db y devuelve las acciones al pipeline como ops_event (contrato v1) en landing."""
+"""Operations service layer (used by the API and the console). Reads silver/recon; writes the audit trail to
+state/ops.db and returns the actions to the pipeline as ops_event (contract v1) in landing."""
 
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ class OpsService:
             ]
         card = rows[0]
         ov = self.db.execute("select * from card_overrides where card_id=?", (card_id,)).fetchone()
-        if ov:  # acción de operaciones posterior a la última corrida: la API la refleja ya
+        if ov:  # operations action after the last run: the API shows it right away
             card["status"], card["block_reason"] = (
                 ov["status"],
                 ov["reason"] if ov["status"] == "blocked" else None,
@@ -171,7 +171,7 @@ class OpsService:
 
     # ---------------------------------------------------------------- escritura (auditada)
     def business_date(self) -> str:
-        """Próximo día de negocio que procesará el pipeline (o el último del horizonte si ya se procesó todo)."""
+        """Next business day the pipeline will process (or the last one of the horizon if everything was processed)."""
         cfg = json.loads((self.paths.landing / "reference" / "synth_config.json").read_text())
         end = date.fromisoformat(cfg["start"]) + timedelta(days=cfg["horizon"] - 1)
         wm_p = self.paths.state / "ingest_watermark.json"
@@ -261,7 +261,7 @@ class OpsService:
         return [dict(r) for r in self.db.execute(sql + " order by ts desc", args).fetchall()]
 
     def overrides_absorbed(self) -> int:
-        """Tras una corrida, si silver ya refleja el override, se elimina (la fuente vuelve a ser silver)."""
+        """After a run, if silver already shows the override, the override is deleted (the source is silver again)."""
         n = 0
         for r in self.db.execute("select card_id, status from card_overrides").fetchall():
             s = _rows(f"select status from {self._silver('cards')} where card_id = ?", [r["card_id"]])

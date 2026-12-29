@@ -1,4 +1,4 @@
-"""Próximo día de negocio a procesar (para la corrida programada). Imprime la fecha o 'DONE' si terminó el horizonte."""
+"""Next business day to process (for the scheduled run). Prints the date, or 'DONE' when the horizon is over."""
 
 from __future__ import annotations
 

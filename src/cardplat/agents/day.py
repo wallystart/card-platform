@@ -1,7 +1,8 @@
-"""make day DAY=...: corrida diaria agéntica (E8-S6).
+"""make day DAY=...: daily agentic run (E8-S6).
 
-Atlas planifica → Aduana → Forja (ingesta + dbt) → Lupa → Balanza → Mapa → Brújula → Juez.
-Si Juez da FAIL, Atlas re-planifica (re-ejecuta lo que falló, máx. 2 vueltas) y si sigue, escala a pendiente_humano.
+Atlas plans → Aduana → Forja (ingest + dbt) → Lupa → Balanza → Mapa → Brújula → Juez.
+If the Juez says FAIL, Atlas re-plans (re-runs what failed, at most 2 rounds); if it still fails, it escalates to
+pendiente_humano.
 """
 
 from __future__ import annotations
@@ -52,7 +53,7 @@ class Atlas:
             self.agents[role].step()
             statuses[f"{role}:{kind}"] = self.ledger.task(tid)["status"]
             if statuses[f"{role}:{kind}"] == "failed" and kind in ("ingest", "dbt_silver"):
-                break  # sin datos base no tiene sentido seguir
+                break  # without the base data there is no point in going on
         return statuses
 
     def run_day(self, day: str, first: bool = False, full: bool = False) -> dict:
@@ -159,7 +160,7 @@ def main(argv=None) -> int:
         days = [a.day]
     elif a.start:
         days = daterange(a.start, a.days)
-    else:  # horizonte completo: días de negocio + cola de archivos de la red
+    else:  # full horizon: business days + tail of network files
         from cardplat.ingest.bronze import landing_days
 
         days = landing_days(paths)

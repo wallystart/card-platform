@@ -1,6 +1,6 @@
-"""Servidor MCP mínimo (stdio, JSON-RPC 2.0) sobre el catálogo propio (E7-S4). Tres herramientas:
-buscar_activo, impacto_de_cambio, definicion_de_metrica. Lo usan Mapa y Brújula (y cualquier cliente MCP).
-Config de ejemplo en .mcp.json. OpenMetadata 2.1 trae su propio MCP en /mcp (ver docs/GILBERT.md)."""
+"""Minimal MCP server (stdio, JSON-RPC 2.0) over the own catalog (E7-S4). Three tools:
+buscar_activo, impacto_de_cambio, definicion_de_metrica. Mapa and Brújula use it (and any MCP client).
+Example config in .mcp.json. OpenMetadata 2.1 has its own MCP at /mcp (see docs/GILBERT.md)."""
 
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ class Server:
 
     def handle(self, msg: dict) -> dict | None:
         mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
-        if mid is None:  # notificación (p. ej. notifications/initialized)
+        if mid is None:  # notification (for example notifications/initialized)
             return None
         try:
             if method == "initialize":

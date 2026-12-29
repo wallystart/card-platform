@@ -1,4 +1,4 @@
-"""Entrada única: python -m cardplat.cli <comando>. El Makefile llama acá."""
+"""Single entry point: python -m cardplat.cli <command>. The Makefile calls it."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ DEFAULTS = {"seed": 42, "start": "2026-12-01", "days": 7, "users": 2000}
 
 
 def _pipeline(m: RunManifest, paths, args) -> None:
-    """Etapas del pipeline completo. Cada épica agrega la suya."""
+    """Stages of the full pipeline. Each epic adds its own."""
     from cardplat import pipeline
 
     pipeline.run_all(m, paths, args)
@@ -41,7 +41,7 @@ def cmd_run(args) -> int:
     try:
         _pipeline(m, paths, args)
         m.result = "ok" if m.result == "running" else m.result
-    except Exception as e:  # el manifiesto se escribe igual
+    except Exception as e:  # the manifest is written anyway
         m.result = "failed"
         m.extra["error"] = repr(e)
         log(logger, "run.failed", run_id=m.run_id, error=repr(e))

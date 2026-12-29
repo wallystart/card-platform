@@ -1,10 +1,10 @@
 # E2-S7 Inyección de anomalías con verdad etiquetada
 
 ## Por qué
-Sin verdad conocida no se puede medir si el conciliador encuentra lo que tiene que encontrar.
+Sin verdad conocida, el Juez no puede medir si el conciliador encuentra lo que tiene que encontrar.
 
 ## Qué
-- 12 tipos de anomalía con tasa configurable y mínimo garantizado por tipo; verdad en `lake/_truth/anomalies.parquet`.
+- 12 tipos de anomalía, con tasa configurable y un mínimo de 2 por tipo. La verdad va a `lake/_truth/anomalies.parquet`.
 
 ## Criterios
 - **AC-1** Dada la misma semilla, cuando genero dos veces, entonces los archivos son idénticos (hash).

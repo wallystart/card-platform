@@ -1,7 +1,7 @@
-"""Gateway único de modelos (como un AI-Gateway): TODA llamada a modelo pasa por acá y queda en `costs`.
+"""Single model gateway (like an AI gateway): EVERY model call goes through here and is recorded in `costs`.
 
-Si hay ANTHROPIC_API_KEY y el paquete `anthropic` (extra `llm`), usa Claude; si no, el fallback determinista que
-pasa el agente (costo 0, modelo "rules"). Precios para estimar costo: USD por millón de tokens.
+With ANTHROPIC_API_KEY and the `anthropic` package (extra `llm`) it uses Claude; otherwise, the deterministic fallback
+that the agent passes (cost 0, model "rules"). Prices to estimate cost: USD per million tokens.
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def complete(
     system: str = "",
     max_tokens: int = 1024,
 ) -> dict:
-    """Devuelve {"text", "model", "tokens_in", "tokens_out", "usd", "latency_ms"} y lo registra en el ledger."""
+    """Returns {"text", "model", "tokens_in", "tokens_out", "usd", "latency_ms"} and records it in the ledger."""
     t0 = time.perf_counter()
     if llm_enabled():
         import anthropic

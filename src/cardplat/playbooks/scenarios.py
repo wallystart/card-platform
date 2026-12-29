@@ -1,4 +1,4 @@
-"""Escenarios: cambian parámetros de mercado en el tiempo. Generan la serie diaria de FX e inflación (sintética)."""
+"""Scenarios: they change market parameters over time and generate the daily FX and inflation series (synthetic)."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ SCENARIOS = REPO / "scenarios"
 
 class Change(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    day: int  # offset desde la fecha de inicio (0 = primer día)
+    day: int  # offset from the start date (0 = first day)
     market: str
     set: dict = {}
     mul: dict = {}
@@ -73,7 +73,7 @@ def markets_at(markets: dict[str, MarketPlaybook], sc: Scenario, day: int) -> di
 def fx_and_inflation(
     markets: dict[str, MarketPlaybook], sc: Scenario, start: str, days: int, seed: int
 ) -> tuple[list[dict], list[dict]]:
-    """Serie diaria por moneda. Libre: caminata aleatoria. Controlado: crawling peg a la inflación + paralelo."""
+    """Daily series per currency. Free: random walk. Controlled: crawling peg to inflation + parallel rate."""
     rng = random.Random(f"fx-{seed}-{sc.name}")
     d0 = date.fromisoformat(start)
     fx_rows, infl_rows = [], []
@@ -90,9 +90,7 @@ def fx_and_inflation(
             base = fx.official_rate if fx.type == "controlled" and fx.official_rate else fx.usd_rate
             pfx = prev[cc].fx_regime
             pbase = pfx.official_rate if pfx.type == "controlled" and pfx.official_rate else pfx.usd_rate
-            if (
-                cc not in level or abs(base - pbase) > 1e-9
-            ):  # salto de parámetro (devaluación, cambio de régimen)
+            if cc not in level or abs(base - pbase) > 1e-9:  # parameter jump (devaluation, regime change)
                 level[cc] = base
             elif fx.type == "controlled":
                 level[cc] *= 1 + m.inflation_monthly_pct / 100 / 30
@@ -144,7 +142,7 @@ def fx_and_inflation(
 def scenario_diff(
     client: ClientPlaybook, markets: dict[str, MarketPlaybook], sc: Scenario, days: int
 ) -> dict:
-    """Re-resuelve en cada día con cambio y devuelve qué campos de qué programa cambiaron."""
+    """Resolves again on each day with a change and returns which fields of which program changed."""
     checkpoints = sorted({0, *[c.day for c in sc.changes if c.day < days]})
     snaps = {
         d: {k: r.config.model_dump() for k, r in resolve_all(client, markets_at(markets, sc, d)).items()}

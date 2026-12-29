@@ -1,12 +1,12 @@
-"""V5: precisión y recall del conciliador por tipo de anomalía contra lake/_truth (solo el verificador lee la verdad).
+"""V5: conciliator precision and recall per anomaly type against lake/_truth (only the Juez reads the truth).
 
-Por tipo de verdad t con excepción esperada E(t):
-- recall    = verdades de t que recibieron E(t) / verdades de t
-- precisión = aciertos / (aciertos + falsas alarmas de E(t)); una falsa alarma es una excepción E(t) sobre una entidad
-  que ninguna verdad explica. Si varios tipos esperan la misma E, la falsa alarma cuenta contra todos (conservador).
-Los 12 tipos de E2-S7 tienen umbral (AC-1 de E5-S4). Los ambiguos de E2-S8 se reportan con su número real y la
-matriz de confusión, sin umbral: la respuesta correcta es abstenerse y lo que se mide es cuánto se abstiene bien.
-Además, con `presentment_links.parquet`, cuenta los matches definitivos contra la autorización equivocada.
+Per truth type t with expected exception E(t):
+- recall    = truths of t that got E(t) / truths of t
+- precision = hits / (hits + false alarms of E(t)); a false alarm is an E(t) exception on an entity that no truth
+  explains. If several types expect the same E, a false alarm counts against all of them (conservative).
+The 12 types of E2-S7 have a threshold (AC-1 of E5-S4). The ambiguous types of E2-S8 are reported with their real
+number and the confusion matrix, without a threshold: the right answer is to abstain, and the number measures how well
+it abstains. With `presentment_links.parquet` it also counts definitive matches against the wrong authorization.
 """
 
 from __future__ import annotations
@@ -141,14 +141,14 @@ def score(paths: Paths) -> dict:
     }
 
 
-# Durante la semana una autorización con presentación tardía todavía no llegada es, correctamente, MISSING abierta.
+# During the week, an authorization whose late presentment has not arrived yet is, correctly, an open MISSING.
 DAILY_EQUIV = {"MISSING_PRESENTMENT": {"missing_presentment", "late_presentment"}}
 # ... and so is the authorization of a late_out_of_window presentment (its id is in the truth detail)
 DAILY_AUTHS_FROM_DETAIL = {"MISSING_PRESENTMENT": {"late_out_of_window"}}
 
 
 def score_precision_only(paths: Paths) -> dict:
-    """Chequeo diario: todo lo que el conciliador marca debe ser una anomalía real (el recall se mide al cierre)."""
+    """Daily check: everything the conciliator flags must be a real anomaly (recall is measured at the close)."""
     truth, exc = _load(paths)
     T, D, _, valid = _sets(truth, exc)
     lp = paths.truth / "presentment_links.parquet"

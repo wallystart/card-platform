@@ -1,5 +1,5 @@
-"""Auth simple tipo OAuth2 client-credentials: el cliente cambia id+secret por un bearer firmado con HMAC y vencimiento.
-Los clientes viven en state/api_clients.json (gitignored); el secreto se guarda hasheado."""
+"""Simple OAuth2 client-credentials style auth: the client trades id+secret for an HMAC-signed bearer with an expiry.
+Clients live in state/api_clients.json (gitignored); the secret is stored hashed."""
 
 from __future__ import annotations
 

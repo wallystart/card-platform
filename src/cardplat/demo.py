@@ -1,5 +1,5 @@
-"""make demo (E12-S1): desde cero → playbooks → datos → semana agéntica → dominio + catálogo → consola → Juez
-(PASS + un FAIL provocado) → API, consola y tableros levantados. Objetivo < 10 min en local, escala chica."""
+"""make demo (E12-S1): from scratch → playbooks → data → agentic week → domain + catalog → console → Juez
+(PASS + one FAIL on purpose) → API, console and dashboards up. Target < 10 min locally, small scale."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def sh(*args, check=True, env=None) -> subprocess.CompletedProcess:
 
 
 def backfill_build_log(paths) -> int:
-    """Registra en el ledger el trabajo de construcción (subagentes de Claude Code) a partir de los commits."""
+    """Records the build work (Claude Code subagents) in the ledger, from the commits."""
     log = subprocess.run(
         ["git", "log", "--reverse", "--format=%h|%s"], cwd=REPO, capture_output=True, text=True
     ).stdout
@@ -95,7 +95,7 @@ def backfill_build_log(paths) -> int:
 
 
 def provoke_fail(paths) -> dict:
-    """FAIL a propósito: en una copia, se borra una excepción de faltante de liquidación → V2 tiene que caer."""
+    """FAIL on purpose: in a copy, delete a settlement shortfall exception → V2 must fail."""
     import duckdb
     import pyarrow.parquet as pq
 

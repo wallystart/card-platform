@@ -1,8 +1,8 @@
-"""Conciliación de 3 vías (E5): autorización ↔ presentación de la red ↔ liquidación (fiat CSV / USDC on-chain).
+"""3-way reconciliation (E5): authorization ↔ network presentment ↔ settlement (fiat CSV / USDC on-chain).
 
-Función pura de Silver (+ bitácoras de ingesta) y de la fecha de corte `as_of`: re-correr da lo mismo.
-NO lee lake/_truth (regla dura 4). Ninguna acción monetaria automática: toda diferencia de plata queda como
-propuesta en `pendiente_humano` (regla dura 5).
+Pure function of silver (+ ingest logs) and of the cut-off date `as_of`: running it again gives the same result.
+It does NOT read the ground truth folder of the lake (hard rule 4). No automatic money action: every money
+difference stays as a proposal in `pendiente_humano` (hard rule 5).
 """
 
 from __future__ import annotations
@@ -21,10 +21,10 @@ import pyarrow.parquet as pq
 from cardplat.core.paths import Paths
 from cardplat.recon.state import TxnStateMachine
 
-EXPIRY_DAYS = 4  # sin presentación después de N días → EXPIRED_AUTH + MISSING_PRESENTMENT
+EXPIRY_DAYS = 4  # no presentment after N days → EXPIRED_AUTH + MISSING_PRESENTMENT
 NORMAL_MAX_LAG = 3
 USDC_CONFIRMATION_TOLERANCE_DAYS = 2
-TIP_TOLERANCE = {"5814": 0.20, "5812": 0.25, "4121": 0.20}  # % máximo de propina por MCC (política)
+TIP_TOLERANCE = {"5814": 0.20, "5812": 0.25, "4121": 0.20}  # maximum tip % per MCC (policy)
 HEURISTIC_WINDOW_DAYS = 10
 FX_TOLERANCE_MINOR = 1
 
@@ -127,7 +127,7 @@ class Reconciler:
         cfg = paths.landing / "reference" / "synth_config.json"
         if (
             as_of is None and cfg.exists()
-        ):  # corte por defecto: último día del horizonte de archivos (igual en batch y diario)
+        ):  # default cut-off: last day of the file horizon (same for batch and daily)
             c = json.loads(cfg.read_text())
             as_of = (date.fromisoformat(c["start"]) + timedelta(days=c["horizon"] - 1)).isoformat()
         if as_of is None:
@@ -216,7 +216,7 @@ class Reconciler:
             "as_of": self.as_of,
         }
 
-    # ------------------------------------------------------------------ E5-S2 auth ↔ presentación
+    # ------------------------------------------------------------------ E5-S2 auth ↔ presentment
     def match_presentments(self):
         """Two passes; the conciliator does not guess (E5-S6).
 
@@ -497,7 +497,7 @@ class Reconciler:
         )
         return "unexplained"
 
-    # ------------------------------------------------------------------ E5-S3 presentación ↔ liquidación
+    # ------------------------------------------------------------------ E5-S3 presentment ↔ settlement
     def reconcile_batches(self):
         A = _d(self.as_of)
         agg = {}
@@ -535,7 +535,7 @@ class Reconciler:
                 "reported_net_minor": None,
                 "rail": None,
                 "usdc_units": None,
-                "usdc_status": None,  # estado on-chain separado del estado del lote fiat/CSV
+                "usdc_status": None,  # on-chain status, separate from the fiat/CSV batch status
                 "status": "PENDING_SETTLEMENT",
             }
             settle_due = _d(b["presentment_date"]) + timedelta(days=1)
@@ -625,7 +625,7 @@ class Reconciler:
         self.batch_status = {r["batch_id"]: r["status"] for r in out}
         return out
 
-    # ------------------------------------------------------------------ estados por transacción
+    # ------------------------------------------------------------------ states per transaction
     def transaction_states(self):
         A = _d(self.as_of)
         open_exc_by_pres = defaultdict(list)
@@ -716,7 +716,7 @@ class Reconciler:
             )
         return out
 
-    # ------------------------------------------------------------------ otras fuentes de excepción
+    # ------------------------------------------------------------------ other exception sources
     def reversals_without_auth(self):
         for r in self.revs:
             if not r["has_auth"]:
@@ -732,7 +732,7 @@ class Reconciler:
                 )
 
     def ingest_exceptions(self):
-        """Duplicados entre regiones (bitácora de dedupe) y drift (DLQ): los detecta la ingesta."""
+        """Cross-region duplicates (dedupe log) and drift (DLQ): the ingest detects them."""
         A = self.as_of
         dd = self.paths.bronze / "_dedupe"
         files = [p for p in dd.glob("date=*/data.parquet") if p.parent.name.split("=")[1] <= A]
@@ -821,7 +821,7 @@ BATCH_SCHEMA = pa.schema(
 
 
 def write(paths: Paths, res: ReconResult) -> dict:
-    """Esquemas explícitos: un día sin liquidaciones no puede convertir columnas de dinero en tipo NULL."""
+    """Explicit schemas: a day without settlements must not turn money columns into type NULL."""
     out = paths.lake / "recon"
     out.mkdir(parents=True, exist_ok=True)
     for name, rows, schema in (

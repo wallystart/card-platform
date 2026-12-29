@@ -1,7 +1,7 @@
 # E9-S8 Reporte y gate
 
 ## Por qué
-El veredicto tiene que poder bloquear un merge o una corrida.
+El veredicto del Juez tiene que poder frenar un merge o una ejecución.
 
 ## Qué
 - `runs/verify/<ts>.md` + `.json` (+ `latest.*`); `make verify` sale ≠ 0 si FAIL.

@@ -1,7 +1,8 @@
-"""Token vault: PAN → token estable (HMAC-SHA256). Vive en state/vault.db, separado del lake.
+"""Token vault: PAN → stable token (HMAC-SHA256). It lives in state/vault.db, separate from the lake.
 
-La clave sale de $CARDPLAT_VAULT_KEY o de ~/.config/cardplat/vault.key (se crea si no existe). Nunca en el repo.
-El vault guarda token, BIN, últimos 4 y card_id; NO guarda el PAN (no hace falta detokenizar en este ejercicio).
+The key comes from $CARDPLAT_VAULT_KEY or ~/.config/cardplat/vault.key (created if missing). Never in the repo.
+The vault stores the token, BIN, last 4 and card_id; it does NOT store the PAN (this exercise needs no
+detokenization).
 """
 
 from __future__ import annotations

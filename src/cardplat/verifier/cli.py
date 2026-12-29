@@ -1,4 +1,4 @@
-"""make verify: corre todos los chequeos del Juez y escribe runs/verify/<ts>.md + .json. Exit ≠ 0 si FAIL."""
+"""make verify: runs every check of the Juez and writes runs/verify/<ts>.md + .json. Exit ≠ 0 on FAIL."""
 
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ def run_all(paths, quick: bool = False, only: list[str] | None = None) -> dict:
         ("V6", lambda: K.v6_agent_claims(paths)),
         ("G1", K.g1_programs),
         ("G2", lambda: K.g2_catalog(paths)),
+        ("G3", K.g3_terms),
     ]
     results = []
     for cid, fn in plan:
@@ -33,7 +34,7 @@ def run_all(paths, quick: bool = False, only: list[str] | None = None) -> dict:
             continue
         try:
             results.append(fn())
-        except Exception as e:  # un chequeo que explota es FAIL, no PASS
+        except Exception as e:  # a check that crashes is a FAIL, not a PASS
             results.append(K.Check(cid, cid, "FAIL", f"el chequeo falló: {e!r}"))
     verdict = "FAIL" if any(r.status == "FAIL" for r in results) else "PASS"
     return {

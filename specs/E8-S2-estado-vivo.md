@@ -1,11 +1,14 @@
 # E8-S2 Estado vivo de cada agente
 
 ## Por qué
-El tablero tiene que decir, con una regla explícita, si un agente está trabajando, durmiendo o caído.
+El tablero dice, con una regla explícita, si un agente está trabajando, durmiendo o caído.
 
 ## Qué
-- trabajando: latido < 60 s con tarea `running` · ocioso: latido reciente sin tarea · dormido: sin latido > 5 min con
-  agenda futura · bloqueado: tarea en `blocked`/`pendiente_humano` · caído: sin latido y con tarea `running` vieja.
+- trabajando: latido de menos de 60 s y una tarea `running`.
+- ocioso: latido de menos de 5 min y ninguna tarea `running`.
+- dormido: sin latido hace más de 5 min y con agenda futura.
+- bloqueado (agente bloqueado): una tarea en `blocked` o `pendiente_humano`.
+- caído: una tarea `running` con el último latido de 60 s o más.
 
 ## Criterios
 - **AC-1** Dados latidos y tareas controlados en el tiempo, cuando calculo el estado, entonces cada uno de los cinco

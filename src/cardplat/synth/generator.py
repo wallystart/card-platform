@@ -1,13 +1,13 @@
-"""Generador de datos sintéticos con ground truth (E2).
+"""Synthetic data generator with ground truth (E2).
 
-Todo sale de una semilla: mismos parámetros → mismos archivos byte a byte.
-Zonas de salida (como si llegaran de afuera):
-  lake/landing/internal/   eventos del autorizador y de la consola (JSONL por día y región)
-  lake/landing/network/    archivos "estilo red" (CSV): emisión de tarjetas (con PAN de prueba), presentaciones,
-                           liquidación neta por moneda. ÚNICA zona con PAN.
-  lake/landing/usdc/       ledger on-chain simulado de liquidación USDC (JSONL por día de bloque)
-  lake/landing/reference/  FX e inflación sintéticos, programas resueltos
-  lake/_truth/             anomalías inyectadas (el conciliador NO lee esta carpeta)
+Everything comes from a seed: same parameters → same files, byte for byte.
+Output zones (as if they arrived from outside):
+  lake/landing/internal/   authorizer and console events (JSONL per day and region)
+  lake/landing/network/    network-style files (CSV): card issuance (with test PANs), presentments,
+                           net settlement per currency. The ONLY zone with PANs.
+  lake/landing/usdc/       simulated on-chain ledger of USDC settlement (JSONL per block day)
+  lake/landing/reference/  synthetic FX and inflation, resolved programs
+  lake/_truth/             injected anomalies (the conciliator does NOT read this folder)
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from cardplat.synth.pan import make_pan
 
 REGIONS = ("us-east-1", "us-west-2")
 COUNTRY_MIX = {"AR": 0.30, "MX": 0.25, "BR": 0.20, "CO": 0.15, "CL": 0.05, "PE": 0.05}
-MCCS = {  # mcc: (descripción, mediana USD, admite propina)
+MCCS = {  # mcc: (description, USD median, allows tips)
     "5814": ("delivery / comida rápida", 14.0, True),
     "5812": ("restaurantes", 28.0, True),
     "4121": ("viajes / remis", 9.0, True),
@@ -46,9 +46,9 @@ MCCS = {  # mcc: (descripción, mediana USD, admite propina)
 TIP_MCCS = {k for k, v in MCCS.items() if v[2]}
 NORMAL_LAG = [(0, 0.30), (1, 0.45), (2, 0.18), (3, 0.07)]
 LATE_LAG = (5, 8)
-EXPIRY_DAYS = 4  # sin presentación después de N días → excepción (lo usa también el conciliador)
-TAIL_DAYS = 12  # días extra de archivos de red/USDC después del último día de autorizaciones
-MISSING_REF_RATE = 0.05  # presentaciones normales sin referencia: obligan a matching heurístico
+EXPIRY_DAYS = 4  # no presentment after N days → exception (the conciliator uses it too)
+TAIL_DAYS = 12  # extra days of network/USDC files after the last authorization day
+MISSING_REF_RATE = 0.05  # normal presentments without a reference: they force heuristic matching
 
 ANOMALY_TYPES = [
     "missing_presentment",
@@ -78,7 +78,7 @@ DEFAULT_RATES = {
     "cross_region_duplicate_event": 0.004,
     "schema_drift": 0.25,
 }
-MIN_PER_TYPE = 2  # garantiza que cada tipo aparezca aunque la escala sea chica (para medir recall)
+MIN_PER_TYPE = 2  # guarantees that each type appears even at a small scale (to measure recall)
 
 # Ambiguous cases (E2-S8): the data alone does not say which authorization a presentment belongs to, or the
 # difference sits on the edge of the FX tolerance. The truth keeps the real answer in `detail`.
@@ -109,8 +109,10 @@ class SynthConfig:
     scenario: str = "base"
     auths_per_user_day: float = 0.6
     rates: dict = field(default_factory=lambda: {**DEFAULT_RATES, **AMBIGUOUS_RATES})
-    drift_from_day: int = 2  # desde qué día un productor de ops_events publica el contrato v2 (incompatible)
-    wallet_v2_from_day: int = 3  # desde qué día auth_request trae v2 compatible (campo opcional wallet_type)
+    drift_from_day: int = 2  # day from which an ops_events producer publishes contract v2 (breaking)
+    wallet_v2_from_day: int = (
+        3  # day from which auth_request is v2, backward compatible (optional wallet_type)
+    )
 
     @property
     def horizon(self) -> int:
@@ -181,7 +183,7 @@ class Generator:
         )
 
     def _select(self, rng: random.Random, items: list, typ: str) -> set:
-        """Elige qué ítems reciben la anomalía `typ`: tasa configurable con mínimo garantizado."""
+        """Picks which items get the anomaly `typ`: configurable rate with a guaranteed minimum."""
         if not items:
             return set()
         k = max(MIN_PER_TYPE, math.ceil(len(items) * self.cfg.rates.get(typ, 0)))
@@ -225,7 +227,7 @@ class Generator:
                     }
                 )
                 mid += 1
-        for i in range(4):  # comercios del exterior en USD (compras cross-border)
+        for i in range(4):  # foreign merchants in USD (cross-border purchases)
             self.merchants.append(
                 {
                     "merchant_id": f"M{mid:05d}",
@@ -289,7 +291,7 @@ class Generator:
             pan = make_pan(rng)
             while (
                 pan in used_pans
-            ):  # a escala grande hay colisiones (paradoja del cumpleaños): PAN único por tarjeta
+            ):  # at a large scale there are collisions (birthday paradox): unique PAN per card
                 pan = make_pan(rng)
             used_pans.add(pan)
             self.pans[card["card_id"]] = pan
@@ -300,8 +302,8 @@ class Generator:
     def authorizations(self) -> None:
         rng = self.rng("auths")
         cfg = self.cfg
-        self.auths: list[dict] = []  # registro interno (no se escribe tal cual)
-        self.events: list[dict] = []  # eventos del autorizador
+        self.auths: list[dict] = []  # internal record (not written as is)
+        self.events: list[dict] = []  # authorizer events
         available = {a["account_id"]: a["credit_line_minor"] for a in self.accounts}
         for di in range(cfg.days):
             day = _d(cfg.start, di)
@@ -502,7 +504,7 @@ class Generator:
         }
         if (
             approved and m["mcc"] == "4121" and rng.random() < 0.25
-        ):  # viaje con espera: autorización incremental
+        ):  # ride with waiting time: incremental authorization
             add_txn = max(1, int(txn_minor * rng.uniform(0.05, 0.3)))
             add_bill, _ = convert_minor(
                 add_txn, txn_ccy, bill_ccy, self.rate(day, txn_ccy), self.rate(day, bill_ccy)
@@ -520,7 +522,7 @@ class Generator:
                     "schema_version": "v1",
                 }
             )
-        elif approved and rng.random() < 0.04:  # reversa total (cancelación del pedido)
+        elif approved and rng.random() < 0.04:  # full reversal (order cancelled)
             a["reversed"] = True
             available[acc] += bill_minor
             self.events.append(
@@ -538,7 +540,7 @@ class Generator:
             )
         return a
 
-    # ------------------------------------------------------------------ E2-S3 red: presentaciones y liquidación
+    # ------------------------------------------------------------------ E2-S3 network: presentments and settlement
     def network(self) -> None:
         rng = self.rng("network")
         cfg = self.cfg
@@ -577,7 +579,7 @@ class Generator:
                 )
             self.presentments.append(p)
 
-        # propinas: presentación mayor a la autorización, en MCC con propina
+        # tips: presentment above the authorization, in an MCC with tips
         tip_cands = [
             p
             for p in self.presentments
@@ -606,7 +608,7 @@ class Generator:
                 a["bill_ccy"],
             )
 
-        # FX: la red factura con la tasa del día de presentación en vez de la de autorización
+        # FX: the network bills with the presentment-day rate instead of the authorization-day rate
         fx_cands = []
         for p in self.presentments:
             a = p["_auth"]
@@ -638,7 +640,7 @@ class Generator:
 
         self._fx_edges()
 
-        # duplicadas: la red presenta dos veces lo mismo
+        # duplicates: the network presents the same thing twice
         dup_cands = [p for p in self.presentments if not p.get("_anomaly") and not p["_late"]]
         dups = []
         for j in sorted(self._select(self.rng("sel-dup"), dup_cands, "duplicate_presentment")):
@@ -647,7 +649,7 @@ class Generator:
             d["presentment_id"] = _uuid(rng)
             d["presentment_date"] = _d(
                 src["presentment_date"], 1
-            )  # la red re-presenta en el archivo siguiente
+            )  # the network presents again in the next file
             d["batch_id"] = f"B{d['presentment_date'].replace('-', '')}-{d['billing_currency']}"
             d["_anomaly"] = "duplicate_presentment"
             dups.append(d)
@@ -661,7 +663,7 @@ class Generator:
             )
         self.presentments += dups
 
-        # huérfanas: presentación sin autorización (referencia inexistente, comercio/monto al azar)
+        # orphans: presentment without an authorization (missing reference, random merchant/amount)
         n_orph = max(MIN_PER_TYPE, math.ceil(len(self.presentments) * cfg.rates["orphan_presentment"]))
         for _ in range(n_orph):
             card = rng.choice(self.cards)
@@ -839,7 +841,7 @@ class Generator:
 
     @staticmethod
     def _fee(bill_minor: int) -> int:
-        return int(round(bill_minor * 0.015))  # intercambio sintético 1,5%
+        return int(round(bill_minor * 0.015))  # synthetic interchange 1.5%
 
     def _presentment(self, rng, a, pday, txn_minor, bill_minor) -> dict:
         ref = a["approval_code"]
@@ -894,7 +896,7 @@ class Generator:
             self._truth("settlement_short", "batch", b["batch_id"], b["settlement_date"], cut, b["currency"])
         self.settlements = rows
 
-        # E2-S4: liquidación USDC on-chain de los lotes en USD
+        # E2-S4: on-chain USDC settlement of the USD batches
         usdc = [b for b in rows if b["rail"] == "usdc"]
         miss = self._select(self.rng("sel-usdc-miss"), usdc, "usdc_missing")
         diff = self._select(self.rng("sel-usdc-diff"), usdc, "usdc_amount_diff") - miss
@@ -912,7 +914,7 @@ class Generator:
                 self._truth(
                     "usdc_amount_diff", "batch", b["batch_id"], b["settlement_date"], delta // 10_000, "USD"
                 )
-            delay_days = 0 if rng.random() < 0.85 else rng.randint(1, 2)  # confirmación demorada
+            delay_days = 0 if rng.random() < 0.85 else rng.randint(1, 2)  # delayed confirmation
             block_ts = datetime.fromisoformat(b["settlement_date"]) + timedelta(
                 days=delay_days, hours=rng.randint(0, 23), minutes=rng.randint(0, 59)
             )
@@ -932,7 +934,7 @@ class Generator:
         self.counts["settlement_batches"] = len(rows)
         self.counts["usdc_transfers"] = len(self.usdc)
 
-    # ------------------------------------------------------------------ anomalías sobre eventos
+    # ------------------------------------------------------------------ anomalies on events
     def event_anomalies(self) -> None:
         rng = self.rng("event-anomalies")
         rev_count = sum(1 for e in self.events if e["event_type"] == "reversal")
@@ -957,7 +959,7 @@ class Generator:
             )
 
     def cross_region_dupes(self) -> None:
-        """Mismo event_id publicado desde las dos regiones (active-active)."""
+        """Same event_id published from both regions (active-active)."""
         rng = self.rng("xregion")
         idx = self._select(rng, self.events, "cross_region_duplicate_event")
         extra = []
@@ -980,7 +982,7 @@ class Generator:
     def ops_events(self) -> None:
         rng = self.rng("ops")
         cfg = self.cfg
-        self.ops = list(getattr(self, "collection_ops", []))  # bloqueos del motor de cobranza (E2-S5)
+        self.ops = list(getattr(self, "collection_ops", []))  # blocks from the collections engine (E2-S5)
         actors = [f"agente.ficticio.{i:02d}" for i in range(1, 9)] + ["ops-console"]
         blocked: dict[str, str] = {}
         for di in range(cfg.days):
@@ -1015,7 +1017,7 @@ class Generator:
                     **ev,
                 }
                 self.ops.append(e)
-        # schema drift: desde drift_from_day un productor publica v2 con `reason` renombrado a `block_reason`
+        # schema drift: from drift_from_day a producer publishes v2 with `reason` renamed to `block_reason`
         cands = [i for i, e in enumerate(self.ops) if e["event_ts"][:10] >= _d(cfg.start, cfg.drift_from_day)]
         k = max(MIN_PER_TYPE, math.ceil(len(cands) * cfg.rates["schema_drift"]))
         for i in sorted(rng.sample(cands, min(k, len(cands)))):
@@ -1029,7 +1031,7 @@ class Generator:
     # ------------------------------------------------------------------ escritura
     def write(self, lake: Path) -> dict:
         land = lake / "landing"
-        # internos: por día y región
+        # internal: per day and region
         by_part: dict[tuple, list] = {}
         for e in self.events:
             by_part.setdefault((e["event_ts"][:10], e["region"]), []).append(e)
@@ -1038,7 +1040,7 @@ class Generator:
             d.mkdir(parents=True, exist_ok=True)
             evs.sort(key=lambda e: (e["event_ts"], e["event_id"]))
             (d / "events.jsonl").write_text("".join(json.dumps(e, sort_keys=True) + "\n" for e in evs))
-        # entidades (snapshot del sistema de cuentas, sin PAN)
+        # entities (snapshot of the account system, no PAN)
         ent = land / "internal" / "entities"
         ent.mkdir(parents=True, exist_ok=True)
         for name, rows in (
@@ -1109,7 +1111,7 @@ class Generator:
             d = land / "usdc" / f"date={day}"
             d.mkdir(parents=True, exist_ok=True)
             (d / "transfers.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
-        # posiciones diarias del motor de crédito (E2-S5)
+        # daily positions of the credit engine (E2-S5)
         by_pos: dict[str, list] = {}
         for r in getattr(self, "positions", []):
             by_pos.setdefault(r["date"], []).append(r)

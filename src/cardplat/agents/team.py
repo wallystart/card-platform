@@ -1,4 +1,4 @@
-"""El equipo: ocho agentes con nombre y rol. Cada uno usa herramientas deterministas y el gateway para redactar."""
+"""The team: eight agents with a name and a role. Each one uses deterministic tools and the gateway to write."""
 
 from __future__ import annotations
 
@@ -233,7 +233,7 @@ class Mapa(Agent):
             build_catalog = None
         if build_catalog:
             cat = build_catalog(self.paths)
-            # evidencia inmutable: foto del catálogo del día (catalog.json se reescribe cada día y su hash cambia)
+            # immutable evidence: snapshot of the day's catalog (catalog.json is rewritten every day and its hash changes)
             snap = self.paths.state / "catalog" / "snapshots" / f"catalog_{payload.get('day', 'manual')}.json"
             snap.parent.mkdir(parents=True, exist_ok=True)
             snap.write_bytes((self.paths.state / "catalog" / "catalog.json").read_bytes())
@@ -305,9 +305,9 @@ class Brujula(Agent):
                 f"conciliado {c['reconciled_rate']:.3f})",
                 "",
             ]
-        except Exception:  # noqa: BLE001 — la métrica de confianza llega en E4-S4
+        except Exception:  # noqa: BLE001 — the confidence metric arrives in E4-S4
             pass
-        try:  # métricas del diccionario vía la herramienta MCP del catálogo (definicion_de_metrica)
+        try:  # dictionary metrics through the catalog MCP tool (definicion_de_metrica)
             from cardplat.catalog.mcp_server import Server
 
             mcp = Server(str(self.paths.home))
@@ -327,7 +327,7 @@ class Brujula(Agent):
                         else f"| {m['label']} | {v} | {m['confidence']:.3f} | {m['owner']} |"
                     )
             lines.append("")
-        except Exception as e:  # noqa: BLE001 — sin gold/catálogo todavía (primeros días)
+        except Exception as e:  # noqa: BLE001 — no gold/catalog yet (first days)
             self.ledger.event(self.name, "mcp.no_disponible", task_id, level="warn", error=repr(e))
         narrative = gateway.complete(
             self.ledger,

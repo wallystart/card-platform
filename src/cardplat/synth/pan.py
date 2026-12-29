@@ -1,4 +1,4 @@
-"""PAN de PRUEBA (BIN de test 400000). Solo existen en landing/network/; se tokenizan antes de bronze."""
+"""TEST PANs (test BIN 400000). They exist only in landing/network/ and are tokenized before bronze."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ import random
 import re
 
 TEST_BIN = "400000"
-# Formatos reales de PAN: 13-19 dígitos seguidos, grupos de 4 con un mismo separador (4-4-4-1..7) o Amex 4-6-5.
-# No matchea dentro de hashes hex, ni en la parte decimal de un float, ni fechas encadenadas (2026-12-04 2026-...).
+# Real PAN formats: 13-19 contiguous digits, groups of 4 with one separator (4-4-4-1..7), or Amex 4-6-5.
+# It does not match inside hex hashes, in the decimal part of a float, or in chained dates (2026-12-04 2026-...).
 PAN_RE = re.compile(
     r"(?<![0-9A-Za-z.])(?:\d{13,19}|\d{4}([ -])\d{4}\1\d{4}\1\d{1,7}|\d{4}([ -])\d{6}\2\d{5})(?![0-9A-Za-z])"
 )
@@ -43,9 +43,9 @@ UUID_RE = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{
 
 
 def find_pans(text: str) -> list[str]:
-    """Secuencias de 13-19 dígitos (con espacios/guiones opcionales) que pasan Luhn.
+    """Sequences of 13-19 digits (with optional spaces/dashes) that pass Luhn.
 
-    Antes se quitan los UUID: un UUID con grupos solo numéricos, unido por guiones, puede pasar Luhn por azar.
+    UUIDs are removed first: a UUID with numeric-only groups joined by dashes can pass Luhn by chance.
     """
     out = []
     text = UUID_RE.sub(" ", text)

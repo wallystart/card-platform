@@ -1,4 +1,4 @@
-"""Juez: chequeos independientes y de solo lectura. Cada uno devuelve PASS/FAIL/SKIP + evidencia. No arregla nada."""
+"""Juez: independent, read-only checks. Each one returns PASS/FAIL/SKIP + evidence. It fixes nothing."""
 
 from __future__ import annotations
 
@@ -96,7 +96,7 @@ def v1_spec_tests(
     return c
 
 
-# ---------------------------------------------------------------------- V2 conservación del dinero
+# ---------------------------------------------------------------------- V2 conservation of money
 def v2_money(paths: Paths) -> Check:
     c = Check("V2", "Conservación del dinero")
     S, R = paths.silver, paths.lake / "recon"
@@ -105,7 +105,7 @@ def v2_money(paths: Paths) -> Check:
         return c
     exc = f"read_parquet('{R}/recon_exceptions.parquet')"
     problems = []
-    # (0) regla dura 2: toda columna de dinero (*_minor / *_units) es entera en silver, gold y recon
+    # (0) hard rule 2: every money column (*_minor / *_units) is an integer in silver, gold and recon
     for p in [*S.glob("*.parquet"), *paths.gold.glob("*.parquet"), *R.glob("*.parquet")]:
         rel = duckdb.sql(f"select * from read_parquet('{p}') limit 0")
         for col, typ in zip(rel.columns, rel.types, strict=True):
@@ -113,7 +113,7 @@ def v2_money(paths: Paths) -> Check:
                 problems.append(
                     {"ecuacion": "0.dinero_entero", "tabla": p.name, "columna": col, "tipo": str(typ)}
                 )
-    # (A) lado autorización: aprobado − reversado = presentado + pendiente + vencido + ambiguo, por moneda y día
+    # (A) authorization side: approved − reversed = presented + pending + expired + ambiguous, per currency and day
     a = _rows(f"""
         with t as (select * from read_parquet('{R}/recon_transactions.parquet'))
         select billing_currency cur, auth_date d,
@@ -146,7 +146,7 @@ def v2_money(paths: Paths) -> Check:
                 "excepciones_missing": sum(exp.values()),
             }
         )
-    # (A') toda autorización ambigua es candidata de una excepción AMBIGUOUS abierta (espera a un humano)
+    # (A') every ambiguous authorization is a candidate of an open AMBIGUOUS exception (waits for a human)
     amb_auths = {
         r["a"]
         for r in _rows(
@@ -161,7 +161,7 @@ def v2_money(paths: Paths) -> Check:
         problems.append(
             {"ecuacion": "A.ambiguas_explicadas", "sin_excepcion": sorted(amb_auths - amb_cands)[:5]}
         )
-    # (B) presentado (red) = autorizado conciliado + diferencias explicadas + huérfanas + duplicadas + ambiguas
+    # (B) presented (network) = matched authorized + explained differences + orphans + duplicates + ambiguous
     b = _rows(f"""
         with p as (select * from read_parquet('{S}/presentments.parquet')),
         m as (select * from read_parquet('{R}/recon_matches.parquet')),
@@ -199,7 +199,7 @@ def v2_money(paths: Paths) -> Check:
                     "ambiguo_en_excepciones": r["exc_amb"],
                 }
             )
-    # (C) liquidado = presentado neto de fees − faltantes + excedentes (por lote)
+    # (C) settled = presented net of fees − shortfalls + surpluses (per batch)
     cb = _rows(f"""
         with bt as (select * from read_parquet('{R}/recon_batches.parquet')),
         e as (select batch_id, type, amount_at_risk_minor amt from {exc}
@@ -260,7 +260,7 @@ def v2_money(paths: Paths) -> Check:
     return c
 
 
-# ---------------------------------------------------------------------- V3 seguridad del dato
+# ---------------------------------------------------------------------- V3 data security
 # Structural integers that are not data: Iceberg snapshot ids (random 63-bit) and epoch-ms timestamps (13 digits).
 # Each one passes Luhn with ~10% probability, so scanning them makes V3 flaky.
 STRUCTURAL_INT_KEY_RE = re.compile(r"(^|[-_])(snapshot[-_]id|ms)$")
@@ -323,9 +323,9 @@ def v3_security(paths: Paths) -> Check:
                 continue
             rel = p.relative_to(paths.home).parts
             if rel[:3] == ("lake", "landing", "network"):
-                continue  # única zona con PAN de prueba (simula el perímetro PCI de la red)
+                continue  # the only zone with test PANs (simulates the network's PCI perimeter)
             if p.name == "vault.db":
-                continue  # el vault no guarda PAN, pero es el perímetro: se excluye a propósito
+                continue  # the vault stores no PAN, but it is the perimeter: excluded on purpose
             for where, text in _texts(p):
                 scanned += 1
                 pans = find_pans(text)
@@ -393,7 +393,7 @@ def v4_idempotency(paths: Paths) -> Check:
                 cfg.get("scenario", "base"),
                 "--run-id",
                 "juez-v4",
-                "--ops-inputs",  # acciones de operadores: entradas externas que también se reproducen
+                "--ops-inputs",  # operator actions: external inputs that are replayed too
                 str(paths.home),
             ],
             cwd=REPO,
@@ -411,7 +411,7 @@ def v4_idempotency(paths: Paths) -> Check:
     return c
 
 
-# ---------------------------------------------------------------------- V5 calidad del conciliador
+# ---------------------------------------------------------------------- V5 conciliator quality
 def v5_quality(paths: Paths) -> Check:
     from cardplat.verifier.v5_quality import score
 
@@ -438,7 +438,7 @@ def v5_quality(paths: Paths) -> Check:
     return c
 
 
-# ---------------------------------------------------------------------- V6 afirmaciones de agentes
+# ---------------------------------------------------------------------- V6 agent claims
 def _artifact_ok(a: dict, paths: Paths) -> tuple[bool, str]:
     kind, ref = a.get("kind"), a.get("ref", "")
     if kind == "file":
@@ -564,3 +564,69 @@ def g2_catalog(paths: Paths) -> Check:
 
 def to_dict(c: Check) -> dict:
     return asdict(c)
+
+
+# ---------------------------------------------------------------------- G3 terms (RB-100)
+NOT_QUALIFIER_RE = re.compile(r"\((?:solo|sola|en la prosa)\)")
+
+
+def _not_words(terms_path: Path) -> tuple[list[str], list[str]]:
+    """Words of the column "Not" of TERMS.md: (checkable as text, not checkable as text).
+
+    An entry with a qualifier, such as "token (solo)" or "anomalía (para lo que marca el conciliador)", forbids one use of
+    the word, not every use: a text search cannot tell them apart, so it is reported as not checkable. So is a word that
+    is the term of another concept."""
+    rows = [r for r in terms_path.read_text().splitlines() if r.startswith("|") and not r.startswith("|---")]
+    header = [c.strip() for c in rows[0].strip("|").split("|")]
+    col, es = header.index("Not"), header.index("es")
+    cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows[1:]]
+    terms = {re.sub(r"`", "", r[es]).lower() for r in cells}
+    words, unchecked = [], []
+    for r in cells:
+        for w in re.split(r",(?![^(]*\))", r[col]):
+            w = w.strip()
+            if not w or w == "—":
+                continue
+            plain = re.sub(r'^"([^"]+)"$', r"\1", w).lower()
+            if NOT_QUALIFIER_RE.search(w) or "(" in w or '"' in plain or " para " in f" {plain} ":
+                unchecked.append(w)  # qualified: forbids one use of the word, not every use
+            elif plain in terms:
+                unchecked.append(w)  # the word is the term of another concept
+            else:
+                words.append(plain)
+    return sorted(set(words)), sorted(set(unchecked))
+
+
+def _prose(text: str) -> str:
+    """Spec text without code blocks and inline code: identifiers are not prose."""
+    text = re.sub(r"```.*?```", " ", text, flags=re.S)
+    return re.sub(r"`[^`]*`", " ", text).lower()
+
+
+def g3_terms(terms_path: Path | None = None, specs_dir: Path | None = None) -> Check:
+    """Governance, not meaning: counts the specs that use a word of the column "Not" of TERMS.md. Never FAIL."""
+    c = Check("G3", "Términos (RB-100): specs con palabras de la columna Not de TERMS.md")
+    terms_path, specs_dir = terms_path or REPO / "TERMS.md", specs_dir or REPO / "specs"
+    if not terms_path.exists():
+        c.status, c.summary = "SKIP", "no hay TERMS.md"
+        return c
+    words, unchecked = _not_words(terms_path)
+    specs = sorted(specs_dir.glob("E*-S*-*.md"))
+    found = {}
+    for p in specs:
+        prose = _prose(p.read_text())
+        hits = sorted(w for w in words if re.search(rf"(?<!\w){re.escape(w)}(?!\w)", prose))
+        if hits:
+            found[p.name] = hits
+    c.evidence.update(
+        specs=len(specs),
+        specs_con_palabras_not=len(found),
+        detalle=found,
+        palabras_verificadas=len(words),
+        no_verificables_por_texto=unchecked,
+    )
+    c.summary = (
+        f"{len(found)} de {len(specs)} specs usan una palabra de la columna Not "
+        f"({len(words)} palabras verificadas, {len(unchecked)} no verificables por texto); informativo, nunca FAIL"
+    )
+    return c

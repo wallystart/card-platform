@@ -1,4 +1,4 @@
-"""make playbooks: resuelve QuickBite en cada país, escribe conflictos y diffs de escenarios."""
+"""make playbooks: resolves QuickBite in each country, writes the conflicts and the scenario diffs."""
 
 from __future__ import annotations
 

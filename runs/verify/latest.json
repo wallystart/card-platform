@@ -1,17 +1,17 @@
 {
   "verdict": "PASS",
-  "ts": "2026-12-29T16:35:28+00:00",
+  "ts": "2026-12-29T17:15:04+00:00",
   "checks": [
     {
       "id": "V1",
       "name": "Spec ↔ tests",
       "status": "PASS",
-      "summary": "127 AC de 56 specs con test; 132 tests en verde",
+      "summary": "128 AC de 56 specs con test; 133 tests en verde",
       "evidence": {
         "specs": 56,
-        "acceptance_criteria": 127,
+        "acceptance_criteria": 128,
         "sin_test": [],
-        "tests": 132,
+        "tests": 133,
         "failed": [],
         "pytest_rc": 0,
         "pytest_tail": [
@@ -35,9 +35,9 @@
       "id": "V3",
       "name": "Seguridad del dato (PAN/PII)",
       "status": "PASS",
-      "summary": "0 PAN/PII en 3821 objetos (lake fuera de la zona de red, runs, state, ledger)",
+      "summary": "0 PAN/PII en 3831 objetos (lake fuera de la zona de red, runs, state, ledger)",
       "evidence": {
-        "objetos_escaneados": 3821,
+        "objetos_escaneados": 3831,
         "hallazgos": []
       }
     },
@@ -403,6 +403,31 @@
       "evidence": {
         "activos_gold": 7,
         "faltantes": []
+      }
+    },
+    {
+      "id": "G3",
+      "name": "Términos (RB-100): specs con palabras de la columna Not de TERMS.md",
+      "status": "PASS",
+      "summary": "0 de 56 specs usan una palabra de la columna Not (36 palabras verificadas, 11 no verificables por texto); informativo, nunca FAIL",
+      "evidence": {
+        "specs": 56,
+        "specs_con_palabras_not": 0,
+        "detalle": {},
+        "palabras_verificadas": 36,
+        "no_verificables_por_texto": [
+          "\"se concilian\" para un vínculo",
+          "agente (solo)",
+          "anomalía (para lo que marca el conciliador)",
+          "bloqueo (solo)",
+          "diferencia (como nombre de la excepción)",
+          "día (solo)",
+          "excepción (para lo que inyecta el generador)",
+          "excepción (para un aviso)",
+          "owner (en la prosa)",
+          "token (solo)",
+          "verificación (sola)"
+        ]
       }
     }
   ]
