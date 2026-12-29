@@ -1,0 +1,768 @@
+{
+ "E0-S1-esqueleto.md": [
+  {
+   "line": "4",
+   "rule": "S4",
+   "impact": "style",
+   "problem": "\"Cualquiera ... tiene que poder levantar\": sujeto difuso y verbo \"levantar\" sin definir",
+   "fix": "\"Una persona o un agente instala y prueba el proyecto con un comando.\""
+  },
+  {
+   "line": "8",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "palabras en inglés fuera de la lista de préstamos: \"Ruff\", \"pytest\" sin backticks",
+   "fix": "Herramientas entre backticks: `ruff`, `pytest`"
+  }
+ ],
+ "E0-S2-manifiesto.md": [
+  {
+   "line": "4",
+   "rule": "ES2",
+   "impact": "style",
+   "problem": "\"no se puede probar\": se impersonal",
+   "fix": "\"nadie puede probar la reproducibilidad ni auditar una ejecución\""
+  },
+  {
+   "line": "1, 4, 7",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"corrida\" (TERMS: ejecución)",
+   "fix": "\"ejecución\""
+  },
+  {
+   "line": "16",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"Checkpoint/resume\"",
+   "fix": "\"Retomar una ejecución que quedó a medias\""
+  }
+ ],
+ "E0-S3-gilbert.md": [
+  {
+   "line": "10",
+   "rule": "W6",
+   "impact": "meaning",
+   "problem": "\"se saltea si Gilbert no está en la red\": el test también se saltea si corre en el propio Gilbert (E10-S2). Lector A espera exit 0 en Gilbert; lector B espera el salto",
+   "fix": "Pregunta abierta: la spec no dice qué pasa en Gilbert. No cambia el test"
+  },
+  {
+   "line": "4",
+   "rule": "S2",
+   "impact": "style",
+   "problem": "Descripción de 2 ideas con dos puntos",
+   "fix": "Dos oraciones"
+  },
+  {
+   "line": "16",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"Hardening\"",
+   "fix": "\"Endurecimiento del servidor\""
+  }
+ ],
+ "E1-S1-playbook-mercado.md": [
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"cepo\" sin definir; TERMS usa régimen de FX controlado",
+   "fix": "\"control cambiario (cepo)\""
+  },
+  {
+   "line": "8",
+   "rule": "W6",
+   "impact": "style",
+   "problem": "\"(+ CL y PE sin emisión local)\": el signo + no dice si son mercados validados por AC-2",
+   "fix": "\"También CL y PE, sin emisión local\""
+  },
+  {
+   "line": "7",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"YAML\", \"pydantic\" fuera de backticks",
+   "fix": "`pydantic`; YAML es nombre de formato"
+  }
+ ],
+ "E1-S2-playbook-cliente.md": [
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"hay que poder leerla y validarla\": ES2 y sujeto implícito",
+   "fix": "\"La plataforma lee y valida el playbook de cliente igual que un playbook de mercado.\""
+  },
+  {
+   "line": "7",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"pricing\"",
+   "fix": "\"precios (`pricing`)\""
+  },
+  {
+   "line": "12",
+   "rule": "ES2",
+   "impact": "style",
+   "problem": "\"no se aceptan campos sin esquema\"",
+   "fix": "\"el validador rechaza los campos que no están en el esquema\""
+  }
+ ],
+ "E1-S3-resolvedor.md": [
+  {
+   "line": "8",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"requiere humano\" (TERMS: espera la decisión de una persona); \"bloqueos\" sin calificar",
+   "fix": "\"conflicto `block`\"; \"espera la decisión de una persona\""
+  },
+  {
+   "line": "20",
+   "rule": "W1",
+   "impact": "meaning",
+   "problem": "\"Aprobación humana de bloqueos\": lector A entiende bloqueos de tarjeta; lector B, conflictos `block` de programa",
+   "fix": "\"Aprobación humana de los conflictos `block`\""
+  },
+  {
+   "line": "7",
+   "rule": "S2",
+   "impact": "style",
+   "problem": "Oración de 2 ideas con flechas y paréntesis",
+   "fix": "Dos oraciones"
+  }
+ ],
+ "E1-S4-escenarios.md": [
+  {
+   "line": "12",
+   "rule": "W4",
+   "impact": "meaning",
+   "problem": "\"los escenarios con cambios reales\": lector A incluye `inflation_spike`; lector B no. El test exige diferencias en los cuatro",
+   "fix": "\"los cuatro escenarios (`ar_cepo_on`, `ar_cepo_off`, `ar_devaluation_shock`, `inflation_spike`) tienen al menos una diferencia\""
+  },
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"cepo\"",
+   "fix": "\"control cambiario (cepo)\""
+  },
+  {
+   "line": "14",
+   "rule": "ES2",
+   "impact": "style",
+   "problem": "\"se escribe un diff\"",
+   "fix": "\"el resolvedor escribe un diff\""
+  }
+ ],
+ "E10-S1-corrida-programada.md": [
+  {
+   "line": "7",
+   "rule": "W6",
+   "impact": "meaning",
+   "problem": "\"`make gilbert-deploy` ... instala un cron\": desde E10-S2 lo instala `make gilbert-cron-on`. Lector A corre deploy y espera el cron; lector B no",
+   "fix": "\"`make gilbert-deploy` copia el código; `make gilbert-cron-on` instala el cron\""
+  },
+  {
+   "line": "14",
+   "rule": "W6",
+   "impact": "meaning",
+   "problem": "AC-2 \"está la corrida programada\": con el cron comentado (E10-S2) el test sigue pasando porque busca el texto de la línea. Lector A entiende activa; lector B, presente",
+   "fix": "Pregunta abierta: ¿AC-2 pide la línea activa o presente?"
+  },
+  {
+   "line": "1, 7",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"corrida\"",
+   "fix": "\"ejecución\""
+  }
+ ],
+ "E10-S2-airflow.md": [
+  {
+   "line": "5",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"fecha de negocio\" (TERMS: día de negocio); \"agente dueño\" correcto",
+   "fix": "\"día de negocio\""
+  }
+ ],
+ "E10-S3-manifiesto-dominio.md": [
+  {
+   "line": "7",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"owner\"",
+   "fix": "\"dueño\""
+  },
+  {
+   "line": "11",
+   "rule": "W6",
+   "impact": "style",
+   "problem": "AC-1 dice \"y DAG\"; desde E10-S2 es una tarea del DAG de la plataforma",
+   "fix": "\"y su tarea en el DAG de la plataforma\""
+  }
+ ],
+ "E11-S1-tablero-agentes.md": [
+  {
+   "line": "7",
+   "rule": "W4",
+   "impact": "meaning",
+   "problem": "\"completadas hoy/semana\": lector A cuenta la semana calendario; lector B, los últimos 7 días. El código usa los últimos 7 días",
+   "fix": "\"completadas hoy y en los últimos 7 días\""
+  }
+ ],
+ "E11-S2-roi.md": [],
+ "E11-S3-tablero-negocio.md": [
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"Negocio quiere\"",
+   "fix": "\"El equipo de negocio quiere\""
+  }
+ ],
+ "E2-S1-entidades.md": [
+  {
+   "line": "7",
+   "rule": "S2",
+   "impact": "style",
+   "problem": "Descripción de 32 palabras",
+   "fix": "Dos oraciones"
+  },
+  {
+   "line": "17",
+   "rule": "W4",
+   "impact": "style",
+   "problem": "\"durante la ventana\": la ventana no está nombrada, pero solo está en Fuera de alcance",
+   "fix": "\"durante el horizonte generado\""
+  }
+ ],
+ "E2-S2-autorizaciones.md": [
+  {
+   "line": "14",
+   "rule": "W6",
+   "impact": "meaning",
+   "problem": "\"las franjas 12-14 h y 20-22 h ... que 7-9 h\": lector A incluye la hora 14; lector B no. El test usa las horas 12 y 13, 20 y 21, 7 y 8",
+   "fix": "\"12:00 a 13:59 y 20:00 a 21:59 tienen más eventos que 07:00 a 08:59\""
+  },
+  {
+   "line": "4",
+   "rule": "W4",
+   "impact": "style",
+   "problem": "\"todo lo demás\"",
+   "fix": "\"la presentación y la liquidación\""
+  },
+  {
+   "line": "8",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"almuerzo/cena\" con barra",
+   "fix": "\"almuerzo y cena\""
+  }
+ ],
+ "E2-S3-archivos-red.md": [
+  {
+   "line": "7",
+   "rule": "W4",
+   "impact": "meaning",
+   "problem": "\"algunas tardías\": lector A espera unas pocas por día; lector B, una tasa. El generador usa 0.5% de las autorizaciones presentables, a 5-8 días",
+   "fix": "\"tardías: tasa `late_presentment` (0.5% por defecto), a 5-8 días\""
+  },
+  {
+   "line": "8",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"fees de intercambio\" (TERMS: comisión de intercambio)",
+   "fix": "\"comisión de intercambio\""
+  },
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"pata\"",
+   "fix": "\"fuente\""
+  }
+ ],
+ "E2-S4-usdc.md": [
+  {
+   "line": "8",
+   "rule": "W4",
+   "impact": "meaning",
+   "problem": "\"Algunas confirmaciones llegan 1-2 días tarde\": lector A espera unas pocas; lector B, una proporción. El generador demora 15% de las transferencias",
+   "fix": "\"15% de las confirmaciones llegan 1 o 2 días tarde\""
+  },
+  {
+   "line": "4",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"on-chain\", \"Global Card\"",
+   "fix": "\"en cadena (on-chain)\"; Global Card es nombre de producto"
+  },
+  {
+   "line": "7",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"Ledger mock\"",
+   "fix": "\"Ledger simulado\""
+  }
+ ],
+ "E2-S5-credito-cobranza.md": [
+  {
+   "line": "7",
+   "rule": "S2",
+   "impact": "style",
+   "problem": "Descripción de 31 palabras",
+   "fix": "Lista con viñetas"
+  }
+ ],
+ "E2-S6-ops-consola.md": [
+  {
+   "line": "4",
+   "rule": "ES2",
+   "impact": "style",
+   "problem": "\"tienen que llegar al lake\"",
+   "fix": "\"El pipeline los ingiere al lake\""
+  }
+ ],
+ "E2-S7-anomalias.md": [
+  {
+   "line": "7",
+   "rule": "W6",
+   "impact": "meaning",
+   "problem": "\"mínimo garantizado por tipo\": lector A pone 1; lector B, otro número. El generador garantiza 2 (`MIN_PER_TYPE`)",
+   "fix": "\"mínimo 2 por tipo\""
+  },
+  {
+   "line": "4",
+   "rule": "ES2",
+   "impact": "style",
+   "problem": "\"no se puede medir\"",
+   "fix": "\"el Juez no puede medir\""
+  }
+ ],
+ "E2-S8-anomalias-ambiguas.md": [
+  {
+   "line": "8-13",
+   "rule": "S2",
+   "impact": "style",
+   "problem": "Un viñeta de 70 palabras",
+   "fix": "Una viñeta por tipo"
+  },
+  {
+   "line": "19",
+   "rule": "W4",
+   "impact": "style",
+   "problem": "\"cuando miro la landing\"",
+   "fix": "\"cuando leo `lake/landing/`\""
+  }
+ ],
+ "E3-S1-contratos.md": [
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"dueño\" y \"owner\" en el mismo texto",
+   "fix": "\"dueño\" en la prosa, `owner` en el campo"
+  },
+  {
+   "line": "8",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"registry\" en el texto",
+   "fix": "\"registro (`contracts/registry.yaml`)\""
+  }
+ ],
+ "E3-S2-token-vault.md": [
+  {
+   "line": "4",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"lakehouse\" (préstamo aceptado), \"PCI\" sin expandir",
+   "fix": "W5: \"PCI DSS (estándar de seguridad de datos de tarjetas)\""
+  },
+  {
+   "line": "7-8",
+   "rule": "W1",
+   "impact": "style",
+   "problem": "\"token\" sin calificar",
+   "fix": "\"token de tarjeta\""
+  }
+ ],
+ "E3-S3-ingesta-bronze.md": [
+  {
+   "line": "8",
+   "rule": "W1",
+   "impact": "meaning",
+   "problem": "\"alerta para Lupa\": lector A crea una excepción; lector B, un evento del ledger. El código escribe un evento",
+   "fix": "\"alerta (evento del ledger) para Lupa\""
+  },
+  {
+   "line": "7",
+   "rule": "S2",
+   "impact": "style",
+   "problem": "Lista de 5 columnas en una oración larga",
+   "fix": "Dos oraciones"
+  },
+  {
+   "line": "9",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"dedupe\"",
+   "fix": "\"deduplicación\""
+  }
+ ],
+ "E3-S4-iceberg.md": [
+  {
+   "line": "4",
+   "rule": "S2",
+   "impact": "style",
+   "problem": "Descripción de 33 palabras",
+   "fix": "Dos oraciones"
+  }
+ ],
+ "E4-S1-silver.md": [
+  {
+   "line": "7",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"auth\" en la prosa",
+   "fix": "\"autorizaciones\""
+  },
+  {
+   "line": "7-9",
+   "rule": "S2",
+   "impact": "style",
+   "problem": "Viñeta de 45 palabras",
+   "fix": "Lista de modelos"
+  }
+ ],
+ "E4-S2-fx-inflacion.md": [
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"hay que ver\": ES2",
+   "fix": "\"El tablero muestra\""
+  }
+ ],
+ "E4-S3-gold.md": [
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"Negocio necesita\"",
+   "fix": "\"El equipo de negocio necesita\""
+  },
+  {
+   "line": "13",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"owner\" (TERMS: dueño)",
+   "fix": "\"dueño\""
+  }
+ ],
+ "E4-S4-metricas-confianza.md": [
+  {
+   "line": "8",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"owner\"",
+   "fix": "\"dueño\""
+  }
+ ],
+ "E5-S1-estados.md": [
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"Cada transacción tiene que poder explicar\"",
+   "fix": "\"Cada transacción guarda su estado y su historial\""
+  }
+ ],
+ "E5-S2-match-auth-presentacion.md": [
+  {
+   "line": "13",
+   "rule": "W1",
+   "impact": "meaning",
+   "problem": "\"se concilian por heurística\": lector A espera estado `SETTLED`; lector B, un emparejamiento. El test verifica emparejamientos por heurística y que ninguna sea huérfana",
+   "fix": "\"tienen un emparejamiento por heurística\""
+  },
+  {
+   "line": "19",
+   "rule": "T3",
+   "impact": "meaning",
+   "problem": "Fuera de alcance \"Presentaciones parciales múltiples\" y E5-S6 las cubre: lector A cree que no hay soporte; lector B lee E5-S6",
+   "fix": "\"Resolver presentaciones parciales múltiples (E5-S6 las marca `AMBIGUOUS`)\""
+  },
+  {
+   "line": "1, 9",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"Matching\", \"match\" (TERMS: emparejamiento)",
+   "fix": "\"Emparejamiento\""
+  }
+ ],
+ "E5-S3-match-liquidacion.md": [
+  {
+   "line": "4",
+   "rule": "W4",
+   "impact": "style",
+   "problem": "\"lo que corresponde\"",
+   "fix": "\"el neto calculado\""
+  },
+  {
+   "line": "1",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"Matching\"",
+   "fix": "\"Emparejamiento\""
+  }
+ ],
+ "E5-S4-excepciones.md": [
+  {
+   "line": "11",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"el verificador\" (TERMS: Juez); \"0,98\" con coma decimal",
+   "fix": "\"el Juez\"; \"0.98\" y \"0.95\""
+  },
+  {
+   "line": "8",
+   "rule": "W1",
+   "impact": "style",
+   "problem": "\"acción monetaria\" y \"excepción monetaria\": la primera es un ajuste, no una excepción",
+   "fix": "\"ningún ajuste de plata automático\""
+  }
+ ],
+ "E5-S5-backfill.md": [
+  {
+   "line": "4",
+   "rule": "W4",
+   "impact": "style",
+   "problem": "\"(archivo corregido, bug)\": ejemplos sin \"por ejemplo\"",
+   "fix": "\"por ejemplo: un archivo corregido o un error\""
+  }
+ ],
+ "E5-S6-conciliador-no-adivina.md": [],
+ "E6-S1-api.md": [
+  {
+   "line": "7",
+   "rule": "W1",
+   "impact": "style",
+   "problem": "\"token\" sin calificar",
+   "fix": "\"token de acceso\""
+  },
+  {
+   "line": "12",
+   "rule": "S2",
+   "impact": "style",
+   "problem": "AC-1 con 5 casos en una oración de 33 palabras",
+   "fix": "Lista de casos"
+  }
+ ],
+ "E6-S2-webhooks.md": [
+  {
+   "line": "4",
+   "rule": "L4",
+   "impact": "style",
+   "problem": "\"polling\", \"backoff\"",
+   "fix": "\"consultar periódicamente\"; \"espera exponencial (backoff)\""
+  },
+  {
+   "line": "10",
+   "rule": "ES2",
+   "impact": "style",
+   "problem": "\"cuando se envía\"",
+   "fix": "\"cuando la plataforma lo envía\""
+  }
+ ],
+ "E6-S3-consola.md": [
+  {
+   "line": "13",
+   "rule": "W4",
+   "impact": "style",
+   "problem": "\"al instante\": el test consulta la API justo después del bloqueo",
+   "fix": "\"en la consulta siguiente\""
+  },
+  {
+   "line": "14",
+   "rule": "ES2",
+   "impact": "style",
+   "problem": "\"se rechaza\"",
+   "fix": "\"la consola lo rechaza\""
+  }
+ ],
+ "E7-S1-catalogo.md": [
+  {
+   "line": "4",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"owners\"",
+   "fix": "\"dueños\""
+  }
+ ],
+ "E7-S2-metadata.md": [
+  {
+   "line": "11",
+   "rule": "W1",
+   "impact": "style",
+   "problem": "\"activos gold\": \"activo\" solo (TERMS: activo del catálogo)",
+   "fix": "\"activos del catálogo en gold\""
+  },
+  {
+   "line": "13",
+   "rule": "W4",
+   "impact": "meaning",
+   "problem": "\"los términos pedidos\": lector A busca los del backlog; lector B, los del glosario completo. El test exige seis: cliente activo, presentación, liquidación, conciliado, monto en riesgo, CFT/APR",
+   "fix": "Listar los seis términos y los cinco dominios"
+  }
+ ],
+ "E7-S3-impacto.md": [
+  {
+   "line": "8",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"owners a avisar\"",
+   "fix": "\"dueños a avisar\""
+  }
+ ],
+ "E7-S4-mcp.md": [
+  {
+   "line": "4",
+   "rule": "W5",
+   "impact": "style",
+   "problem": "\"MCP\" sin expandir",
+   "fix": "\"Model Context Protocol (MCP)\""
+  }
+ ],
+ "E8-S1-ledger.md": [
+  {
+   "line": "4",
+   "rule": "ES2",
+   "impact": "style",
+   "problem": "\"no se puede saber\"",
+   "fix": "\"nadie puede saber\""
+  }
+ ],
+ "E8-S2-estado-vivo.md": [
+  {
+   "line": "7",
+   "rule": "W4",
+   "impact": "meaning",
+   "problem": "\"latido reciente\": lector A usa menos de 60 s; lector B, menos de 5 min. El código usa menos de 300 s (`SLEEP_S`)",
+   "fix": "\"latido de menos de 5 min\""
+  },
+  {
+   "line": "8",
+   "rule": "W4",
+   "impact": "meaning",
+   "problem": "\"tarea `running` vieja\": lector A pone 5 min; lector B, 60 s. El código usa latido de 60 s o más (`WORKING_S`)",
+   "fix": "\"tarea `running` con el último latido de 60 s o más\""
+  }
+ ],
+ "E8-S3-runtime.md": [
+  {
+   "line": "7",
+   "rule": "W1",
+   "impact": "style",
+   "problem": "\"tokens\" sin calificar",
+   "fix": "\"tokens del modelo\""
+  }
+ ],
+ "E8-S4-a2a.md": [
+  {
+   "line": "1, 4",
+   "rule": "W5",
+   "impact": "style",
+   "problem": "\"A2A\" sin expandir",
+   "fix": "\"agente a agente (A2A)\""
+  }
+ ],
+ "E8-S5-subagentes-construccion.md": [
+  {
+   "line": "11",
+   "rule": "W4",
+   "impact": "style",
+   "problem": "\"indica registrar\"",
+   "fix": "\"pide registrar su trabajo con\""
+  }
+ ],
+ "E8-S6-corrida-diaria.md": [
+  {
+   "line": "13",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"excepción de plata\" (TERMS: excepción monetaria)",
+   "fix": "\"excepción monetaria\""
+  },
+  {
+   "line": "1",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"Corrida\"",
+   "fix": "\"Ejecución\""
+  }
+ ],
+ "E9-S1-spec-tests.md": [
+  {
+   "line": "4",
+   "rule": "W1",
+   "impact": "style",
+   "problem": "\"se chequea sola\"",
+   "fix": "\"el Juez la verifica en cada ejecución\""
+  }
+ ],
+ "E9-S2-dinero.md": [
+  {
+   "line": "13",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"excepción de plata\"",
+   "fix": "\"excepción monetaria\""
+  },
+  {
+   "line": "7-9",
+   "rule": "W5",
+   "impact": "style",
+   "problem": "\"MISSING\" abreviado",
+   "fix": "`MISSING_PRESENTMENT`"
+  }
+ ],
+ "E9-S3-seguridad.md": [
+  {
+   "line": "4",
+   "rule": "W5",
+   "impact": "style",
+   "problem": "\"PCI\", \"DLP\" sin expandir",
+   "fix": "\"PCI DSS\"; \"prevención de fuga de datos (DLP)\""
+  }
+ ],
+ "E9-S4-idempotencia.md": [
+  {
+   "line": "4",
+   "rule": "S4",
+   "impact": "style",
+   "problem": "\"Si correr dos veces da distinto\"",
+   "fix": "\"Si dos ejecuciones con la misma semilla dan resultados distintos\""
+  }
+ ],
+ "E9-S5-calidad.md": [],
+ "E9-S6-afirmaciones.md": [],
+ "E9-S7-gobierno.md": [
+  {
+   "line": "7",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"configs de programa\" (TERMS: programa); \"activo gold\"",
+   "fix": "\"programas\"; \"activo del catálogo en gold\""
+  },
+  {
+   "line": "10",
+   "rule": "W2",
+   "impact": "style",
+   "problem": "\"activo gold sin owner\"",
+   "fix": "\"activo del catálogo en gold sin dueño\""
+  }
+ ],
+ "E9-S8-reporte.md": [],
+ "TEMPLATE.md": []
+}
