@@ -35,7 +35,7 @@ Estados: `kept`, `clarified` (mismo requisito con palabras exactas) u `open ques
 | 3 | AC-1 ssh BatchMode sale 0; se saltea fuera de la red | AC-1 | kept |
 | 4 | AC-2 GILBERT.md con CPU, RAM, disco, puertos, decisión | AC-2 | kept |
 | 5 | Fuera de alcance: hardening | Fuera de alcance | kept |
-| 6 | (nuevo) salto en Gilbert | Preguntas abiertas | open question |
+| 6 | (nuevo) salto en Gilbert | `docs/PREGUNTAS_ABIERTAS.md` | open question |
 
 ## `E1-S1-playbook-mercado.md`
 
@@ -94,7 +94,7 @@ Estados: `kept`, `clarified` (mismo requisito con palabras exactas) u `open ques
 | 5 | AC-1 próximo día, inicio o DONE | AC-1 | kept |
 | 6 | AC-2 crontab con la corrida y ledger con días; se saltea | AC-2 | kept |
 | 7 | Fuera de alcance: systemd y email | Fuera de alcance | kept |
-| 8 | (nuevo) ¿línea activa o presente? | Preguntas abiertas | open question |
+| 8 | (nuevo) ¿línea activa o presente? | `docs/PREGUNTAS_ABIERTAS.md` | open question |
 
 ## `E10-S2-airflow.md`
 

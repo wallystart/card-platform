@@ -17,7 +17,3 @@ Producción no depende de que alguien apriete un botón: el equipo de agentes co
 
 ## Fuera de alcance
 - systemd timers y alertas por email.
-
-## Preguntas abiertas
-- Desde E10-S2 la línea del cron está comentada y Airflow es el scheduler. El test de AC-2 sigue pasando porque busca
-  el texto de la línea. ¿AC-2 pide la línea activa o solo presente? Ver `docs/PREGUNTAS_ABIERTAS.md`.

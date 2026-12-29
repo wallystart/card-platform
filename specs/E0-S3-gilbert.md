@@ -15,7 +15,3 @@ Gilbert hace de entorno productivo: servicios pesados y ejecuciones programadas.
 
 ## Fuera de alcance
 - Endurecimiento del servidor (hardening).
-
-## Preguntas abiertas
-- Desde E10-S2 el test de AC-1 también se saltea si corre en el propio Gilbert. ¿AC-1 lo dice? Ver
-  `docs/PREGUNTAS_ABIERTAS.md`.
