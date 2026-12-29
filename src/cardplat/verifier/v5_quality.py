@@ -37,13 +37,19 @@ TRUTH_TO_EXC = {
     "ambiguous_multi_candidate": "AMBIGUOUS",
     "late_out_of_window": "AMBIGUOUS",
     "fx_tolerance_edge": "AMOUNT_MISMATCH_FX",  # the true cause is FX, on both sides of the tolerance
+    # E5-S7 timing case: the increment arrives after the presentment; the conciliator waits and resolves it
+    "incremental_after_midnight": "LATE_INCREMENT",
 }
 GATED = set(list(TRUTH_TO_EXC)[:12])
 # Not the expected exception (it does not count for recall) but not a false alarm either (it counts for precision):
 # past the tolerance, an FX difference goes to a human as unexplained.
-ALSO_VALID = {"fx_tolerance_edge": {"AMOUNT_MISMATCH_UNEXPLAINED"}}
+ALSO_VALID = {
+    "fx_tolerance_edge": {"AMOUNT_MISMATCH_UNEXPLAINED"},
+    # a same-day tip on a ride waits as LATE_INCREMENT until the increment window closes (E5-S7)
+    "amount_mismatch_tip": {"LATE_INCREMENT"},
+}
 PRECISION_MIN, RECALL_MIN = 0.98, 0.95
-DEFINITIVE = ("exact", "tip", "fx", "unexplained", "duplicate")
+DEFINITIVE = ("exact", "tip", "fx", "unexplained", "duplicate", "pending_increment")
 
 
 def _load(paths: Paths):

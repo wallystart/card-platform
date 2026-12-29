@@ -1,4 +1,5 @@
 """Regression: a fresh clone has no state/ folder; services must create it instead of crashing."""
+
 from cardplat.api.service import OpsService
 from cardplat.core.paths import Paths
 

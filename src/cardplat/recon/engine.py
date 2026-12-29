@@ -11,7 +11,7 @@ import hashlib
 import json
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import duckdb
@@ -26,6 +26,10 @@ NORMAL_MAX_LAG = 3
 USDC_CONFIRMATION_TOLERANCE_DAYS = 2
 TIP_TOLERANCE = {"5814": 0.20, "5812": 0.25, "4121": 0.20}  # maximum tip % per MCC (policy)
 HEURISTIC_WINDOW_DAYS = 10
+# MCCs whose authorization can grow after the purchase (incremental authorization). The synthetic data has rides
+# (4121); hotels (7011) and car rentals (7512) work the same way, but the generator has no such merchants.
+INCREMENT_MCCS = {"4121"}
+INCREMENT_WAIT_DAYS = 1  # an increment arrives at most the next day (a ride that crosses midnight)
 FX_TOLERANCE_MINOR = 1
 
 ACTIONS = {
@@ -44,6 +48,7 @@ ACTIONS = {
     "USDC_AMOUNT_DIFF": "Reclamar la diferencia on-chain del lote.",
     "CROSS_REGION_DUPLICATE_EVENT": "Ninguna: deduplicado en ingesta.",
     "SCHEMA_DRIFT": "Migrar consumidores a ops_event v2 o pedir al productor volver a v1; re-ingerir DLQ.",
+    "LATE_INCREMENT": "Ninguna: la presentación incluye un incremento que llega después; se re-concilia sola.",
     "AMBIGUOUS": "Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una"
     " lectura posible.",
 }
@@ -90,6 +95,8 @@ EXC_SCHEMA = pa.schema(
 
 
 def _d(x) -> date:
+    if isinstance(x, datetime):  # a datetime is also a date: keep only the day
+        return x.date()
     return x if isinstance(x, date) else date.fromisoformat(str(x)[:10])
 
 
@@ -145,6 +152,14 @@ class Reconciler:
         self.sett = [x for x in self.sett if _d(x["settlement_date"]) <= A]
         self.usdc = [u for u in self.usdc if _d(u["block_date"]) <= A]
         self.revs = [r for r in self.revs if _d(r["reversal_date"]) <= A]
+        for t in self.txns:  # an increment that arrives after the cut-off does not exist yet at the cut-off
+            inc_ts = t.get("incremental_last_ts")
+            t["incremental_date"] = _d(inc_ts) if inc_ts is not None else None
+            if t["incremental_date"] is not None and t["incremental_date"] > A:
+                t["final_txn_amount_minor"] -= t["incremental_txn_minor"]
+                t["final_billing_amount_minor"] -= t["incremental_billing_minor"]
+                t["incremental_txn_minor"] = t["incremental_billing_minor"] = 0
+                t["incremental_date"] = None
         self.exc: dict[str, dict] = {}
 
     # ------------------------------------------------------------------ helpers
@@ -440,8 +455,47 @@ class Reconciler:
         )
         dtx = p["txn_amount_minor"] - a["final_txn_amount_minor"]
         dbill = p["billing_amount_minor"] - a["final_billing_amount_minor"]
+        pday = _d(p["presentment_date"])
+        inc_date = a.get("incremental_date")
+        if inc_date is not None and inc_date > pday:  # the increment arrived after the presentment (E5-S7)
+            self.add_exc(
+                "LATE_INCREMENT",
+                "presentment",
+                p["presentment_id"],
+                pday,
+                0,
+                p["billing_currency"],
+                status="resolved",
+                resolution="RESOLVED_LATE_ARRIVAL",
+                evidence={**ev, "incremento_llego": inc_date.isoformat(), "presentacion": pday.isoformat()},
+                **refs,
+            )
         if dtx == 0 and dbill == 0:
             return "exact"
+        if (
+            dtx > 0
+            and a["mcc"] in INCREMENT_MCCS
+            and not a.get("incremental_txn_minor")
+            and _d(self.as_of) < _d(a["auth_date"]) + timedelta(days=INCREMENT_WAIT_DAYS)
+        ):
+            # the difference can be an increment that has not arrived yet: wait, do not call it a tip (E5-S7)
+            self.add_exc(
+                "LATE_INCREMENT",
+                "presentment",
+                p["presentment_id"],
+                pday,
+                dbill,
+                p["billing_currency"],
+                status="pending",
+                evidence={
+                    **ev,
+                    "espera_incremento_hasta": (
+                        _d(a["auth_date"]) + timedelta(days=INCREMENT_WAIT_DAYS)
+                    ).isoformat(),
+                },
+                **refs,
+            )
+            return "pending_increment"
         if (
             dtx > 0
             and a["mcc"] in TIP_TOLERANCE
@@ -629,7 +683,11 @@ class Reconciler:
     def transaction_states(self):
         A = _d(self.as_of)
         open_exc_by_pres = defaultdict(list)
+        late_inc = {}
         for e in self.exc.values():
+            if e["type"] == "LATE_INCREMENT" and e["status"] == "resolved":
+                late_inc[e["presentment_id"]] = json.loads(e["evidence"])["incremento_llego"]
+                continue
             if e["presentment_id"]:
                 open_exc_by_pres[e["presentment_id"]].append(e["type"])
         out = []
@@ -670,6 +728,9 @@ class Reconciler:
                     sm.to("RESOLVED_LATE_ARRIVAL", pd.isoformat())
                 else:
                     sm.to("PRESENTED", pd.isoformat())
+                    if p["presentment_id"] in late_inc:  # waited for the increment, then it arrived
+                        sm.to("EXCEPTION_LATE_INCREMENT", pd.isoformat())
+                        sm.to("RESOLVED_LATE_ARRIVAL", late_inc[p["presentment_id"]])
                 if lag > NORMAL_MAX_LAG:
                     resolved = lag > EXPIRY_DAYS
                     self.add_exc(

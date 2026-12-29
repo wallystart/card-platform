@@ -1,6 +1,6 @@
 # Propuestas de ajuste — corte 2026-12-01
 
-Estado: **pendiente_humano** (12 propuestas). Ninguna se ejecutó.
+Estado: **pendiente_humano** (11 propuestas). Ninguna se ejecutó.
 
 - EX-77de51586583f5 REVERSAL_WITHOUT_AUTH USD 4.24 → Revisar con el autorizador: reversa que no referencia ninguna autorización.
 - EX-28330bfa7a7225 AMOUNT_MISMATCH_TIP USD 2.43 → Aceptar diferencia por propina dentro de tolerancia del MCC.

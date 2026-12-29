@@ -3,7 +3,7 @@ with req as (select * from {{ bronze('events/auth_request') }}),
 resp as (select * from {{ bronze('events/auth_response') }}),
 inc as (
     select auth_id, cast(sum(add_txn_amount_minor) as bigint) as inc_txn, cast(sum(add_billing_amount_minor) as bigint) as inc_bill,
-           count(*) as n_inc
+           count(*) as n_inc, max(cast(event_ts as timestamp)) as inc_last_ts
     from {{ bronze('events/incremental_auth') }} group by 1
 ),
 rev as (
@@ -34,6 +34,7 @@ select
     resp.approval_code,
     coalesce(inc.inc_txn, 0) as incremental_txn_minor,
     coalesce(inc.inc_bill, 0) as incremental_billing_minor,
+    inc.inc_last_ts as incremental_last_ts,  -- when the last increment arrived (it can be after the presentment)
     req.txn_amount_minor + coalesce(inc.inc_txn, 0) as final_txn_amount_minor,
     req.billing_amount_minor + coalesce(inc.inc_bill, 0) as final_billing_amount_minor,
     rev.reversed_ts is not null as reversed,

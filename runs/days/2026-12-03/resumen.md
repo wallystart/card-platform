@@ -10,8 +10,8 @@ Cada número viene con el SQL que lo produjo. Datos sintéticos.
 |---|---|---|
 | ARS | 300 | 744289433 |
 | BRL | 235 | 2625370 |
-| COP | 145 | 1219805401 |
-| MXN | 281 | 11186068 |
+| COP | 145 | 1219453403 |
+| MXN | 281 | 11183931 |
 | USD | 143 | 289744 |
 
 ```sql

@@ -165,15 +165,16 @@ def v2_money(paths: Paths) -> Check:
     b = _rows(f"""
         with p as (select * from read_parquet('{S}/presentments.parquet')),
         m as (select * from read_parquet('{R}/recon_matches.parquet')),
-        t as (select auth_id, final_billing_amount_minor amt from read_parquet('{S}/transactions.parquet')),
+        t as (select auth_id, billing_amount_minor amt from read_parquet('{R}/recon_transactions.parquet')),
         e as (select presentment_id, type, amount_at_risk_minor amt from {exc} where presentment_id is not null),
         x as (
           select p.billing_currency cur, p.presentment_date d, p.billing_amount_minor pres,
-            case when m.outcome in ('exact','tip','fx','unexplained') then t.amt else 0 end matched_auth,
-            case when m.outcome in ('tip','fx','unexplained') then
+            case when m.outcome in ('exact','tip','fx','unexplained','pending_increment') then t.amt else 0 end matched_auth,
+            case when m.outcome in ('tip','fx','unexplained','pending_increment') then
                  p.billing_amount_minor - t.amt else 0 end delta,
             coalesce((select sum(amt) from e where e.presentment_id = p.presentment_id
-                      and e.type in ('AMOUNT_MISMATCH_TIP','AMOUNT_MISMATCH_FX','AMOUNT_MISMATCH_UNEXPLAINED')), 0) exc_delta,
+                      and e.type in ('AMOUNT_MISMATCH_TIP','AMOUNT_MISMATCH_FX','AMOUNT_MISMATCH_UNEXPLAINED',
+                                     'LATE_INCREMENT')), 0) exc_delta,
             case when m.outcome = 'orphan' then p.billing_amount_minor else 0 end orphan,
             case when m.outcome = 'duplicate' then p.billing_amount_minor else 0 end dup,
             case when m.outcome = 'ambiguous' then p.billing_amount_minor else 0 end amb,
@@ -430,7 +431,7 @@ def v5_quality(paths: Paths) -> Check:
     c.summary = f"{len(gated)} tipos; precisión mínima {minp:.3f}, recall mínimo {minr:.3f}"
     amb = [r for r in s["by_type"] if not r["gated"]]
     if amb:
-        c.summary += "; ambiguos (sin umbral): " + ", ".join(
+        c.summary += "; informativos (sin umbral): " + ", ".join(
             f"{r['truth_type']} P={r['precision']:.3f} R={r['recall']:.3f}" for r in amb
         )
     if s.get("links"):

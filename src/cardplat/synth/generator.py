@@ -89,6 +89,8 @@ AMBIGUOUS_TYPES = [
     "fx_tolerance_edge",  # the network's own FX rate leaves the difference at the tolerance (+1) or just past it (+2)
     "late_out_of_window",  # a presentment without reference that arrives after the heuristic matching window
 ]
+# Not an anomaly of the network: a real timing case that the conciliator has to wait for (E5-S7)
+TIMING_TYPES = ["incremental_after_midnight"]
 AMBIGUOUS_RATES = {
     "ambiguous_twin_purchase": 0.002,
     "ambiguous_partial_presentments": 0.002,
@@ -510,16 +512,16 @@ class Generator:
                 add_txn, txn_ccy, bill_ccy, self.rate(day, txn_ccy), self.rate(day, bill_ccy)
             )
             a["incremental_txn"], a["incremental_bill"] = add_txn, add_bill
+            event_id = _uuid(rng)
+            # a ride can cross midnight: the incremental authorization then arrives the next day, possibly after the
+            # presentment that already includes it (E5-S7)
+            inc_ts = ts + timedelta(minutes=rng.randint(5, 40))
+            a["inc_day"] = inc_ts.date().isoformat()
             self.events.append(
                 {
-                    "event_id": _uuid(rng),
+                    "event_id": event_id,
                     "event_type": "incremental_auth",
-                    # same business day as the authorization: the network presents the incremented amount, and a
-                    # presentment cannot come before the incremental authorization it includes
-                    "event_ts": min(
-                        ts + timedelta(minutes=rng.randint(5, 40)),
-                        datetime.fromisoformat(day) + timedelta(hours=23, minutes=59, seconds=59),
-                    ).isoformat(),
+                    "event_ts": inc_ts.isoformat(),
                     "region": req["region"],
                     "auth_id": auth_id,
                     "add_txn_amount_minor": add_txn,
@@ -573,6 +575,16 @@ class Generator:
             p = self._presentment(
                 rng, a, pday, a["txn_minor"] + a["incremental_txn"], a["bill_minor"] + a["incremental_bill"]
             )
+            if a["incremental_txn"] and a.get("inc_day", a["day"]) > pday:
+                self._truth(
+                    "incremental_after_midnight",
+                    "presentment",
+                    p["presentment_id"],
+                    pday,
+                    a["incremental_bill"],
+                    a["bill_ccy"],
+                    {"auth_id": a["auth_id"], "incremental_day": a["inc_day"]},
+                )
             if i in sel["late_presentment"]:
                 self._truth(
                     "late_presentment",

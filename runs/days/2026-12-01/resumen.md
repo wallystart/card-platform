@@ -22,7 +22,7 @@ select billing_currency, count(*) n, sum(final_billing_amount_minor) monto_minor
 
 | type | n | usd |
 |---|---|---|
-| AMOUNT_MISMATCH_TIP | 6 | 9.56 |
+| AMOUNT_MISMATCH_TIP | 5 | 9.18 |
 | REVERSAL_WITHOUT_AUTH | 4 | 7.36 |
 | AMOUNT_MISMATCH_FX | 2 | 0.02 |
 

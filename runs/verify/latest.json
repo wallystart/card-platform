@@ -1,17 +1,17 @@
 {
   "verdict": "PASS",
-  "ts": "2026-12-29T18:07:21+00:00",
+  "ts": "2026-12-29T19:46:09+00:00",
   "checks": [
     {
       "id": "V1",
       "name": "Spec ↔ tests",
       "status": "PASS",
-      "summary": "128 AC de 56 specs con test; 134 tests en verde",
+      "summary": "132 AC de 57 specs con test; 137 tests en verde",
       "evidence": {
-        "specs": 56,
-        "acceptance_criteria": 128,
+        "specs": 57,
+        "acceptance_criteria": 132,
         "sin_test": [],
-        "tests": 134,
+        "tests": 137,
         "failed": [],
         "pytest_rc": 0,
         "pytest_tail": [
@@ -35,9 +35,9 @@
       "id": "V3",
       "name": "Seguridad del dato (PAN/PII)",
       "status": "PASS",
-      "summary": "0 PAN/PII en 3835 objetos (lake fuera de la zona de red, runs, state, ledger)",
+      "summary": "0 PAN/PII en 3841 objetos (lake fuera de la zona de red, runs, state, ledger)",
       "evidence": {
-        "objetos_escaneados": 3835,
+        "objetos_escaneados": 3841,
         "hallazgos": []
       }
     },
@@ -56,7 +56,7 @@
       "id": "V5",
       "name": "Calidad del conciliador (precisión/recall vs verdad)",
       "status": "PASS",
-      "summary": "12 tipos; precisión mínima 1.000, recall mínimo 1.000; ambiguos (sin umbral): ambiguous_twin_purchase P=1.000 R=1.000, ambiguous_partial_presentments P=1.000 R=1.000, ambiguous_multi_candidate P=1.000 R=1.000, late_out_of_window P=1.000 R=1.000, fx_tolerance_edge P=1.000 R=0.545; matches equivocados: 0",
+      "summary": "12 tipos; precisión mínima 1.000, recall mínimo 1.000; informativos (sin umbral): ambiguous_twin_purchase P=1.000 R=1.000, ambiguous_partial_presentments P=1.000 R=1.000, ambiguous_multi_candidate P=1.000 R=1.000, late_out_of_window P=1.000 R=1.000, fx_tolerance_edge P=1.000 R=0.545, incremental_after_midnight P=1.000 R=1.000; matches equivocados: 0",
       "evidence": {
         "pass": true,
         "by_type": [
@@ -332,6 +332,22 @@
               "AMOUNT_MISMATCH_FX": 6,
               "AMOUNT_MISMATCH_UNEXPLAINED": 5
             }
+          },
+          {
+            "type": "LATE_INCREMENT (incremental_after_midnight)",
+            "truth_type": "incremental_after_midnight",
+            "truth": 1,
+            "detected": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "gated": false,
+            "pass": null,
+            "clasificadas_como": {
+              "LATE_INCREMENT": 1
+            }
           }
         ],
         "other_exception_types": {
@@ -409,9 +425,9 @@
       "id": "G3",
       "name": "Términos (RB-100): specs con palabras de la columna Not de TERMS.md",
       "status": "PASS",
-      "summary": "0 de 56 specs usan una palabra de la columna Not (36 palabras verificadas, 11 no verificables por texto); informativo, nunca FAIL",
+      "summary": "0 de 57 specs usan una palabra de la columna Not (36 palabras verificadas, 11 no verificables por texto); informativo, nunca FAIL",
       "evidence": {
-        "specs": 56,
+        "specs": 57,
         "specs_con_palabras_not": 0,
         "detalle": {},
         "palabras_verificadas": 36,
