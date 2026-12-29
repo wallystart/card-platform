@@ -81,11 +81,11 @@ E2-S8.
 
 Verificación completa:
 - V2 cierra la plata en 35 pares (moneda, día), 72 días de presentaciones y 72 lotes.
-- V3: 0 PAN ni PII en 3821 objetos escaneados.
+- V3: 0 PAN ni PII en 3835 objetos escaneados.
 - V4: hash idéntico en 29 tablas.
-- V6: 160 tareas de agentes con evidencia verificada.
-- 132 tests (127 AC de 56 specs). Juez en PASS en los 8 chequeos (`runs/verify/latest.md`).
-- `make demo` completo: 250 s.
+- V6: 154 tareas de agentes con evidencia verificada.
+- 134 tests (128 AC de 56 specs). Juez en PASS en los 9 chequeos (`runs/verify/latest.md`).
+- `make demo` completo: 242 s. Los 19 días de negocio pasan la verificación diaria al primer intento.
 
 ## Qué no está hecho
 - **Iceberg** (E3-S4) cubre solo `bronze.presentments`: un snapshot por día, time travel probado. El pipeline sigue

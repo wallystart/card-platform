@@ -10,9 +10,9 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | DECLINED | 95 |
 | EXCEPTION_AMBIGUOUS | 23 |
 | EXCEPTION_AMOUNT_MISMATCH_FX | 7 |
-| EXCEPTION_AMOUNT_MISMATCH_TIP | 37 |
+| EXCEPTION_AMOUNT_MISMATCH_TIP | 36 |
 | EXCEPTION_AMOUNT_MISMATCH_UNEXPLAINED | 2 |
-| PRESENTED | 1033 |
+| PRESENTED | 1034 |
 | REVERSED | 132 |
 | SETTLED | 1156 |
 
@@ -31,7 +31,7 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 |---|---|---|---|
 | AMBIGUOUS | 23 | 23 | 527.46 |
 | AMOUNT_MISMATCH_FX | 7 | 7 | 0.20 |
-| AMOUNT_MISMATCH_TIP | 37 | 37 | 62.45 |
+| AMOUNT_MISMATCH_TIP | 36 | 36 | 61.59 |
 | AMOUNT_MISMATCH_UNEXPLAINED | 2 | 2 | 0.12 |
 | CROSS_REGION_DUPLICATE_EVENT | 36 | 0 | 0.00 |
 | DUPLICATE_PRESENTMENT | 4 | 4 | 57.60 |
@@ -39,7 +39,7 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | REVERSAL_WITHOUT_AUTH | 7 | 7 | 17.02 |
 | SCHEMA_DRIFT | 1 | 1 | 0.00 |
 
-## Top 10 por monto en riesgo (86 propuestas en pendiente_humano)
+## Top 10 por monto en riesgo (85 propuestas en pendiente_humano)
 
 | excepción | tipo | entidad | USD | antigüedad (d) | acción sugerida |
 |---|---|---|---|---|---|

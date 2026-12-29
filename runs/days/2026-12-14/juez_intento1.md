@@ -5,8 +5,8 @@ Generado: 2026-12-14
 | # | chequeo | estado | resumen |
 |---|---|---|---|
 | V2 | Conservación del dinero | ✅ PASS | cierra en 35 (moneda, día) de autorizaciones, 66 de presentaciones y 66 lotes; toda diferencia tiene excepción |
-| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 2933 objetos (lake fuera de la zona de red, runs, state, ledger) |
-| V6 | Afirmaciones de agentes | ✅ PASS | 113 tareas done, todas con artefactos verificables |
+| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 2947 objetos (lake fuera de la zona de red, runs, state, ledger) |
+| V6 | Afirmaciones de agentes | ✅ PASS | 106 tareas done, todas con artefactos verificables |
 | G1 | Configuraciones de programa válidas contra reglas de mercado | ✅ PASS | 6 programas cumplen tope, KYC, moneda, rail, métrica y cuotas de su mercado |
 | V5d | Precisión diaria del conciliador (recall se mide al cierre) | ✅ PASS | precisión mínima 1.000 |
 
@@ -25,22 +25,22 @@ Generado: 2026-12-14
 
 ## V3 — Seguridad del dato (PAN/PII)
 
-**PASS** · 0 PAN/PII en 2933 objetos (lake fuera de la zona de red, runs, state, ledger)
+**PASS** · 0 PAN/PII en 2947 objetos (lake fuera de la zona de red, runs, state, ledger)
 
 ```json
 {
-  "objetos_escaneados": 2933,
+  "objetos_escaneados": 2947,
   "hallazgos": []
 }
 ```
 
 ## V6 — Afirmaciones de agentes
 
-**PASS** · 113 tareas done, todas con artefactos verificables
+**PASS** · 106 tareas done, todas con artefactos verificables
 
 ```json
 {
-  "tareas_done": 113,
+  "tareas_done": 106,
   "dijo_que_hizo_y_no_hay_evidencia": []
 }
 ```

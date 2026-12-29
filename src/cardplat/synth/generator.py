@@ -514,7 +514,12 @@ class Generator:
                 {
                     "event_id": _uuid(rng),
                     "event_type": "incremental_auth",
-                    "event_ts": (ts + timedelta(minutes=rng.randint(5, 40))).isoformat(),
+                    # same business day as the authorization: the network presents the incremented amount, and a
+                    # presentment cannot come before the incremental authorization it includes
+                    "event_ts": min(
+                        ts + timedelta(minutes=rng.randint(5, 40)),
+                        datetime.fromisoformat(day) + timedelta(hours=23, minutes=59, seconds=59),
+                    ).isoformat(),
                     "region": req["region"],
                     "auth_id": auth_id,
                     "add_txn_amount_minor": add_txn,
