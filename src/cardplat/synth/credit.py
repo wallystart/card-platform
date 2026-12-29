@@ -1,7 +1,8 @@
-"""E2-S5: crédito y cobranza sintéticos. Estados de cuenta, cuotas, pagos, mora por tramos, bloqueo por mora.
+"""E2-S5: synthetic credit and collections. Statements, installments, payments, delinquency buckets, block for
+delinquency.
 
-Produce eventos (statement_issued, payment_received, credit_line_paused), bloqueos de tarjeta del motor de cobranza
-(card_blocked con actor collections-engine) y un archivo diario de posiciones del motor de crédito.
+Produces events (statement_issued, payment_received, credit_line_paused), card blocks from the collections engine
+(card_blocked with actor collections-engine) and a daily file of credit engine positions.
 """
 
 from __future__ import annotations
@@ -11,7 +12,7 @@ import uuid
 from datetime import date, timedelta
 
 BEHAVIOR = {"full": 0.50, "min": 0.20, "partial": 0.15, "late": 0.10, "none": 0.05}
-DPD0 = [(0, 0.86), (12, 0.04), (26, 0.04), (45, 0.03), (75, 0.02), (100, 0.01)]  # mora inicial (días)
+DPD0 = [(0, 0.86), (12, 0.04), (26, 0.04), (45, 0.03), (75, 0.02), (100, 0.01)]  # initial days past due
 MIN_PCT, MIN_FLOOR_USD = 0.05, 10.0
 
 
@@ -37,7 +38,7 @@ def _pick(rng, pairs):
 
 
 def simulate(gen) -> tuple[list[dict], list[dict], list[dict]]:
-    """Devuelve (eventos de crédito, eventos de ops de cobranza, posiciones diarias)."""
+    """Returns (credit events, collections ops events, daily positions)."""
     rng = random.Random(f"{gen.cfg.seed}:credit")
     cfg = gen.cfg
     d0 = date.fromisoformat(cfg.start)
@@ -74,7 +75,7 @@ def simulate(gen) -> tuple[list[dict], list[dict], list[dict]]:
             day = d0 + timedelta(days=i)
             ds = day.isoformat()
             balance += purchases.get((acc["account_id"], ds), 0)
-            if day.day == acc["cycle_day"]:  # cierre de ciclo
+            if day.day == acc["cycle_day"]:  # cycle close
                 interest = int(stmt_balance * prog.apr_pct / 1200) if paid < stmt_balance else 0
                 balance += interest
                 min_due = max(int(balance * MIN_PCT), floor)
@@ -126,7 +127,7 @@ def simulate(gen) -> tuple[list[dict], list[dict], list[dict]]:
                         }
                     )
                     if paid >= min_due:
-                        due = day + timedelta(days=60)  # cubrió el mínimo: sin mora hasta el próximo ciclo
+                        due = day + timedelta(days=60)  # paid the minimum: not past due until the next cycle
                         min_due = 0
                         paused = False
             dpd = max(0, (day - due).days) if min_due > 0 and paid < min_due else 0

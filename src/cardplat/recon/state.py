@@ -1,4 +1,4 @@
-"""Máquina de estados por transacción (E5-S1). Transición no declarada = excepción."""
+"""State machine per transaction (E5-S1). An undeclared transition raises an exception."""
 
 from __future__ import annotations
 

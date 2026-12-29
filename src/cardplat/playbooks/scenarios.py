@@ -90,9 +90,7 @@ def fx_and_inflation(
             base = fx.official_rate if fx.type == "controlled" and fx.official_rate else fx.usd_rate
             pfx = prev[cc].fx_regime
             pbase = pfx.official_rate if pfx.type == "controlled" and pfx.official_rate else pfx.usd_rate
-            if (
-                cc not in level or abs(base - pbase) > 1e-9
-            ):  # parameter jump (devaluation, regime change)
+            if cc not in level or abs(base - pbase) > 1e-9:  # parameter jump (devaluation, regime change)
                 level[cc] = base
             elif fx.type == "controlled":
                 level[cc] *= 1 + m.inflation_monthly_pct / 100 / 30
