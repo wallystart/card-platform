@@ -1,0 +1,77 @@
+{
+  "tasks_E10_S2": [
+    {
+      "agent": "Aduana",
+      "kind": "resolve",
+      "status": "pendiente_humano",
+      "n": 1
+    },
+    {
+      "agent": "Balanza",
+      "kind": "reconcile",
+      "status": "pendiente_humano",
+      "n": 19
+    },
+    {
+      "agent": "Brújula",
+      "kind": "summary",
+      "status": "done",
+      "n": 19
+    },
+    {
+      "agent": "Forja",
+      "kind": "dbt_domain",
+      "status": "done",
+      "n": 19
+    },
+    {
+      "agent": "Forja",
+      "kind": "dbt_gold",
+      "status": "done",
+      "n": 19
+    },
+    {
+      "agent": "Forja",
+      "kind": "dbt_silver",
+      "status": "done",
+      "n": 19
+    },
+    {
+      "agent": "Forja",
+      "kind": "ingest",
+      "status": "done",
+      "n": 19
+    },
+    {
+      "agent": "Juez",
+      "kind": "verify",
+      "status": "done",
+      "n": 19
+    },
+    {
+      "agent": "Lupa",
+      "kind": "review",
+      "status": "done",
+      "n": 15
+    },
+    {
+      "agent": "Lupa",
+      "kind": "review",
+      "status": "pendiente_humano",
+      "n": 4
+    },
+    {
+      "agent": "Mapa",
+      "kind": "catalog",
+      "status": "done",
+      "n": 19
+    }
+  ],
+  "airflow_events": {
+    "airflow.success": 171
+  },
+  "verifications": {
+    "PASS": 19
+  },
+  "airflow_escalations": 0
+}

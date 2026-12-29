@@ -1,3 +1,4 @@
+import socket
 import subprocess
 
 import pytest
@@ -6,6 +7,8 @@ from cardplat.core.paths import REPO
 
 
 def test_e0_s3_ac1_ssh_por_clave():
+    if socket.gethostname().startswith("gilbert"):
+        pytest.skip("corre en Gilbert: el acceso por clave se prueba desde la máquina de desarrollo")
     try:
         r = subprocess.run(
             ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=4", "gilbert", "true"],

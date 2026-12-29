@@ -239,9 +239,10 @@ salidas, herramientas permitidas, límites):
 
 - [x] **E10-S1 (G) Corrida programada.** Simple primero: cron/systemd timer en Gilbert que corre `make day` con la
   fecha de negocio siguiente y sincroniza `runs/` y `state/` de vuelta (rsync).
-- [~] **E10-S2 (G, opc) Airflow.** DAG generado **desde configuración** (un YAML por dominio → DAG), como en la
+- [x] **E10-S2 (G, opc) Airflow.** DAG generado **desde configuración** (un YAML por dominio → DAG), como en la
   propuesta de "plataforma como producto". Tareas: ingest → dbt → recon → catalog → verify. Reintentos, SLA,
-  callbacks que escriben en el ledger.
+  callbacks que escriben en el ledger. Hecho: un DAG de plataforma desde todos los manifiestos, en Airflow 3 en
+  Gilbert; el SLA pasa a `execution_timeout` (Airflow 3 no tiene SLA).
 - [x] **E10-S3 Manifiesto de dominio.** `domains/<dominio>.yaml` → provisiona carpetas del lake, esqueleto dbt,
   entrada de catálogo con owner, tests mínimos y (si E10-S2) el DAG. AC: agregar `domains/fraude.yaml` crea todo sin
   tocar código.

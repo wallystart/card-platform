@@ -94,6 +94,16 @@ class Forja(Agent):
                 raise RuntimeError("dbt gold falló")
             golds = sorted(self.paths.gold.glob("*.parquet"))
             return [rows_artifact(g, self.paths.home, 0) for g in golds], {"nodos": len(r["results"])}
+        if kind == "dbt_domain":  # models of a domain manifest (domains/<name>.yaml), E10-S2
+            from cardplat.transform import build
+
+            name = payload["select"]
+            (self.paths.lake / name).mkdir(parents=True, exist_ok=True)  # dbt writes external models here
+            r = build(self.paths, name)
+            if not r["success"]:
+                raise RuntimeError(f"dbt {name} falló")
+            outs = sorted((self.paths.lake / name).glob("*.parquet"))
+            return [rows_artifact(o, self.paths.home, 0) for o in outs], {"nodos": len(r["results"])}
         raise ValueError(kind)
 
 

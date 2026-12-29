@@ -16,7 +16,7 @@ def test_e10_s3_ac1_manifiesto_provisiona_todo(tmp_home, tmp_path):
     assert (tmp_path / "models/fraude/fraude_bloqueos_diarios.sql").exists()
     sch = yaml.safe_load((tmp_path / "models/fraude/schema.yml").read_text())
     assert all(x["config"]["meta"]["owner"] == "Lupa" and x["columns"] for x in sch["models"])
-    ast.parse((tmp_path / "dags/dominio_fraude.py").read_text())
+    ast.parse((tmp_path / "dags/cardplat_daily.py").read_text())
     entry = json.loads((tmp_home.state / "catalog/domains/fraude.json").read_text())
     assert entry["owner"] == "Lupa" and len(r["created"]) >= 6
 

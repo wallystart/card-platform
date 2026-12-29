@@ -1,0 +1,113 @@
+# Airflow for the card platform on Gilbert (E10-S2). Lightest setup that runs: LocalExecutor + Postgres.
+# No redis/celery/worker/triggerer. Based on the official docker-compose of Airflow 3.4.1.
+# Usage (on Gilbert, in ~/card-platform/airflow): docker compose -p card-platform-airflow up -d --build
+name: card-platform-airflow
+
+x-airflow-common: &airflow-common
+  build: .
+  image: cardplat-airflow:3.4.1
+  env_file: [.env]
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__PARALLELISM: "4"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/auth/passwords.json
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    # the card platform: same absolute path as on the host, so reports and the ledger agree with host runs
+    CARDPLAT_REPO: ${CARDPLAT_APP}
+    UV_PROJECT_ENVIRONMENT: /opt/cardplat/venv
+    UV_CACHE_DIR: /opt/cardplat/uv-cache
+    UV_PYTHON_DOWNLOADS: never
+  volumes:
+    - ${CARDPLAT_APP}/infra/airflow/dags:/opt/airflow/dags:ro
+    - ${CARDPLAT_APP}:${CARDPLAT_APP}
+    - ${HOME}/.config/cardplat:/home/airflow/.config/cardplat:ro   # vault key: same tokens as host runs
+    - ./logs:/opt/airflow/logs
+    - ./auth:/opt/airflow/auth
+    - ./cardplat:/opt/cardplat          # platform venv + uv cache (host dir, owned by AIRFLOW_UID)
+  user: "${AIRFLOW_UID}:0"
+  depends_on: &airflow-depends
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes: [postgres-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  airflow-init:   # one-shot: migrate the metadata DB and install the platform venv
+    <<: *airflow-common
+    command:   # the image entrypoint registers AIRFLOW_UID as a user, then runs `bash -c`
+      - bash
+      - -c
+      - |
+        set -e
+        airflow db migrate
+        cd "$${CARDPLAT_REPO}"
+        uv sync --frozen --quiet
+        uv run --frozen python -c "import cardplat, duckdb, dbt"
+        echo init-ok
+
+  airflow-apiserver:
+    <<: *airflow-common
+    command: api-server
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    depends_on:
+      <<: *airflow-depends
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type SchedulerJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    depends_on:
+      <<: *airflow-depends
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-dag-processor:
+    <<: *airflow-common
+    command: dag-processor
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type DagProcessorJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    depends_on:
+      <<: *airflow-depends
+      airflow-init:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-db:
