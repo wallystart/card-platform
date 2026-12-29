@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cardplat://contracts/events/auth_request/v2",
+  "title": "auth_request v2",
+  "description": "v2 compatible: agrega wallet_type opcional (pagos agénticos/wallets).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "const": "auth_request"
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    "schema_version": {
+      "const": "v2"
+    },
+    "auth_id": {
+      "type": "string"
+    },
+    "card_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "merchant_id": {
+      "type": "string"
+    },
+    "mcc": {
+      "type": "string"
+    },
+    "merchant_country": {
+      "type": "string"
+    },
+    "txn_amount_minor": {
+      "type": "integer"
+    },
+    "txn_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "billing_amount_minor": {
+      "type": "integer"
+    },
+    "billing_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "fx_rate": {
+      "type": "number"
+    },
+    "installments": {
+      "type": "integer"
+    },
+    "entry_mode": {
+      "enum": [
+        "ecommerce",
+        "chip"
+      ]
+    },
+    "wallet_type": {
+      "enum": [
+        "agentic",
+        "device_wallet",
+        "none"
+      ]
+    }
+  },
+  "required": [
+    "account_id",
+    "auth_id",
+    "billing_amount_minor",
+    "billing_currency",
+    "card_id",
+    "entry_mode",
+    "event_id",
+    "event_ts",
+    "event_type",
+    "fx_rate",
+    "installments",
+    "mcc",
+    "merchant_country",
+    "merchant_id",
+    "region",
+    "schema_version",
+    "txn_amount_minor",
+    "txn_currency"
+  ]
+}

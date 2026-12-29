@@ -1,0 +1,6 @@
+# SINTÉTICO. La inflación mensual de AR pasa de 4% a 12% y la de BR de 0.4% a 2.5% el día 2.
+name: inflation_spike
+description: "Pico inflacionario: AR 12% mensual y BR 2.5% mensual desde el día 2 (valores sintéticos)."
+changes:
+  - {day: 2, market: AR, set: {inflation_monthly_pct: 12.0}}
+  - {day: 2, market: BR, set: {inflation_monthly_pct: 2.5}}

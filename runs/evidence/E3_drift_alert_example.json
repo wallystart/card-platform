@@ -1,0 +1,14 @@
+[
+  {
+    "type": "schema_drift",
+    "severity": "high",
+    "contract": "ops_event",
+    "version": "v2",
+    "count": 4,
+    "unexpected_fields": [
+      "block_reason"
+    ],
+    "date": "2026-12-03",
+    "for_agent": "Lupa"
+  }
+]

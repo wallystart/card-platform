@@ -1,0 +1,29 @@
+# GENERADO por cardplat.playbooks.resolver — no editar a mano. Valores sintéticos.
+program_id: QU-BR
+client: QuickBite
+country: BR
+market: BR
+product: virtual_credit_card
+billing_currency: BRL
+settlement_rail: local_fiat
+cost_disclosure_metric: CET
+apr_pct: 36.0
+disclosed_rate_pct: 45.9561
+max_rate_cap_pct: null
+initial_line_minor: 168000
+line_currency: BRL
+line_indexation_monthly_pct: null
+min_score: 620
+grace_days: 20
+installments_enabled: true
+installments_max: 6
+installments_interest_free_max: 3
+statement_cycle_days: 30
+days_to_block: 30
+kyc_level: 2
+status: blocked
+conflicts:
+- COST_METRIC_MISMATCH
+- INSTALLMENTS_EXPECTED_INTEREST_FREE
+- KYC_BELOW_MARKET
+synthetic: true

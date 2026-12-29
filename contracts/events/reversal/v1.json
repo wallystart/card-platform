@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cardplat://contracts/events/reversal/v1",
+  "title": "reversal v1",
+  "description": "Reversa total de una autorización.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "const": "reversal"
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    "schema_version": {
+      "const": "v1"
+    },
+    "auth_id": {
+      "type": "string"
+    },
+    "reversal_amount_minor": {
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "auth_id",
+    "currency",
+    "event_id",
+    "event_ts",
+    "event_type",
+    "reason",
+    "region",
+    "reversal_amount_minor",
+    "schema_version"
+  ]
+}

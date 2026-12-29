@@ -1,0 +1,16 @@
+name: cardplat
+version: "1.0"
+profile: cardplat
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: [target]
+vars:
+  lake: "{{ env_var('CARDPLAT_HOME') }}/lake"
+models:
+  cardplat:
+    silver:
+      +materialized: external
+    gold:
+      +materialized: external

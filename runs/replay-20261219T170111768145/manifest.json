@@ -1,0 +1,83 @@
+{
+  "business_date": "2026-12-03",
+  "extra": {
+    "after": {
+      "presentments": [
+        1079,
+        1884268221
+      ],
+      "recon_exceptions": 358,
+      "settlements": [
+        5,
+        1560502475
+      ],
+      "transactions": [
+        1168,
+        2041826559
+      ]
+    },
+    "before": {
+      "presentments": [
+        1079,
+        1884268221
+      ],
+      "recon_exceptions": 358,
+      "settlements": [
+        5,
+        1560502475
+      ],
+      "transactions": [
+        1168,
+        2041826559
+      ]
+    },
+    "totals_equal": true
+  },
+  "git_sha": "2106a31",
+  "params": {
+    "day": "2026-12-03",
+    "mode": "replay"
+  },
+  "result": "ok",
+  "row_counts": {
+    "bronze.auth_request": 1168,
+    "bronze.auth_response": 1168,
+    "bronze.dedupe_dropped": 12,
+    "bronze.incremental_auth": 19,
+    "bronze.ops_event": 4,
+    "bronze.presentments": 1079,
+    "bronze.reversal": 45,
+    "bronze.settlements": 5,
+    "bronze.usdc_transfers": 0,
+    "dlq.events": 4,
+    "recon.batches": 61,
+    "recon.exceptions": 358,
+    "recon.matches": 7761,
+    "recon.transactions": 8326
+  },
+  "run_id": "replay-20261219T170111768145",
+  "seed": 0,
+  "stages": {
+    "dbt_silver": {
+      "seconds": 2.198,
+      "status": "ok"
+    },
+    "reconcile": {
+      "seconds": 0.118,
+      "status": "ok"
+    },
+    "reingest": {
+      "seconds": 0.313,
+      "status": "ok"
+    },
+    "totals_after": {
+      "seconds": 0.002,
+      "status": "ok"
+    },
+    "totals_before": {
+      "seconds": 0.013,
+      "status": "ok"
+    }
+  },
+  "started_at": "2026-12-19T17:01:11+00:00"
+}

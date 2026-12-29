@@ -1,0 +1,28 @@
+# GENERADO por cardplat.playbooks.resolver — no editar a mano. Valores sintéticos.
+program_id: QU-PE
+client: QuickBite
+country: PE
+market: GLOBAL
+product: virtual_credit_card
+billing_currency: USD
+settlement_rail: usdc
+cost_disclosure_metric: APR
+apr_pct: 36.0
+disclosed_rate_pct: 36.0
+max_rate_cap_pct: null
+initial_line_minor: 30000
+line_currency: USD
+line_indexation_monthly_pct: null
+min_score: 620
+grace_days: 20
+installments_enabled: false
+installments_max: 1
+installments_interest_free_max: 0
+statement_cycle_days: 30
+days_to_block: 30
+kyc_level: 2
+status: blocked
+conflicts:
+- NO_LOCAL_ISSUING_USE_GLOBAL
+- KYC_BELOW_MARKET
+synthetic: true

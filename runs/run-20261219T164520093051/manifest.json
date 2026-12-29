@@ -1,0 +1,22 @@
+{
+  "business_date": "2026-12-01",
+  "extra": {},
+  "git_sha": "31308cb",
+  "params": {
+    "days": 7,
+    "scale": "small",
+    "start": "2026-12-01",
+    "users": 2000
+  },
+  "result": "ok",
+  "row_counts": {},
+  "run_id": "run-20261219T164520093051",
+  "seed": 42,
+  "stages": {
+    "bootstrap": {
+      "seconds": 0.0,
+      "status": "ok"
+    }
+  },
+  "started_at": "2026-12-19T16:45:20+00:00"
+}

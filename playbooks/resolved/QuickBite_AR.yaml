@@ -1,0 +1,31 @@
+# GENERADO por cardplat.playbooks.resolver — no editar a mano. Valores sintéticos.
+program_id: QU-AR
+client: QuickBite
+country: AR
+market: AR
+product: virtual_credit_card
+billing_currency: ARS
+settlement_rail: local_fiat
+cost_disclosure_metric: CFT
+apr_pct: 36.0
+disclosed_rate_pct: 53.4002
+max_rate_cap_pct: null
+initial_line_minor: 36000000
+line_currency: ARS
+line_indexation_monthly_pct: 4.0
+min_score: 620
+grace_days: 20
+installments_enabled: true
+installments_max: 6
+installments_interest_free_max: 3
+statement_cycle_days: 30
+days_to_block: 30
+kyc_level: 2
+status: blocked
+conflicts:
+- FX_PRICING_IN_CONTROLLED_MARKET
+- COST_METRIC_MISMATCH
+- INSTALLMENTS_EXPECTED_INTEREST_FREE
+- KYC_BELOW_MARKET
+- CREDIT_LINE_EROSION_BY_INFLATION
+synthetic: true

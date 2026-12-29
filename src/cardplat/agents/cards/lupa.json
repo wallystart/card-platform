@@ -1,0 +1,29 @@
+{
+  "name": "Lupa",
+  "role": "calidad",
+  "description": "Revisa DLQ, drift y tests fallidos; clasifica y propone corrección",
+  "capabilities": [
+    "clasificar DLQ",
+    "detectar drift",
+    "proponer corrección"
+  ],
+  "inputs": [
+    "_dlq",
+    "resultados dbt"
+  ],
+  "outputs": [
+    "propuestas de corrección"
+  ],
+  "allowed_tools": [
+    "lectura de DLQ",
+    "gateway"
+  ],
+  "limits": {
+    "never": [
+      "Corrige datos de plata"
+    ],
+    "money_actions": "solo propone → pendiente_humano"
+  },
+  "version": "1.0",
+  "protocol": "a2a-lite/ledger"
+}

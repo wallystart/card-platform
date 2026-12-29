@@ -1,0 +1,39 @@
+{
+  "scenario": "inflation_spike",
+  "checkpoints": [
+    0,
+    2
+  ],
+  "diffs": [
+    {
+      "day": 2,
+      "country": "AR",
+      "field": "line_indexation_monthly_pct",
+      "before": 4.0,
+      "after": 12.0
+    },
+    {
+      "day": 2,
+      "country": "BR",
+      "field": "line_indexation_monthly_pct",
+      "before": null,
+      "after": 2.5
+    },
+    {
+      "day": 2,
+      "country": "BR",
+      "field": "conflicts",
+      "before": [
+        "COST_METRIC_MISMATCH",
+        "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+        "KYC_BELOW_MARKET"
+      ],
+      "after": [
+        "COST_METRIC_MISMATCH",
+        "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+        "KYC_BELOW_MARKET",
+        "CREDIT_LINE_EROSION_BY_INFLATION"
+      ]
+    }
+  ]
+}

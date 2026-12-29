@@ -1,0 +1,45 @@
+# Registro de contratos. accepted=false → la ingesta manda esos eventos a la DLQ como drift.
+events:
+  auth_request:
+    domain: Transacciones
+    owner: Forja
+    versions:
+      v1: {accepted: true, compatibility: base}
+      v2: {accepted: true, compatibility: backward, note: "agrega wallet_type opcional"}
+  auth_response:
+    domain: Transacciones
+    owner: Forja
+    versions: {v1: {accepted: true, compatibility: base}}
+  reversal:
+    domain: Transacciones
+    owner: Forja
+    versions: {v1: {accepted: true, compatibility: base}}
+  incremental_auth:
+    domain: Transacciones
+    owner: Forja
+    versions: {v1: {accepted: true, compatibility: base}}
+  ops_event:
+    domain: Operaciones
+    owner: Lupa
+    event_types: [card_blocked, card_unblocked, manual_adjustment]
+    versions:
+      v1: {accepted: true, compatibility: base}
+      v2: {accepted: false, compatibility: breaking, note: "renombra reason → block_reason; requiere migración"}
+  statement_issued:
+    domain: Lending
+    owner: Forja
+    versions: {v1: {accepted: true, compatibility: base}}
+  payment_received:
+    domain: Lending
+    owner: Forja
+    versions: {v1: {accepted: true, compatibility: base}}
+  credit_line_paused:
+    domain: Lending
+    owner: Forja
+    versions: {v1: {accepted: true, compatibility: base}}
+files:
+  presentment: {domain: Conciliación, owner: Balanza, versions: {v1: {accepted: true, compatibility: base}}, pii: pan}
+  settlement: {domain: Conciliación, owner: Balanza, versions: {v1: {accepted: true, compatibility: base}}}
+  usdc_transfer: {domain: Conciliación, owner: Balanza, versions: {v1: {accepted: true, compatibility: base}}}
+  card_issuance: {domain: Transacciones, owner: Forja, versions: {v1: {accepted: true, compatibility: base}}, pii: pan}
+  credit_position: {domain: Lending, owner: Forja, versions: {v1: {accepted: true, compatibility: base}}}

@@ -1,0 +1,70 @@
+{
+  "business_date": "2026-12-01",
+  "extra": {
+    "programs": {
+      "QuickBite": {
+        "AR": "blocked",
+        "BR": "blocked",
+        "CL": "blocked",
+        "CO": "blocked",
+        "MX": "blocked",
+        "PE": "blocked"
+      }
+    },
+    "truth_anomalies": 358
+  },
+  "git_sha": "32af59b",
+  "params": {
+    "days": 7,
+    "scale": "small",
+    "scenario": "base",
+    "start": "2026-12-01",
+    "users": 2000
+  },
+  "result": "ok",
+  "row_counts": {
+    "bronze.accounts": 2000,
+    "bronze.auth_request": 8326,
+    "bronze.auth_response": 8326,
+    "bronze.card_tokens": 2000,
+    "bronze.cards": 2000,
+    "bronze.dedupe_dropped": 69,
+    "bronze.incremental_auth": 137,
+    "bronze.merchants": 154,
+    "bronze.ops_event": 46,
+    "bronze.presentments": 7761,
+    "bronze.programs": 6,
+    "bronze.reversal": 352,
+    "bronze.settlements": 61,
+    "bronze.usdc_transfers": 10,
+    "bronze.users": 2000,
+    "dlq.events": 10,
+    "program_configs": 6,
+    "synth.auths": 8326,
+    "synth.cards": 2000,
+    "synth.events": 17266,
+    "synth.merchants": 154,
+    "synth.ops_events": 56,
+    "synth.presentments": 7761,
+    "synth.settlement_batches": 61,
+    "synth.usdc_transfers": 10,
+    "synth.users": 2000
+  },
+  "run_id": "run-20261219T165546638765",
+  "seed": 42,
+  "stages": {
+    "generate": {
+      "seconds": 0.359,
+      "status": "ok"
+    },
+    "ingest": {
+      "seconds": 1.815,
+      "status": "ok"
+    },
+    "resolve_playbooks": {
+      "seconds": 0.049,
+      "status": "ok"
+    }
+  },
+  "started_at": "2026-12-19T16:55:46+00:00"
+}

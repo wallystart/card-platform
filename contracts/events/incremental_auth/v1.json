@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cardplat://contracts/events/incremental_auth/v1",
+  "title": "incremental_auth v1",
+  "description": "Autorización incremental sobre una existente.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "const": "incremental_auth"
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    "schema_version": {
+      "const": "v1"
+    },
+    "auth_id": {
+      "type": "string"
+    },
+    "add_txn_amount_minor": {
+      "type": "integer"
+    },
+    "add_billing_amount_minor": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "add_billing_amount_minor",
+    "add_txn_amount_minor",
+    "auth_id",
+    "event_id",
+    "event_ts",
+    "event_type",
+    "region",
+    "schema_version"
+  ]
+}

@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: dim_fx_inflation
+    description: "Tipos de cambio (oficial/paralelo) e índice de inflación sintéticos por día, con deflactor."
+    config: {meta: {owner: Brújula, domain: Transacciones, glossary: [tipo de cambio, inflación]}, tags: [sintetico]}
+    columns:
+      - name: deflator
+        data_tests: [not_null]
+  - name: fct_card_spend_daily
+    description: "Gasto aprobado por día, programa y moneda: nominal, USD y moneda local real."
+    config: {meta: {owner: Brújula, domain: Transacciones, glossary: [gasto, moneda real]}, tags: [financiero]}
+    columns:
+      - name: spend_minor
+        data_tests: [not_null]
+  - name: rpt_ar_nominal_vs_real
+    description: "Argentina: gasto nominal vs real (deflactado) vs USD, por día y mes."
+    config: {meta: {owner: Brújula, domain: Transacciones, glossary: [moneda real, inflación]}, tags: [financiero, sintetico]}
+  - name: dim_customer
+    description: "Clientes con la única definición de cliente activo del proyecto."
+    config: {meta: {owner: Mapa, domain: Lending, glossary: [cliente activo]}, tags: []}
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: is_active
+        data_tests: [not_null]
+  - name: fct_credit_portfolio
+    description: "Cartera de crédito diaria por programa: saldo, utilización, mora por tramo, líneas pausadas."
+    config: {meta: {owner: Forja, domain: Lending, glossary: [mora, línea de crédito]}, tags: [financiero]}
+    columns:
+      - name: accounts
+        data_tests: [not_null]
+  - name: fct_recon_daily
+    description: "Estado de conciliación por día y moneda."
+    config: {meta: {owner: Balanza, domain: Conciliación, glossary: [conciliado, presentación, liquidación]}, tags: [financiero]}
+  - name: fct_program_kpis
+    description: "KPIs por programa y país: activos, aprobación, gasto, conciliación, excepciones y mora."
+    config: {meta: {owner: Brújula, domain: Lending, glossary: [cliente activo, conciliado, monto en riesgo, CFT/APR]}, tags: [financiero]}
+    columns:
+      - name: program_id
+        data_tests: [unique, not_null]

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cardplat://contracts/events/auth_response/v1",
+  "title": "auth_response v1",
+  "description": "Respuesta del autorizador; approval_code es la referencia que vuelve en la presentación.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "const": "auth_response"
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    "schema_version": {
+      "const": "v1"
+    },
+    "auth_id": {
+      "type": "string"
+    },
+    "approved": {
+      "type": "boolean"
+    },
+    "response_code": {
+      "type": "string"
+    },
+    "decline_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approval_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "approval_code",
+    "approved",
+    "auth_id",
+    "decline_reason",
+    "event_id",
+    "event_ts",
+    "event_type",
+    "region",
+    "response_code",
+    "schema_version"
+  ]
+}

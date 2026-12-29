@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cardplat://contracts/files/presentment/v1",
+  "title": "presentment v1",
+  "description": "Fila del CSV de presentaciones de la red. Trae PAN: se tokeniza antes de bronze.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "presentment_id": {
+      "type": "string"
+    },
+    "auth_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pan": {
+      "type": "string"
+    },
+    "merchant_id": {
+      "type": "string"
+    },
+    "mcc": {
+      "type": "string"
+    },
+    "txn_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "presentment_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "txn_amount_minor": {
+      "type": "integer"
+    },
+    "txn_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "billing_amount_minor": {
+      "type": "integer"
+    },
+    "billing_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "interchange_fee_minor": {
+      "type": "integer"
+    },
+    "batch_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "presentment_id",
+    "auth_ref",
+    "pan",
+    "merchant_id",
+    "mcc",
+    "txn_date",
+    "presentment_date",
+    "txn_amount_minor",
+    "txn_currency",
+    "billing_amount_minor",
+    "billing_currency",
+    "interchange_fee_minor",
+    "batch_id"
+  ]
+}

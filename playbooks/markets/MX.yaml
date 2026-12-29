@@ -1,0 +1,12 @@
+# VALORES SINTÉTICOS: parámetros inventados para el ejercicio, NO la regulación ni los datos reales del país.
+country: MX
+currency: MXN
+local_issuing: true
+fx_regime: {type: free, usd_rate: 18.5}
+inflation_monthly_pct: 0.4
+installments: {allowed: true, interest_free_common: true, max: 24}
+cost_disclosure_metric: CAT
+max_rate_cap_pct: null
+data_residency: any
+settlement: local_fiat
+kyc_level_required: 2

@@ -1,0 +1,45 @@
+[project]
+name = "cardplat"
+version = "0.1.0"
+description = "Card Platform + Agentic Data Team (proyecto de práctica, datos sintéticos)"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "pydantic>=2.8",
+  "pyyaml>=6",
+  "duckdb>=1.1",
+  "pyarrow>=17",
+  "jsonschema>=4.23",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+  "streamlit>=1.38",
+  "pandas>=2.2",
+  "dbt-duckdb>=1.9",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=1.0"]
+iceberg = ["pyiceberg[sql-sqlite,pyarrow]>=0.9"]
+
+[dependency-groups]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cardplat"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+[tool.ruff.lint.per-file-ignores]
+"src/cardplat/api/app.py" = ["B008"]  # Depends/Query en defaults es el patrón idiomático de FastAPI

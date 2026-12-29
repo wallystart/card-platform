@@ -1,0 +1,16 @@
+{
+  "scenario": "ar_devaluation_shock",
+  "checkpoints": [
+    0,
+    4
+  ],
+  "diffs": [
+    {
+      "day": 4,
+      "country": "AR",
+      "field": "initial_line_minor",
+      "before": 36000000,
+      "after": 46800000
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+## GET /cards/C000010
+{"card_id":"C000010","user_id":"U000010","account_id":"A000010","program_id":"QU-BR","card_type":"virtual","last4":"2288","pan_token":"tok_9ee2e651f556451bc3b0dc8511782596","status":"active","block_reason":null,"issued_date":"2026-05-16","status_source":"silver"}
+## PATCH /cards/C000010 (bloqueo)
+{"card_id":"C000010","user_id":"U000010","account_id":"A000010","program_id":"QU-BR","card_type":"virtual","last4":"2288","pan_token":"tok_9ee2e651f556451bc3b0dc8511782596","status":"blocked","block_reason":"fraud","issued_date":"2026-05-16","status_source":"ops (pendiente de pipeline)"}
+## GET /transactions?user_id=U000010&page_size=2
+{"items":[{"auth_id":"10f2094c-4c3d-4ff4-9f08-8442b63c0a02","card_id":"C000010","user_id":"U000010","auth_ts":"2026-12-07 12:38:41.034013","merchant_id":"M00025","mcc":"5814","txn_amount_minor":19246,"txn_currency":"BRL","billing_amount_minor":19246,"billing_currency":"BRL","installments":1,"status":"APPROVED","reconciliation_state":"SETTLED"},{"auth_id":"7169edb9-47df-4783-986c-09ffbbe640af","card_id":"C000010","user_id":"U000010","auth_ts":"2026-12-07 11:41:49.158372","merchant_id":"M00033","mcc":"5812","txn_amount_minor":25833,"txn_currency":"BRL","billing_amount_minor":25833,"billing_currency":"BRL","installments":1,"status":"APPROVED","reconciliation_state":"SETTLED"}],"page":1,"page_size":2,"total":4,"next_page":2}
+## GET /programs/QuickBite/CO
+{"program_id":"QU-CO","client":"QuickBite","country":"CO","market":"CO","product":"virtual_credit_card","billing_currency":"COP","settlement_rail":"local_fiat","cost_disclosure_metric":"EA","apr_pct":34.1233,"disclosed_rate_pct":39.9999,"max_rate_cap_pct":40.0,"initial_line_minor":123000000,"line_currency":"COP","line_indexation_monthly_pct":null,"min_score":620,"grace_days":20,"installments_enabled":true,"installments_max":6,"installments_interest_free_max":0,"statement_cycle_days":30,"days_to_block":30,"kyc_level":1,"status":"blocked","conflicts":["COST_METRIC_MISMATCH","RATE_ABOVE_CAP"],"synthetic":true}
+## sin token
+401
+absorbidos 1
+{'card_id': 'C000010', 'user_id': 'U000010', 'account_id': 'A000010', 'program_id': 'QU-BR', 'card_type': 'virtual', 'last4': '2288', 'pan_token': 'tok_9ee2e651f556451bc3b0dc8511782596', 'status': 'blocked', 'block_reason': 'fraud', 'issued_date': '2026-05-16', 'status_source': 'silver'}

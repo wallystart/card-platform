@@ -1,0 +1,7 @@
+  program_id country billing_currency settlement_rail program_status  customers  active_customers  approval_rate  spend_minor  spend_usd_minor  reconciled_rate  open_exceptions  amount_at_risk_usd_minor  dpd30p_rate
+0      QU-AR      AR              ARS      local_fiat        blocked        586               521         0.9703   5265681981          4370687           0.9890               59                     84897       0.0410
+1      QU-BR      BR              BRL      local_fiat        blocked        413               369         0.9748     17326766          3071844           0.9853               46                     53062       0.0508
+2      QU-CL      CL              USD            usdc        blocked        102                89         0.9705       794723           794723           0.5368               17                      4244       0.0294
+3      QU-CO      CO              COP      local_fiat        blocked        277               249         0.9700   8615473630          2107240           0.8468               39                     24246       0.0469
+4      QU-MX      MX              MXN      local_fiat        blocked        517               459         0.9736     77728908          4212693           0.9825               60                     67247       0.0735
+5      QU-PE      PE              USD            usdc        blocked        105                96         0.9719       857977           857977           0.5452               22                     25634       0.0762

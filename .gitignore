@@ -1,0 +1,13 @@
+lake/
+state/
+runs/**/*.parquet
+.venv/
+__pycache__/
+.env
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+runs/**/*.duckdb

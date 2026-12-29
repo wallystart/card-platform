@@ -1,0 +1,102 @@
+{
+  "business_date": "2026-12-01",
+  "extra": {
+    "dbt_gold": {
+      "failed": [],
+      "success": true
+    },
+    "dbt_silver": {
+      "failed": [],
+      "success": true
+    },
+    "programs": {
+      "QuickBite": {
+        "AR": "blocked",
+        "BR": "blocked",
+        "CL": "blocked",
+        "CO": "blocked",
+        "MX": "blocked",
+        "PE": "blocked"
+      }
+    },
+    "truth_anomalies": 374
+  },
+  "git_sha": "e0dd7a6",
+  "params": {
+    "days": 7,
+    "scale": "small",
+    "scenario": "base",
+    "start": "2026-12-01",
+    "users": 2000
+  },
+  "result": "ok",
+  "row_counts": {
+    "bronze.accounts": 2000,
+    "bronze.auth_request": 8326,
+    "bronze.auth_response": 8326,
+    "bronze.card_tokens": 2000,
+    "bronze.cards": 2000,
+    "bronze.credit_line_paused": 157,
+    "bronze.credit_positions": 14000,
+    "bronze.dedupe_dropped": 74,
+    "bronze.incremental_auth": 137,
+    "bronze.merchants": 154,
+    "bronze.ops_event": 192,
+    "bronze.payment_received": 452,
+    "bronze.presentments": 7761,
+    "bronze.programs": 6,
+    "bronze.reversal": 352,
+    "bronze.settlements": 61,
+    "bronze.statement_issued": 505,
+    "bronze.usdc_transfers": 10,
+    "bronze.users": 2000,
+    "dbt.gold_nodes": 16,
+    "dbt.silver_nodes": 63,
+    "dlq.events": 21,
+    "program_configs": 6,
+    "recon.batches": 61,
+    "recon.exceptions": 374,
+    "recon.matches": 7761,
+    "recon.transactions": 8326,
+    "synth.auths": 8326,
+    "synth.cards": 2000,
+    "synth.credit_events": 1114,
+    "synth.credit_positions": 14000,
+    "synth.events": 18542,
+    "synth.merchants": 154,
+    "synth.ops_events": 213,
+    "synth.presentments": 7761,
+    "synth.settlement_batches": 61,
+    "synth.usdc_transfers": 10,
+    "synth.users": 2000
+  },
+  "run_id": "run-20261219T172702493631",
+  "seed": 42,
+  "stages": {
+    "dbt_gold": {
+      "seconds": 1.138,
+      "status": "ok"
+    },
+    "dbt_silver": {
+      "seconds": 2.558,
+      "status": "ok"
+    },
+    "generate": {
+      "seconds": 0.429,
+      "status": "ok"
+    },
+    "ingest": {
+      "seconds": 2.685,
+      "status": "ok"
+    },
+    "reconcile": {
+      "seconds": 0.127,
+      "status": "ok"
+    },
+    "resolve_playbooks": {
+      "seconds": 0.049,
+      "status": "ok"
+    }
+  },
+  "started_at": "2026-12-19T17:27:02+00:00"
+}

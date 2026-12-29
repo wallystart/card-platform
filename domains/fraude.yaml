@@ -1,0 +1,29 @@
+# Manifiesto de dominio: agregar este archivo provisiona el dominio completo (carpetas, dbt, catálogo, tests, DAG).
+name: fraude
+display_name: Fraude
+owner: Lupa
+description: "Señales de fraude a partir de bloqueos de consola y rechazos por sospecha (datos sintéticos)."
+schedule: "30 6 * * *"
+sla_minutes: 60
+glossary: [cliente activo]
+models:
+  - name: fraude_bloqueos_diarios
+    description: "Bloqueos de tarjeta por día y motivo (consola, call center y cobranza)."
+    sql: |
+      select event_date, reason, actor = 'collections-engine' as es_cobranza, count(*) as bloqueos
+      from {{ ref('ops_events') }}
+      where event_type = 'card_blocked'
+      group by 1, 2, 3
+    tests:
+      event_date: [not_null]
+      bloqueos: [not_null]
+  - name: fraude_rechazos_sospechosos
+    description: "Autorizaciones rechazadas por sospecha de fraude, por día y MCC."
+    sql: |
+      select auth_date, mcc, count(*) as rechazos, cast(sum(billing_amount_minor) as bigint) as monto_minor
+      from {{ ref('transactions') }}
+      where decline_reason = 'suspected_fraud'
+      group by 1, 2
+    tests:
+      auth_date: [not_null]
+      rechazos: [not_null]

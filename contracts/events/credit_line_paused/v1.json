@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cardplat://contracts/events/credit_line_paused/v1",
+  "title": "credit_line_paused v1",
+  "description": "Pausa de línea por mora (análogo al webhook real).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "const": "credit_line_paused"
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    "schema_version": {
+      "const": "v1"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "dpd": {
+      "type": "integer"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "account_id",
+    "dpd",
+    "event_id",
+    "event_ts",
+    "event_type",
+    "reason",
+    "region",
+    "schema_version"
+  ]
+}

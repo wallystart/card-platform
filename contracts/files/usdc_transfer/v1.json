@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cardplat://contracts/files/usdc_transfer/v1",
+  "title": "usdc_transfer v1",
+  "description": "Transferencia on-chain simulada (USDC, 6 decimales).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tx_hash": {
+      "type": "string"
+    },
+    "block_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "block_number": {
+      "type": "integer"
+    },
+    "token": {
+      "const": "USDC"
+    },
+    "amount_units": {
+      "type": "integer"
+    },
+    "decimals": {
+      "const": 6
+    },
+    "from_wallet": {
+      "type": "string"
+    },
+    "to_wallet": {
+      "type": "string"
+    },
+    "memo": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "tx_hash",
+    "block_ts",
+    "block_number",
+    "token",
+    "amount_units",
+    "decimals",
+    "from_wallet",
+    "to_wallet",
+    "memo"
+  ]
+}

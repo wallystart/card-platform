@@ -1,0 +1,94 @@
+{
+  "columna": "silver.transactions.final_billing_amount_minor",
+  "usan_la_columna_directo": [
+    "gold.fct_card_spend_daily",
+    "recon.recon_batches",
+    "recon.recon_exceptions",
+    "recon.recon_matches",
+    "recon.recon_transactions",
+    "silver.installments"
+  ],
+  "impacto_total": 16,
+  "por_capa": {
+    "dashboard": [
+      {
+        "fqn": "dashboard.consola_operaciones",
+        "owner": "Lupa"
+      },
+      {
+        "fqn": "dashboard.tablero_negocio",
+        "owner": "Brújula"
+      },
+      {
+        "fqn": "dashboard.tablero_roi",
+        "owner": "Brújula"
+      }
+    ],
+    "gold": [
+      {
+        "fqn": "gold.fct_card_spend_daily",
+        "owner": "Brújula"
+      },
+      {
+        "fqn": "gold.fct_program_kpis",
+        "owner": "Brújula"
+      },
+      {
+        "fqn": "gold.fct_recon_daily",
+        "owner": "Balanza"
+      },
+      {
+        "fqn": "gold.rpt_ar_nominal_vs_real",
+        "owner": "Brújula"
+      }
+    ],
+    "metric": [
+      {
+        "fqn": "metric.erosion_inflacion_ar",
+        "owner": "Brújula"
+      },
+      {
+        "fqn": "metric.gasto_usd",
+        "owner": "Brújula"
+      },
+      {
+        "fqn": "metric.monto_en_riesgo_usd",
+        "owner": "Balanza"
+      },
+      {
+        "fqn": "metric.tasa_conciliacion",
+        "owner": "Balanza"
+      }
+    ],
+    "recon": [
+      {
+        "fqn": "recon.recon_batches",
+        "owner": "Balanza"
+      },
+      {
+        "fqn": "recon.recon_exceptions",
+        "owner": "Balanza"
+      },
+      {
+        "fqn": "recon.recon_matches",
+        "owner": "Balanza"
+      },
+      {
+        "fqn": "recon.recon_transactions",
+        "owner": "Balanza"
+      }
+    ],
+    "silver": [
+      {
+        "fqn": "silver.installments",
+        "owner": "Forja"
+      }
+    ]
+  },
+  "owners_a_avisar": [
+    "Balanza",
+    "Brújula",
+    "Forja",
+    "Lupa"
+  ]
+}

@@ -1,0 +1,40 @@
+# GENERADO desde domains/fraude.yaml por cardplat.platform.domains — no editar a mano.
+version: 2
+models:
+- name: fraude_bloqueos_diarios
+  description: Bloqueos de tarjeta por día y motivo (consola, call center y cobranza).
+  config:
+    materialized: external
+    meta:
+      owner: Lupa
+      domain: Fraude
+      glossary: &id001
+      - cliente activo
+      provisioned_by: domains/fraude.yaml
+    tags:
+    - fraude
+  columns:
+  - name: event_date
+    data_tests:
+    - not_null
+  - name: bloqueos
+    data_tests:
+    - not_null
+- name: fraude_rechazos_sospechosos
+  description: Autorizaciones rechazadas por sospecha de fraude, por día y MCC.
+  config:
+    materialized: external
+    meta:
+      owner: Lupa
+      domain: Fraude
+      glossary: *id001
+      provisioned_by: domains/fraude.yaml
+    tags:
+    - fraude
+  columns:
+  - name: auth_date
+    data_tests:
+    - not_null
+  - name: rechazos
+    data_tests:
+    - not_null

@@ -1,0 +1,79 @@
+{
+  "QuickBite": {
+    "programs": {
+      "AR": {
+        "status": "blocked",
+        "market": "AR",
+        "billing_currency": "ARS",
+        "rail": "local_fiat",
+        "conflicts": [
+          "FX_PRICING_IN_CONTROLLED_MARKET",
+          "COST_METRIC_MISMATCH",
+          "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+          "KYC_BELOW_MARKET",
+          "CREDIT_LINE_EROSION_BY_INFLATION"
+        ]
+      },
+      "MX": {
+        "status": "blocked",
+        "market": "MX",
+        "billing_currency": "MXN",
+        "rail": "local_fiat",
+        "conflicts": [
+          "COST_METRIC_MISMATCH",
+          "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+          "KYC_BELOW_MARKET"
+        ]
+      },
+      "CO": {
+        "status": "blocked",
+        "market": "CO",
+        "billing_currency": "COP",
+        "rail": "local_fiat",
+        "conflicts": [
+          "COST_METRIC_MISMATCH",
+          "RATE_ABOVE_CAP"
+        ]
+      },
+      "BR": {
+        "status": "blocked",
+        "market": "BR",
+        "billing_currency": "BRL",
+        "rail": "local_fiat",
+        "conflicts": [
+          "COST_METRIC_MISMATCH",
+          "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+          "KYC_BELOW_MARKET"
+        ]
+      },
+      "CL": {
+        "status": "blocked",
+        "market": "GLOBAL",
+        "billing_currency": "USD",
+        "rail": "usdc",
+        "conflicts": [
+          "NO_LOCAL_ISSUING_USE_GLOBAL",
+          "KYC_BELOW_MARKET"
+        ]
+      },
+      "PE": {
+        "status": "blocked",
+        "market": "GLOBAL",
+        "billing_currency": "USD",
+        "rail": "usdc",
+        "conflicts": [
+          "NO_LOCAL_ISSUING_USE_GLOBAL",
+          "KYC_BELOW_MARKET"
+        ]
+      }
+    },
+    "n_conflicts": 17,
+    "scenario_diffs": {
+      "base": 0,
+      "ar_cepo_off": 2,
+      "ar_cepo_on": 1,
+      "ar_devaluation_shock": 1,
+      "inflation_spike": 3
+    }
+  }
+}

@@ -1,0 +1,101 @@
+# card-platform-agents
+
+Plataforma de datos de un emisor y procesador de tarjetas, operada por un equipo de agentes con roles y cerrada por un
+verificador independiente. Es un proyecto de práctica end-to-end: todos los datos, clientes y parámetros de mercado
+son **sintéticos**.
+
+**El caso:** una super-app de delivery global (ficticia: QuickBite) quiere dar crédito para consumos dentro de su app
+en varios países de LatAm. Trae su propio playbook (pricing, underwriting, cobranza) y hay que encajarlo en el
+playbook de cada mercado (inflación alta y control cambiario activable en AR, topes de tasa, cuotas) o en una tarjeta
+global con liquidación en USD/USDC.
+
+![Tablero de agentes](docs/img/tablero_agentes.png)
+
+## Qué hace
+
+```mermaid
+flowchart LR
+  PB[Playbooks<br/>mercado × cliente] --> GEN[Datos sintéticos<br/>+ anomalías etiquetadas]
+  GEN --> LAND[landing<br/>eventos + archivos de red + USDC]
+  LAND -->|contratos + tokenización| BR[bronze]
+  BR -->|dbt| SI[silver] -->|dbt| GO[gold]
+  SI --> REC[Conciliación 3 vías<br/>auth ↔ red ↔ liquidación]
+  REC --> EXC[excepciones<br/>pendiente_humano]
+  GO --> CAT[Catálogo<br/>OpenMetadata + MCP]
+  SI --> API[API + webhooks<br/>consola de operaciones]
+  API -->|bloqueos, ajustes| LAND
+  REC & GO & CAT --> JUEZ{{Verificador}}
+```
+
+- **Playbooks:** resuelve playbook de cliente × playbook de mercado y detecta conflictos (por ejemplo, precios en
+  USD con control cambiario, o una tasa por encima del tope del mercado).
+- **Datos sintéticos** del ciclo completo: KYC, tarjetas, autorizaciones, reversas, presentaciones de la red,
+  liquidación fiat y USDC, crédito, cuotas, mora y bloqueos desde la consola. Con 12 tipos de anomalía inyectada y
+  etiquetada para medir al conciliador.
+- **Ingesta con contratos:** JSON Schema versionado, el PAN se tokeniza antes de bronze (nunca entra al lake),
+  dedupe entre regiones y DLQ para eventos inválidos o con schema drift.
+- **dbt** de silver a gold, con **una sola definición de "cliente activo"** y métricas que muestran su SQL y su
+  confianza calculada.
+- **Conciliación de 3 vías** con máquina de estados por transacción. Ninguna diferencia de plata se resuelve sola:
+  todas quedan en `pendiente_humano`.
+- **API estilo emisor** (FastAPI), webhooks firmados y una consola de operaciones para call center (Streamlit).
+- **Catálogo** en OpenMetadata con dominios, owners, glosario, linaje hasta landing y análisis de impacto de columnas.
+- **Equipo de 8 agentes con nombre** (Atlas, Aduana, Forja, Lupa, Balanza, Mapa, Brújula y Juez), coordinados por un
+  ledger, con tablero de estado (trabajando, ocioso, dormido, bloqueado) y ROI medido solo con logs del sistema.
+
+## El verificador
+
+Juez es de solo lectura: no arregla nada, juzga con evidencia y da `PASS` o `FAIL`.
+
+| Chequeo | Pregunta |
+|---|---|
+| V1 Spec ↔ tests | ¿Cada criterio de aceptación tiene un test y pasa? |
+| V2 Conservación del dinero | ¿Cierra la plata por moneda, día y lote? |
+| V3 Seguridad del dato | ¿Hay un PAN o PII en el lake, los logs o las salidas de los agentes? |
+| V4 Idempotencia | ¿Reprocesar un día da los mismos hashes? |
+| V5 Calidad del conciliador | ¿Precisión y recall contra la verdad etiquetada? |
+| V6 Afirmaciones de agentes | ¿Lo que un agente dice que hizo, existe? |
+| Gobierno | ¿Catálogo completo y programas válidos contra las reglas del mercado? |
+
+Durante la construcción, el verificador encontró bugs reales: montos guardados como `double` en vez de enteros, un
+estado USDC pisado por un faltante de la liquidación fiat, un agente que declaraba como evidencia un archivo que se
+reescribía cada día y PAN duplicados a 50k tarjetas. Están en [`docs/ESTADO.md`](docs/ESTADO.md).
+
+## Cómo correrlo
+
+Requiere Python 3.11+ y [`uv`](https://docs.astral.sh/uv/).
+
+```bash
+make setup     # instala dependencias
+make demo      # ≈4 min desde cero: datos → pipeline → conciliación → agentes → verificador → servicios
+make test      # tests
+make verify    # verificador (exit ≠ 0 si da FAIL)
+make demo-stop # baja los servicios
+```
+
+Guion de demo de 5 minutos con capturas: [`docs/DEMO.md`](docs/DEMO.md). Último reporte del verificador:
+[`runs/verify/latest.md`](runs/verify/latest.md).
+
+## Stack
+
+Python, DuckDB, Parquet, dbt (`dbt-duckdb`), JSON Schema, pydantic, FastAPI, Streamlit, SQLite y OpenMetadata.
+Corre en una sola máquina a propósito, para iterar rápido. Cada pieza tiene su equivalente en un stack de nube:
+DuckDB por Spark, Parquet local por S3 con Delta o Iceberg, y un cron por un orquestador.
+
+## Cómo se construyó
+
+El diseño (el caso, el backlog, las reglas duras y el verificador) es mío. La implementación la hizo un equipo de
+agentes con Claude Code, historia por historia. Cada historia tiene una spec mínima en [`specs/`](specs/), tests que
+la nombran, una ejecución real con evidencia en `runs/` y pasa por el verificador. El plan original está en
+[`BACKLOG.md`](BACKLOG.md) y [`CLAUDE.md`](CLAUDE.md); el contexto de dominio, en
+[`docs/CONTEXTO.md`](docs/CONTEXTO.md).
+
+## Límites
+
+- Datos y parámetros de mercado sintéticos: no reflejan regulación real.
+- Con datos sintéticos el conciliador encuentra el 100% de las anomalías. Con datos reales lo difícil son los casos
+  ambiguos, que este proyecto todavía no modela.
+- Iceberg cubre una sola tabla; Airflow quedó a medias (DAG generado, sin scheduler).
+- El modo LLM de los agentes está listo pero apagado: las corridas usan reglas deterministas.
+
+— Julian Biltes ([@wallystart](https://github.com/wallystart))

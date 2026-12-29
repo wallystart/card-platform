@@ -1,0 +1,27 @@
+{
+  "scenario": "ar_cepo_on",
+  "checkpoints": [
+    0,
+    3
+  ],
+  "diffs": [
+    {
+      "day": 3,
+      "country": "AR",
+      "field": "conflicts",
+      "before": [
+        "COST_METRIC_MISMATCH",
+        "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+        "KYC_BELOW_MARKET",
+        "CREDIT_LINE_EROSION_BY_INFLATION"
+      ],
+      "after": [
+        "FX_PRICING_IN_CONTROLLED_MARKET",
+        "COST_METRIC_MISMATCH",
+        "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+        "KYC_BELOW_MARKET",
+        "CREDIT_LINE_EROSION_BY_INFLATION"
+      ]
+    }
+  ]
+}

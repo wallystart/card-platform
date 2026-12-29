@@ -1,0 +1,13 @@
+# VALORES SINTÉTICOS: parámetros inventados para el ejercicio, NO la regulación ni los datos reales del país.
+# Sin emisión local: los programas de este país van sobre Global Card (USD/USDC).
+country: PE
+currency: PEN
+local_issuing: false
+fx_regime: {type: free, usd_rate: 3.75}
+inflation_monthly_pct: 0.3
+installments: {allowed: true, interest_free_common: false, max: 12}
+cost_disclosure_metric: APR
+max_rate_cap_pct: null
+data_residency: any
+settlement: usdc
+kyc_level_required: 2

@@ -1,0 +1,17 @@
+# VALORES SINTÉTICOS: parámetros inventados para el ejercicio, NO la regulación ni los datos reales del país.
+country: AR
+currency: ARS
+local_issuing: true
+fx_regime:
+  type: controlled          # conmutable por escenario (ar_cepo_on / ar_cepo_off)
+  usd_rate: 1200.0
+  official_rate: 1200.0
+  parallel_spread_pct: 25.0
+  foreign_purchase_surcharge_pct: 30.0
+inflation_monthly_pct: 4.0
+installments: {allowed: true, interest_free_common: true, max: 12}
+cost_disclosure_metric: CFT
+max_rate_cap_pct: null
+data_residency: local
+settlement: local_fiat
+kyc_level_required: 2

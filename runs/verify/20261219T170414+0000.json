@@ -1,0 +1,305 @@
+{
+  "verdict": "FAIL",
+  "ts": "2026-12-19T17:04:14+00:00",
+  "checks": [
+    {
+      "id": "V1",
+      "name": "Spec ↔ tests",
+      "status": "PASS",
+      "summary": "52 AC de 22 specs con test; pytest no ejecutado",
+      "evidence": {
+        "specs": 22,
+        "acceptance_criteria": 52,
+        "sin_test": []
+      }
+    },
+    {
+      "id": "V2",
+      "name": "Conservación del dinero",
+      "status": "PASS",
+      "summary": "cierra en 35 (moneda, día) de autorizaciones, 61 de presentaciones y 61 lotes; toda diferencia tiene excepción",
+      "evidence": {
+        "dias_moneda_A": 35,
+        "dias_moneda_B": 61,
+        "lotes": 61,
+        "problemas": []
+      }
+    },
+    {
+      "id": "V3",
+      "name": "Seguridad del dato (PAN/PII)",
+      "status": "FAIL",
+      "summary": "13 objetos con PAN/PII",
+      "evidence": {
+        "objetos_escaneados": 2448,
+        "hallazgos": [
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/silver/transactions.parquet:auth_id",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/recon/recon_transactions.parquet:auth_id",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/recon/recon_matches.parquet:auth_id",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/landing/internal/events/date=2026-12-07/region=us-west-2/events.jsonl",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/landing/internal/events/date=2026-12-01/region=us-west-2/events.jsonl",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/landing/internal/events/date=2026-12-06/region=us-west-2/events.jsonl",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/landing/internal/events/date=2026-12-05/region=us-east-1/events.jsonl",
+            "pan": 2,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_response/date=2026-12-06/data.parquet:event_id",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_response/date=2026-12-05/data.parquet:auth_id",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_request/date=2026-12-07/data.parquet:event_id",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_request/date=2026-12-01/data.parquet:event_id",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_request/date=2026-12-05/data.parquet:auth_id",
+            "pan": 1,
+            "email": 0,
+            "documento": 0
+          },
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/state/dbt_target/run_results.json",
+            "pan": 3,
+            "email": 0,
+            "documento": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "V4",
+      "name": "Idempotencia",
+      "status": "SKIP",
+      "summary": "modo rápido",
+      "evidence": {}
+    },
+    {
+      "id": "V5",
+      "name": "Calidad del conciliador (precisión/recall vs verdad)",
+      "status": "PASS",
+      "summary": "12 tipos; precisión mínima 1.000, recall mínimo 1.000",
+      "evidence": {
+        "pass": true,
+        "by_type": [
+          {
+            "type": "AMOUNT_MISMATCH_FX",
+            "truth": 21,
+            "detected": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "AMOUNT_MISMATCH_TIP",
+            "truth": 115,
+            "detected": 115,
+            "tp": 115,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "CROSS_REGION_DUPLICATE_EVENT",
+            "truth": 69,
+            "detected": 69,
+            "tp": 69,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "DUPLICATE_PRESENTMENT",
+            "truth": 23,
+            "detected": 23,
+            "tp": 23,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "LATE_PRESENTMENT",
+            "truth": 39,
+            "detected": 39,
+            "tp": 39,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "MISSING_PRESENTMENT",
+            "truth": 39,
+            "detected": 39,
+            "tp": 39,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "ORPHAN_PRESENTMENT",
+            "truth": 24,
+            "detected": 24,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "REVERSAL_WITHOUT_AUTH",
+            "truth": 11,
+            "detected": 11,
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "SCHEMA_DRIFT",
+            "truth": 10,
+            "detected": 10,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "SETTLEMENT_SHORT",
+            "truth": 4,
+            "detected": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "USDC_AMOUNT_DIFF",
+            "truth": 1,
+            "detected": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          },
+          {
+            "type": "USDC_MISSING",
+            "truth": 2,
+            "detected": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "pass": true
+          }
+        ],
+        "other_exception_types": {},
+        "thresholds": {
+          "precision": 0.98,
+          "recall": 0.95
+        }
+      }
+    },
+    {
+      "id": "V6",
+      "name": "Afirmaciones de agentes",
+      "status": "SKIP",
+      "summary": "no hay ledger de agentes todavía",
+      "evidence": {}
+    },
+    {
+      "id": "G1",
+      "name": "Configuraciones de programa válidas contra reglas de mercado",
+      "status": "PASS",
+      "summary": "6 programas cumplen tope, KYC, moneda, rail, métrica y cuotas de su mercado",
+      "evidence": {
+        "programas": 6,
+        "violaciones": [],
+        "bloqueados_pendientes_humano": [
+          "QU-AR",
+          "QU-BR",
+          "QU-CL",
+          "QU-CO",
+          "QU-MX",
+          "QU-PE"
+        ]
+      }
+    },
+    {
+      "id": "G2",
+      "name": "Catálogo completo (owner, descripción, glosario, linaje)",
+      "status": "SKIP",
+      "summary": "catálogo no generado todavía",
+      "evidence": {}
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "verdict": "PASS",
+  "ts": "2026-12-19T17:44:22+00:00",
+  "checks": [
+    {
+      "id": "G2",
+      "name": "Catálogo completo (owner, descripción, glosario, linaje)",
+      "status": "PASS",
+      "summary": "7 activos gold con owner, descripción, glosario y linaje hasta landing",
+      "evidence": {
+        "activos_gold": 7,
+        "faltantes": []
+      }
+    }
+  ]
+}

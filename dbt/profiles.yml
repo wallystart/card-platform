@@ -1,0 +1,7 @@
+cardplat:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('CARDPLAT_HOME') }}/state/warehouse.duckdb"
+      threads: 4

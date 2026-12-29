@@ -1,0 +1,25 @@
+{
+  "name": "Juez",
+  "role": "verificador",
+  "description": "Corre V1–V6 y gobierno; PASS/FAIL con evidencia",
+  "capabilities": [
+    "verificar"
+  ],
+  "inputs": [
+    "todo, solo lectura"
+  ],
+  "outputs": [
+    "reporte de verificación"
+  ],
+  "allowed_tools": [
+    "verificador"
+  ],
+  "limits": {
+    "never": [
+      "Arregla nada"
+    ],
+    "money_actions": "solo propone → pendiente_humano"
+  },
+  "version": "1.0",
+  "protocol": "a2a-lite/ledger"
+}

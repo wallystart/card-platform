@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cardplat://contracts/events/auth_request/v1",
+  "title": "auth_request v1",
+  "description": "Pedido de autorización (ISO 8583 simplificado). Montos en unidad mínima.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "const": "auth_request"
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    "schema_version": {
+      "const": "v1"
+    },
+    "auth_id": {
+      "type": "string"
+    },
+    "card_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "merchant_id": {
+      "type": "string"
+    },
+    "mcc": {
+      "type": "string"
+    },
+    "merchant_country": {
+      "type": "string"
+    },
+    "txn_amount_minor": {
+      "type": "integer"
+    },
+    "txn_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "billing_amount_minor": {
+      "type": "integer"
+    },
+    "billing_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "fx_rate": {
+      "type": "number"
+    },
+    "installments": {
+      "type": "integer"
+    },
+    "entry_mode": {
+      "enum": [
+        "ecommerce",
+        "chip"
+      ]
+    }
+  },
+  "required": [
+    "account_id",
+    "auth_id",
+    "billing_amount_minor",
+    "billing_currency",
+    "card_id",
+    "entry_mode",
+    "event_id",
+    "event_ts",
+    "event_type",
+    "fx_rate",
+    "installments",
+    "mcc",
+    "merchant_country",
+    "merchant_id",
+    "region",
+    "schema_version",
+    "txn_amount_minor",
+    "txn_currency"
+  ]
+}

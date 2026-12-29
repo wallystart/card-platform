@@ -1,0 +1,17 @@
+# Cliente FICTICIO. Playbook global de una super-app de delivery que quiere dar crédito dentro de su app.
+client: QuickBite
+product: virtual_credit_card
+pricing_currency: USD
+pricing_model: APR
+apr_pct: 36.0
+credit_policy:
+  min_score: 620
+  initial_line: {amount_minor: 30000, currency: USD}   # USD 300
+  line_growth_pct_per_cycle: 10
+  grace_days: 20
+  line_indexation: false
+installments_offer: {enabled: true, max: 6, interest_free: false}
+statement_cycle_days: 30
+collections: {days_to_block: 30}
+target_countries: [AR, MX, CO, BR, CL, PE]
+kyc_level: 1

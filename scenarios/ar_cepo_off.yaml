@@ -1,0 +1,5 @@
+# SINTÉTICO. AR arranca con control cambiario y el día 3 se libera; la tasa salta hacia el paralelo.
+name: ar_cepo_off
+description: "AR levanta el control cambiario el día 3; la tasa única converge al paralelo (valores sintéticos)."
+changes:
+  - {day: 3, market: AR, set: {fx_regime.type: free, fx_regime.usd_rate: 1440.0, fx_regime.official_rate: null, fx_regime.parallel_spread_pct: null, fx_regime.foreign_purchase_surcharge_pct: null}}

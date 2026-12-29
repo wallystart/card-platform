@@ -1,0 +1,1 @@
+{"run_id": "replay-20261219T170111768145", "result": "ok", "before": {"transactions": [1168, 2041826559], "presentments": [1079, 1884268221], "settlements": [5, 1560502475], "recon_exceptions": 358}, "after": {"transactions": [1168, 2041826559], "presentments": [1079, 1884268221], "settlements": [5, 1560502475], "recon_exceptions": 358}, "totals_equal": true}

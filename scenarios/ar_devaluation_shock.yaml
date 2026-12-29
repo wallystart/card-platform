@@ -1,0 +1,5 @@
+# SINTÉTICO. Salto de 30% de la tasa oficial de AR el día 4.
+name: ar_devaluation_shock
+description: "Devaluación: la tasa oficial de AR salta 30% el día 4 (valores sintéticos)."
+changes:
+  - {day: 4, market: AR, mul: {fx_regime.official_rate: 1.3, fx_regime.usd_rate: 1.3}}

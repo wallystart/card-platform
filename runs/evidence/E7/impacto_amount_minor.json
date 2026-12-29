@@ -1,0 +1,9 @@
+{
+  "error": "silver.transactions no tiene la columna amount_minor",
+  "sugerencias": [
+    "silver.transactions.txn_amount_minor",
+    "silver.transactions.billing_amount_minor",
+    "silver.transactions.final_txn_amount_minor",
+    "silver.transactions.final_billing_amount_minor"
+  ]
+}

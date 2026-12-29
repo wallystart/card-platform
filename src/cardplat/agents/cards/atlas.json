@@ -1,0 +1,30 @@
+{
+  "name": "Atlas",
+  "role": "orquestador",
+  "description": "Arma el plan del día, despacha tareas, re-planifica si el verificador falla",
+  "capabilities": [
+    "planificar",
+    "despachar",
+    "re-planificar",
+    "escalar"
+  ],
+  "inputs": [
+    "fecha de negocio",
+    "ledger"
+  ],
+  "outputs": [
+    "plan del día",
+    "tareas en el ledger"
+  ],
+  "allowed_tools": [
+    "ledger"
+  ],
+  "limits": {
+    "never": [
+      "Escribe datos"
+    ],
+    "money_actions": "solo propone → pendiente_humano"
+  },
+  "version": "1.0",
+  "protocol": "a2a-lite/ledger"
+}

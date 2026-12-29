@@ -1,0 +1,13 @@
+# VALORES SINTÉTICOS: parámetros inventados para el ejercicio, NO la regulación ni los datos reales del país.
+# Global Card: emisión en USD desde una sola integración, liquidación en USDC.
+country: GLOBAL
+currency: USD
+local_issuing: true
+fx_regime: {type: free, usd_rate: 1.0}
+inflation_monthly_pct: 0.25
+installments: {allowed: false, max: 1}
+cost_disclosure_metric: APR
+max_rate_cap_pct: null
+data_residency: any
+settlement: usdc
+kyc_level_required: 2

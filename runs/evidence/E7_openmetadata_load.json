@@ -1,0 +1,69 @@
+{
+  "created": {
+    "user": 9,
+    "domain": 5,
+    "glossary": 1,
+    "glossaryTerm": 13,
+    "classification": 1,
+    "tag": 4,
+    "databaseService": 1,
+    "database": 1,
+    "databaseSchema": 5,
+    "table": 70,
+    "metric": 7,
+    "lineage": 105
+  },
+  "errors": [],
+  "n_errors": 0,
+  "gold_checks": [
+    {
+      "table": "gold.dim_customer",
+      "owner": true,
+      "description": true,
+      "glossary": true,
+      "lineage_to_landing": true
+    },
+    {
+      "table": "gold.dim_fx_inflation",
+      "owner": true,
+      "description": true,
+      "glossary": true,
+      "lineage_to_landing": true
+    },
+    {
+      "table": "gold.fct_card_spend_daily",
+      "owner": true,
+      "description": true,
+      "glossary": true,
+      "lineage_to_landing": true
+    },
+    {
+      "table": "gold.fct_credit_portfolio",
+      "owner": true,
+      "description": true,
+      "glossary": true,
+      "lineage_to_landing": true
+    },
+    {
+      "table": "gold.fct_program_kpis",
+      "owner": true,
+      "description": true,
+      "glossary": true,
+      "lineage_to_landing": true
+    },
+    {
+      "table": "gold.fct_recon_daily",
+      "owner": true,
+      "description": true,
+      "glossary": true,
+      "lineage_to_landing": true
+    },
+    {
+      "table": "gold.rpt_ar_nominal_vs_real",
+      "owner": true,
+      "description": true,
+      "glossary": true,
+      "lineage_to_landing": true
+    }
+  ]
+}

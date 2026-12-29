@@ -1,0 +1,23 @@
+{
+  "verdict": "FAIL",
+  "ts": "2026-12-19T17:04:27+00:00",
+  "checks": [
+    {
+      "id": "V3",
+      "name": "Seguridad del dato (PAN/PII)",
+      "status": "FAIL",
+      "summary": "1 objetos con PAN/PII",
+      "evidence": {
+        "objetos_escaneados": 2452,
+        "hallazgos": [
+          {
+            "donde": "/Users/julian/Documents/projects/card-platform-agents/state/dbt_target/run_results.json",
+            "pan": 3,
+            "email": 0,
+            "documento": 0
+          }
+        ]
+      }
+    }
+  ]
+}

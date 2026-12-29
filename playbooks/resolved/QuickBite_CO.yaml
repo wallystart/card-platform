@@ -1,0 +1,28 @@
+# GENERADO por cardplat.playbooks.resolver — no editar a mano. Valores sintéticos.
+program_id: QU-CO
+client: QuickBite
+country: CO
+market: CO
+product: virtual_credit_card
+billing_currency: COP
+settlement_rail: local_fiat
+cost_disclosure_metric: EA
+apr_pct: 34.1233
+disclosed_rate_pct: 39.9999
+max_rate_cap_pct: 40.0
+initial_line_minor: 123000000
+line_currency: COP
+line_indexation_monthly_pct: null
+min_score: 620
+grace_days: 20
+installments_enabled: true
+installments_max: 6
+installments_interest_free_max: 0
+statement_cycle_days: 30
+days_to_block: 30
+kyc_level: 1
+status: blocked
+conflicts:
+- COST_METRIC_MISMATCH
+- RATE_ABOVE_CAP
+synthetic: true

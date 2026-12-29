@@ -1,0 +1,494 @@
+{
+  "roi": {
+    "tareas_por_dia": [
+      {
+        "dia": "2026-12-19",
+        "n": 130
+      }
+    ],
+    "tareas_por_dia_negocio": [
+      {
+        "dia_negocio": "2026-12-01",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-02",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-03",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-04",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-05",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-06",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-07",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-08",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-09",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-10",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-11",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-12",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-13",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-14",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-15",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-16",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-17",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-18",
+        "n": 7
+      },
+      {
+        "dia_negocio": "2026-12-19",
+        "n": 7
+      }
+    ],
+    "retrabajo": {
+      "tareas_reintentadas": 0,
+      "total": 154,
+      "tasa": 0.0
+    },
+    "costo": {
+      "usd_total": 0.0,
+      "compute_s_total": 55.9,
+      "usd_por_tarea": 0.0,
+      "usd_por_excepcion_resuelta": 0.0,
+      "llamadas_modelo": [
+        {
+          "model": "rules",
+          "n": 44,
+          "usd": 0.0
+        }
+      ]
+    },
+    "lead_time": {
+      "excepcion_a_resolucion_dias_promedio": 2.59,
+      "resueltas": 39,
+      "propuesta_a_decision_h": null
+    },
+    "excepciones_abiertas_por_antiguedad": [
+      {
+        "tramo": "4-7 d",
+        "n": 10,
+        "usd": 634.3
+      },
+      {
+        "tramo": "8+ d",
+        "n": 240,
+        "usd": 4705.43
+      }
+    ],
+    "verificador": [
+      {
+        "day": "2026-12-01",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-02",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-03",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-04",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-05",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-06",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-07",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-08",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-09",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-10",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-11",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-12",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-13",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-14",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-15",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-16",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-17",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-18",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\"}"
+      },
+      {
+        "day": "2026-12-19",
+        "attempt": 1,
+        "verdict": "PASS",
+        "checks": "{\"V2\": \"PASS\", \"V3\": \"PASS\", \"V6\": \"PASS\", \"G1\": \"PASS\", \"V5d\": \"PASS\", \"V4\": \"PASS\", \"V5\": \"PASS\", \"G2\": \"SKIP\"}"
+      }
+    ],
+    "primer_intento": {
+      "days": 19,
+      "first_pass": 19,
+      "rate": 1.0
+    }
+  },
+  "antes_despues": [
+    {
+      "métrica": "Excepciones detectadas",
+      "solo_reglas": 358,
+      "con_agentes": 358,
+      "nota": "la detección es determinista en ambos casos"
+    },
+    {
+      "métrica": "Excepciones de plata con propuesta redactada y priorizada",
+      "solo_reglas": 0,
+      "con_agentes": 240,
+      "nota": "Balanza: propuesta en pendiente_humano por monto en riesgo"
+    },
+    {
+      "métrica": "Programas con conflicto explicado para aprobar",
+      "solo_reglas": 0,
+      "con_agentes": 6,
+      "nota": "Aduana"
+    },
+    {
+      "métrica": "Drift con propuesta de corrección",
+      "solo_reglas": 0,
+      "con_agentes": 4,
+      "nota": "Lupa"
+    },
+    {
+      "métrica": "Resúmenes diarios con SQL por número",
+      "solo_reglas": 0,
+      "con_agentes": 19,
+      "nota": "Brújula, 19 días"
+    },
+    {
+      "métrica": "Verificaciones independientes",
+      "solo_reglas": 0,
+      "con_agentes": 19,
+      "nota": "Juez"
+    },
+    {
+      "métrica": "Fallas del Juez re-planificadas / escaladas",
+      "solo_reglas": 0,
+      "con_agentes": "0 / 0",
+      "nota": "Atlas"
+    },
+    {
+      "métrica": "Costo de modelo (USD)",
+      "solo_reglas": 0.0,
+      "con_agentes": 0.0,
+      "nota": "0 si corre sin API key (modo reglas)"
+    }
+  ],
+  "agentes": [
+    {
+      "agent": "Aduana",
+      "state": "bloqueado",
+      "task": "resolve",
+      "last_heartbeat": "2026-12-19T17:14:11.517+00:00",
+      "heartbeat_age_s": 500.8,
+      "next_run_at": "2026-12-20T09:00:00+00:00",
+      "role": "playbooks",
+      "description": "Resuelve playbooks y explica conflictos en lenguaje de negocio",
+      "done_today": 0,
+      "done_week": 0,
+      "done_total": 0,
+      "usd": 0.0,
+      "compute_s": 0.0,
+      "tokens": 0,
+      "last_task": {
+        "kind": "resolve",
+        "status": "pendiente_humano",
+        "finished_at": "2026-12-19T17:14:11.517+00:00"
+      },
+      "origin": "operacion"
+    },
+    {
+      "agent": "Atlas",
+      "state": "dormido",
+      "task": "corrida diaria 2026-12-19+1",
+      "last_heartbeat": "2026-12-19T17:15:07.910+00:00",
+      "heartbeat_age_s": 444.4,
+      "next_run_at": "2026-12-20T09:00:00+00:00",
+      "role": "orquestador",
+      "description": "Arma el plan del día, despacha tareas, re-planifica si el verificador falla",
+      "done_today": 19,
+      "done_week": 19,
+      "done_total": 19,
+      "usd": 0,
+      "compute_s": 0,
+      "tokens": 0,
+      "last_task": {
+        "kind": "run_day",
+        "status": "done",
+        "finished_at": "2026-12-19T17:15:07.908+00:00"
+      },
+      "origin": "operacion"
+    },
+    {
+      "agent": "Balanza",
+      "state": "bloqueado",
+      "task": "reconcile",
+      "last_heartbeat": "2026-12-19T17:15:01.283+00:00",
+      "heartbeat_age_s": 451.1,
+      "next_run_at": "2026-12-20T09:00:00+00:00",
+      "role": "conciliador",
+      "description": "Corre la conciliación, prioriza por monto en riesgo y redacta propuestas de ajuste",
+      "done_today": 0,
+      "done_week": 0,
+      "done_total": 0,
+      "usd": 0.0,
+      "compute_s": 1.9,
+      "tokens": 0,
+      "last_task": {
+        "kind": "reconcile",
+        "status": "pendiente_humano",
+        "finished_at": "2026-12-19T17:15:01.283+00:00"
+      },
+      "origin": "operacion"
+    },
+    {
+      "agent": "Brújula",
+      "state": "dormido",
+      "task": "corrida diaria 2026-12-19+1",
+      "last_heartbeat": "2026-12-19T17:15:01.293+00:00",
+      "heartbeat_age_s": 451.1,
+      "next_run_at": "2026-12-20T09:00:00+00:00",
+      "role": "analista",
+      "description": "Responde con SQL + confianza; arma el resumen diario",
+      "done_today": 19,
+      "done_week": 19,
+      "done_total": 19,
+      "usd": 0.0,
+      "compute_s": 0.1,
+      "tokens": 0,
+      "last_task": {
+        "kind": "summary",
+        "status": "done",
+        "finished_at": "2026-12-19T17:15:01.292+00:00"
+      },
+      "origin": "operacion"
+    },
+    {
+      "agent": "Forja",
+      "state": "dormido",
+      "task": "corrida diaria 2026-12-19+1",
+      "last_heartbeat": "2026-12-19T17:15:01.155+00:00",
+      "heartbeat_age_s": 451.2,
+      "next_run_at": "2026-12-20T09:00:00+00:00",
+      "role": "ingeniero_datos",
+      "description": "Corre ingesta y dbt; propone fixes como diff",
+      "done_today": 38,
+      "done_week": 38,
+      "done_total": 38,
+      "usd": 0.0,
+      "compute_s": 29.1,
+      "tokens": 0,
+      "last_task": {
+        "kind": "dbt_silver",
+        "status": "done",
+        "finished_at": "2026-12-19T17:15:01.153+00:00"
+      },
+      "origin": "operacion"
+    },
+    {
+      "agent": "Juez",
+      "state": "dormido",
+      "task": "corrida diaria 2026-12-19+1",
+      "last_heartbeat": "2026-12-19T17:15:07.908+00:00",
+      "heartbeat_age_s": 444.4,
+      "next_run_at": "2026-12-20T09:00:00+00:00",
+      "role": "verificador",
+      "description": "Corre V1–V6 y gobierno; PASS/FAIL con evidencia",
+      "done_today": 19,
+      "done_week": 19,
+      "done_total": 19,
+      "usd": 0.0,
+      "compute_s": 24.8,
+      "tokens": 0,
+      "last_task": {
+        "kind": "verify",
+        "status": "done",
+        "finished_at": "2026-12-19T17:15:07.907+00:00"
+      },
+      "origin": "operacion"
+    },
+    {
+      "agent": "Lupa",
+      "state": "bloqueado",
+      "task": "review",
+      "last_heartbeat": "2026-12-19T17:15:01.164+00:00",
+      "heartbeat_age_s": 451.2,
+      "next_run_at": "2026-12-20T09:00:00+00:00",
+      "role": "calidad",
+      "description": "Revisa DLQ, drift y tests fallidos; clasifica y propone corrección",
+      "done_today": 15,
+      "done_week": 15,
+      "done_total": 15,
+      "usd": 0.0,
+      "compute_s": 0.0,
+      "tokens": 0,
+      "last_task": {
+        "kind": "review",
+        "status": "done",
+        "finished_at": "2026-12-19T17:15:01.163+00:00"
+      },
+      "origin": "operacion"
+    },
+    {
+      "agent": "Mapa",
+      "state": "dormido",
+      "task": "corrida diaria 2026-12-19+1",
+      "last_heartbeat": "2026-12-19T17:15:01.288+00:00",
+      "heartbeat_age_s": 451.1,
+      "next_run_at": "2026-12-20T09:00:00+00:00",
+      "role": "catalogador",
+      "description": "Mantiene catálogo, glosario y linaje; detecta activos sin owner",
+      "done_today": 19,
+      "done_week": 19,
+      "done_total": 19,
+      "usd": 0.0,
+      "compute_s": 0.0,
+      "tokens": 0,
+      "last_task": {
+        "kind": "catalog",
+        "status": "done",
+        "finished_at": "2026-12-19T17:15:01.287+00:00"
+      },
+      "origin": "operacion"
+    },
+    {
+      "agent": "forja-builder",
+      "state": "ocioso",
+      "task": null,
+      "last_heartbeat": "2026-12-19T17:15:37.317+00:00",
+      "heartbeat_age_s": 415.0,
+      "next_run_at": null,
+      "role": "",
+      "description": "",
+      "done_today": 1,
+      "done_week": 1,
+      "done_total": 1,
+      "usd": 0,
+      "compute_s": 0,
+      "tokens": 0,
+      "last_task": {
+        "kind": "build",
+        "status": "done",
+        "finished_at": "2026-12-19T17:15:37.317+00:00"
+      },
+      "origin": "construccion"
+    }
+  ]
+}

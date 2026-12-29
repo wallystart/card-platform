@@ -1,0 +1,6 @@
+# SINTÉTICO. AR arranca con cambio libre y el día 3 se activa el control cambiario.
+name: ar_cepo_on
+description: "AR pasa de cambio libre a control cambiario el día 3 (valores sintéticos)."
+changes:
+  - {day: 0, market: AR, set: {fx_regime.type: free, fx_regime.official_rate: null, fx_regime.parallel_spread_pct: null, fx_regime.foreign_purchase_surcharge_pct: null}}
+  - {day: 3, market: AR, set: {fx_regime.type: controlled, fx_regime.official_rate: 1200.0, fx_regime.parallel_spread_pct: 25.0, fx_regime.foreign_purchase_surcharge_pct: 30.0}}

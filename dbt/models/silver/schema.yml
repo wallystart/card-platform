@@ -1,0 +1,128 @@
+version: 2
+models:
+  - name: transactions
+    description: "Una fila por autorización con estado unificado (aprobada, rechazada, reversada). Montos en unidad mínima."
+    config: {meta: {owner: Forja, domain: Transacciones}, tags: [financiero, tokenizado]}
+    columns:
+      - name: auth_id
+        data_tests: [unique, not_null]
+      - name: card_id
+        data_tests: [not_null, {relationships: {to: ref('cards'), field: card_id}}]
+      - name: merchant_id
+        data_tests: [{relationships: {to: ref('merchants'), field: merchant_id}}]
+      - name: auth_status
+        data_tests: [{accepted_values: {values: [APPROVED, DECLINED, REVERSED, NO_RESPONSE]}}]
+      - name: billing_amount_minor
+        data_tests: [not_null]
+  - name: reversals
+    description: "Reversas; has_auth=false marca reversas sin autorización original."
+    config: {meta: {owner: Forja, domain: Transacciones}, tags: [financiero]}
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+  - name: presentments
+    description: "Presentaciones de la red, tokenizadas, con card_id resuelto por token."
+    config: {meta: {owner: Balanza, domain: Conciliación}, tags: [financiero, tokenizado]}
+    columns:
+      - name: presentment_id
+        data_tests: [unique, not_null]
+      - name: card_id
+        data_tests: [not_null]
+      - name: pan_token
+        data_tests: [not_null]
+  - name: settlements
+    description: "Liquidación neta por lote y moneda informada por la red."
+    config: {meta: {owner: Balanza, domain: Conciliación}, tags: [financiero]}
+    columns:
+      - name: batch_id
+        data_tests: [unique, not_null]
+      - name: rail
+        data_tests: [{accepted_values: {values: [fiat, usdc]}}]
+  - name: usdc_transfers
+    description: "Transferencias USDC on-chain simuladas (6 decimales)."
+    config: {meta: {owner: Balanza, domain: Conciliación}, tags: [financiero]}
+    columns:
+      - name: tx_hash
+        data_tests: [unique, not_null]
+  - name: ops_events
+    description: "Acciones de consola/call center aceptadas."
+    config: {meta: {owner: Lupa, domain: Operaciones}, tags: []}
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_type
+        data_tests: [{accepted_values: {values: [card_blocked, card_unblocked, manual_adjustment]}}]
+  - name: cards
+    description: "Tarjetas con estado vigente según la última acción de consola. Solo token y últimos 4."
+    config: {meta: {owner: Forja, domain: Transacciones}, tags: [tokenizado]}
+    columns:
+      - name: card_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests: [{accepted_values: {values: [active, blocked]}}]
+  - name: users
+    description: "Usuarios del programa (sin PII)."
+    config: {meta: {owner: Forja, domain: Lending}, tags: []}
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+  - name: credit_accounts
+    description: "Cuentas de crédito con línea en moneda del programa."
+    config: {meta: {owner: Forja, domain: Lending}, tags: [financiero]}
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests: [{relationships: {to: ref('users'), field: user_id}}]
+  - name: merchants
+    description: "Comercios (MCC, país, adquirente)."
+    config: {meta: {owner: Forja, domain: Transacciones}, tags: []}
+    columns:
+      - name: merchant_id
+        data_tests: [unique, not_null]
+  - name: fx_rates
+    description: "Tipos de cambio sintéticos por día y régimen."
+    config: {meta: {owner: Brújula, domain: Transacciones}, tags: [sintetico]}
+  - name: inflation_index
+    description: "Índice de inflación sintético por país."
+    config: {meta: {owner: Brújula, domain: Lending}, tags: [sintetico]}
+  - name: programs
+    description: "Programas resueltos (playbook cliente ∩ mercado)."
+    config: {meta: {owner: Aduana, domain: Lending}, tags: []}
+    columns:
+      - name: program_id
+        data_tests: [unique, not_null]
+  - name: statements
+    description: "Estados de cuenta emitidos al cierre de ciclo."
+    config: {meta: {owner: Forja, domain: Lending}, tags: [financiero]}
+    columns:
+      - name: statement_id
+        data_tests: [unique, not_null]
+      - name: account_id
+        data_tests: [{relationships: {to: ref('credit_accounts'), field: account_id}}]
+  - name: payments
+    description: "Pagos recibidos."
+    config: {meta: {owner: Forja, domain: Lending}, tags: [financiero]}
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+  - name: credit_positions
+    description: "Posición diaria por cuenta: saldo, mínimo, días de mora, tramo y pausa de línea."
+    config: {meta: {owner: Forja, domain: Lending}, tags: [financiero]}
+    columns:
+      - name: dpd_bucket
+        data_tests: [{accepted_values: {values: [al_dia, "1-30", "31-60", "61-90", "90+"]}}]
+      - name: account_id
+        data_tests: [not_null]
+  - name: credit_line_pauses
+    description: "Pausas de línea por mora (motor de cobranza)."
+    config: {meta: {owner: Forja, domain: Lending}, tags: []}
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+  - name: installments
+    description: "Cuotas de compras en cuotas; la suma de cuotas es exactamente el total."
+    config: {meta: {owner: Forja, domain: Lending}, tags: [financiero]}
+    columns:
+      - name: installment_id
+        data_tests: [unique, not_null]

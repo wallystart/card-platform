@@ -1,0 +1,124 @@
+[
+  {
+    "name": "clientes_activos",
+    "label": "Clientes activos",
+    "value": 1783,
+    "unit": "clientes",
+    "owner": "Mapa",
+    "definition": "Usuarios con al menos una compra aprobada y no reversada en los últimos 30 días al corte y tarjeta no bloqueada (glosario: cliente activo).",
+    "sql": "select count(*) from read_parquet('{gold}/dim_customer.parquet') where is_active",
+    "sources": [
+      "transactions",
+      "cards",
+      "users"
+    ],
+    "quality_pass_rate": 1.0,
+    "reconciled_rate": 0.919,
+    "confidence": 0.919,
+    "error": null
+  },
+  {
+    "name": "gasto_usd",
+    "label": "Gasto aprobado (USD)",
+    "value": 154151.64,
+    "unit": "USD",
+    "owner": "Brújula",
+    "definition": "Suma de compras aprobadas no reversadas, convertidas a USD con el tipo de cambio oficial sintético del día.",
+    "sql": "select sum(spend_usd_minor) / 100.0 from read_parquet('{gold}/fct_card_spend_daily.parquet')",
+    "sources": [
+      "transactions",
+      "fx_rates"
+    ],
+    "quality_pass_rate": 1.0,
+    "reconciled_rate": 0.919,
+    "confidence": 0.919,
+    "error": null
+  },
+  {
+    "name": "tasa_aprobacion",
+    "label": "Tasa de aprobación",
+    "value": 0.9721354792217151,
+    "unit": "ratio",
+    "owner": "Brújula",
+    "definition": "Autorizaciones aprobadas (incluidas las luego reversadas) sobre autorizaciones totales.",
+    "sql": "select avg(case when auth_status in ('APPROVED','REVERSED') then 1.0 else 0 end) from read_parquet('{silver}/transactions.parquet')",
+    "sources": [
+      "transactions"
+    ],
+    "quality_pass_rate": 1.0,
+    "reconciled_rate": 0.919,
+    "confidence": 0.919,
+    "error": null
+  },
+  {
+    "name": "tasa_conciliacion",
+    "label": "Tasa de conciliación",
+    "value": 0.9189784806844697,
+    "unit": "ratio",
+    "owner": "Balanza",
+    "definition": "Transacciones presentadas que quedaron SETTLED (autorización = presentación = liquidación) sobre presentadas.",
+    "sql": "select count(*) filter (where state='SETTLED') * 1.0 / count(*) filter (where presentment_id is not null) from read_parquet('{recon}/recon_transactions.parquet')",
+    "sources": [
+      "transactions",
+      "presentments",
+      "settlements",
+      "usdc_transfers"
+    ],
+    "quality_pass_rate": 1.0,
+    "reconciled_rate": 0.919,
+    "confidence": 0.919,
+    "error": null
+  },
+  {
+    "name": "monto_en_riesgo_usd",
+    "label": "Monto en riesgo abierto (USD)",
+    "value": 5339.73,
+    "unit": "USD",
+    "owner": "Balanza",
+    "definition": "Suma de diferencias de plata abiertas en conciliación, en USD; todas en pendiente_humano.",
+    "sql": "select sum(amount_at_risk_usd_minor) / 100.0 from read_parquet('{recon}/recon_exceptions.parquet') where status = 'open'",
+    "sources": [
+      "presentments",
+      "settlements",
+      "usdc_transfers"
+    ],
+    "quality_pass_rate": 1.0,
+    "reconciled_rate": 0.919,
+    "confidence": 0.919,
+    "error": null
+  },
+  {
+    "name": "mora_30_mas",
+    "label": "Cuentas con mora > 30 días",
+    "value": 0.0535,
+    "unit": "ratio",
+    "owner": "Forja",
+    "definition": "Cuentas con más de 30 días de atraso sobre el mínimo, al último día de la cartera.",
+    "sql": "select sum(accounts_dpd30p) * 1.0 / sum(accounts) from read_parquet('{gold}/fct_credit_portfolio.parquet') where date = (select max(date) from read_parquet('{gold}/fct_credit_portfolio.parquet'))",
+    "sources": [
+      "credit_positions"
+    ],
+    "quality_pass_rate": 1.0,
+    "reconciled_rate": 0.919,
+    "confidence": 0.919,
+    "error": null
+  },
+  {
+    "name": "erosion_inflacion_ar",
+    "label": "Erosión por inflación en AR (mes)",
+    "value": 0.0039,
+    "unit": "ratio",
+    "owner": "Brújula",
+    "definition": "1 − gasto real / gasto nominal en Argentina en el mes (inflación sintética, base primer día).",
+    "sql": "select erosion_inflacion from read_parquet('{gold}/rpt_ar_nominal_vs_real.parquet') where periodo_tipo = 'mes' order by periodo desc limit 1",
+    "sources": [
+      "transactions",
+      "inflation_index",
+      "fx_rates"
+    ],
+    "quality_pass_rate": 1.0,
+    "reconciled_rate": 0.919,
+    "confidence": 0.919,
+    "error": null
+  }
+]

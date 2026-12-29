@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cardplat://contracts/events/statement_issued/v1",
+  "title": "statement_issued v1",
+  "description": "Cierre de ciclo: estado de cuenta emitido.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "const": "statement_issued"
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    "schema_version": {
+      "const": "v1"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "statement_id": {
+      "type": "string"
+    },
+    "cycle_end": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "balance_minor": {
+      "type": "integer"
+    },
+    "minimum_due_minor": {
+      "type": "integer"
+    },
+    "interest_minor": {
+      "type": "integer"
+    },
+    "due_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    }
+  },
+  "required": [
+    "account_id",
+    "balance_minor",
+    "currency",
+    "cycle_end",
+    "due_date",
+    "event_id",
+    "event_ts",
+    "event_type",
+    "interest_minor",
+    "minimum_due_minor",
+    "region",
+    "schema_version",
+    "statement_id"
+  ]
+}

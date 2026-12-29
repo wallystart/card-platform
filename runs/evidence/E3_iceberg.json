@@ -1,0 +1,81 @@
+{
+  "snapshots": [
+    {
+      "day": "2026-12-01",
+      "snapshot_id": 5912961423348862571,
+      "rows_total": 340
+    },
+    {
+      "day": "2026-12-02",
+      "snapshot_id": 3229327370182575260,
+      "rows_total": 1188
+    },
+    {
+      "day": "2026-12-03",
+      "snapshot_id": 4795596237042783803,
+      "rows_total": 2267
+    },
+    {
+      "day": "2026-12-04",
+      "snapshot_id": 8747826951814804615,
+      "rows_total": 3340
+    },
+    {
+      "day": "2026-12-05",
+      "snapshot_id": 2752503498024265867,
+      "rows_total": 4431
+    },
+    {
+      "day": "2026-12-06",
+      "snapshot_id": 811446407737668598,
+      "rows_total": 5487
+    },
+    {
+      "day": "2026-12-07",
+      "snapshot_id": 7088960708353019871,
+      "rows_total": 6572
+    },
+    {
+      "day": "2026-12-08",
+      "snapshot_id": 2328697978072807347,
+      "rows_total": 7378
+    },
+    {
+      "day": "2026-12-09",
+      "snapshot_id": 1382111938387606756,
+      "rows_total": 7662
+    },
+    {
+      "day": "2026-12-10",
+      "snapshot_id": 4273426839564112814,
+      "rows_total": 7742
+    },
+    {
+      "day": "2026-12-11",
+      "snapshot_id": 2414882473010598257,
+      "rows_total": 7748
+    },
+    {
+      "day": "2026-12-12",
+      "snapshot_id": 2736233722715399874,
+      "rows_total": 7756
+    },
+    {
+      "day": "2026-12-13",
+      "snapshot_id": 7764346356280768754,
+      "rows_total": 7758
+    },
+    {
+      "day": "2026-12-14",
+      "snapshot_id": 2312989702517754411,
+      "rows_total": 7761
+    }
+  ],
+  "time_travel_primer_dia": {
+    "rows_then": 340,
+    "rows_now": 7761,
+    "max_day_then": "2026-12-01",
+    "max_day_now": "2026-12-14",
+    "snapshots": 14
+  }
+}

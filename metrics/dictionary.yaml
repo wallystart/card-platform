@@ -1,0 +1,53 @@
+# Diccionario de métricas: definición de negocio + SQL + owner + tablas fuente.
+# La confianza NO se escribe acá: se calcula (src/cardplat/metrics/confidence.py).
+# {gold} {silver} {recon} se reemplazan por las rutas del lake. Datos sintéticos.
+metrics:
+  - name: clientes_activos
+    label: Clientes activos
+    definition: "Usuarios con al menos una compra aprobada y no reversada en los últimos 30 días al corte y tarjeta no bloqueada (glosario: cliente activo)."
+    owner: Mapa
+    sources: [transactions, cards, users]
+    sql: "select count(*) from read_parquet('{gold}/dim_customer.parquet') where is_active"
+    unit: clientes
+  - name: gasto_usd
+    label: Gasto aprobado (USD)
+    definition: "Suma de compras aprobadas no reversadas, convertidas a USD con el tipo de cambio oficial sintético del día."
+    owner: Brújula
+    sources: [transactions, fx_rates]
+    sql: "select sum(spend_usd_minor) / 100.0 from read_parquet('{gold}/fct_card_spend_daily.parquet')"
+    unit: USD
+  - name: tasa_aprobacion
+    label: Tasa de aprobación
+    definition: "Autorizaciones aprobadas (incluidas las luego reversadas) sobre autorizaciones totales."
+    owner: Brújula
+    sources: [transactions]
+    sql: "select avg(case when auth_status in ('APPROVED','REVERSED') then 1.0 else 0 end) from read_parquet('{silver}/transactions.parquet')"
+    unit: ratio
+  - name: tasa_conciliacion
+    label: Tasa de conciliación
+    definition: "Transacciones presentadas que quedaron SETTLED (autorización = presentación = liquidación) sobre presentadas."
+    owner: Balanza
+    sources: [transactions, presentments, settlements, usdc_transfers]
+    sql: "select count(*) filter (where state='SETTLED') * 1.0 / count(*) filter (where presentment_id is not null) from read_parquet('{recon}/recon_transactions.parquet')"
+    unit: ratio
+  - name: monto_en_riesgo_usd
+    label: Monto en riesgo abierto (USD)
+    definition: "Suma de diferencias de plata abiertas en conciliación, en USD; todas en pendiente_humano."
+    owner: Balanza
+    sources: [presentments, settlements, usdc_transfers]
+    sql: "select sum(amount_at_risk_usd_minor) / 100.0 from read_parquet('{recon}/recon_exceptions.parquet') where status = 'open'"
+    unit: USD
+  - name: mora_30_mas
+    label: Cuentas con mora > 30 días
+    definition: "Cuentas con más de 30 días de atraso sobre el mínimo, al último día de la cartera."
+    owner: Forja
+    sources: [credit_positions]
+    sql: "select sum(accounts_dpd30p) * 1.0 / sum(accounts) from read_parquet('{gold}/fct_credit_portfolio.parquet') where date = (select max(date) from read_parquet('{gold}/fct_credit_portfolio.parquet'))"
+    unit: ratio
+  - name: erosion_inflacion_ar
+    label: Erosión por inflación en AR (mes)
+    definition: "1 − gasto real / gasto nominal en Argentina en el mes (inflación sintética, base primer día)."
+    owner: Brújula
+    sources: [transactions, inflation_index, fx_rates]
+    sql: "select erosion_inflacion from read_parquet('{gold}/rpt_ar_nominal_vs_real.parquet') where periodo_tipo = 'mes' order by periodo desc limit 1"
+    unit: ratio

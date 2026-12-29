@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cardplat-catalogo": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "cardplat.catalog.mcp_server"],
+      "env": {}
+    }
+  }
+}

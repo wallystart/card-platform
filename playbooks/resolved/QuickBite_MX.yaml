@@ -1,0 +1,29 @@
+# GENERADO por cardplat.playbooks.resolver — no editar a mano. Valores sintéticos.
+program_id: QU-MX
+client: QuickBite
+country: MX
+market: MX
+product: virtual_credit_card
+billing_currency: MXN
+settlement_rail: local_fiat
+cost_disclosure_metric: CAT
+apr_pct: 36.0
+disclosed_rate_pct: 50.7568
+max_rate_cap_pct: null
+initial_line_minor: 555000
+line_currency: MXN
+line_indexation_monthly_pct: null
+min_score: 620
+grace_days: 20
+installments_enabled: true
+installments_max: 6
+installments_interest_free_max: 3
+statement_cycle_days: 30
+days_to_block: 30
+kyc_level: 2
+status: blocked
+conflicts:
+- COST_METRIC_MISMATCH
+- INSTALLMENTS_EXPECTED_INTEREST_FREE
+- KYC_BELOW_MARKET
+synthetic: true

@@ -1,0 +1,12 @@
+agent          status            n 
+-------------  ----------------  --
+Aduana         pendiente_humano  1 
+Atlas          done              19
+Balanza        pendiente_humano  19
+Brújula        done              19
+Forja          done              38
+Juez           done              19
+Lupa           done              15
+Lupa           pendiente_humano  4 
+Mapa           done              19
+forja-builder  done              1 

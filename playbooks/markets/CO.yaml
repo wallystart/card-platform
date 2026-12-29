@@ -1,0 +1,12 @@
+# VALORES SINTÉTICOS: parámetros inventados para el ejercicio, NO la regulación ni los datos reales del país.
+country: CO
+currency: COP
+local_issuing: true
+fx_regime: {type: free, usd_rate: 4100.0}
+inflation_monthly_pct: 0.5
+installments: {allowed: true, interest_free_common: false, max: 36}
+cost_disclosure_metric: EA
+max_rate_cap_pct: 40.0       # tope sintético tipo "usura"
+data_residency: any
+settlement: local_fiat
+kyc_level_required: 1

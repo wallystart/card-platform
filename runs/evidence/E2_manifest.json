@@ -1,0 +1,50 @@
+{
+  "business_date": "2026-12-01",
+  "extra": {
+    "programs": {
+      "QuickBite": {
+        "AR": "blocked",
+        "BR": "blocked",
+        "CL": "blocked",
+        "CO": "blocked",
+        "MX": "blocked",
+        "PE": "blocked"
+      }
+    },
+    "truth_anomalies": 358
+  },
+  "git_sha": "3edd9e6",
+  "params": {
+    "days": 7,
+    "scale": "small",
+    "scenario": "base",
+    "start": "2026-12-01",
+    "users": 2000
+  },
+  "result": "ok",
+  "row_counts": {
+    "program_configs": 6,
+    "synth.auths": 8326,
+    "synth.cards": 2000,
+    "synth.events": 17266,
+    "synth.merchants": 154,
+    "synth.ops_events": 56,
+    "synth.presentments": 7761,
+    "synth.settlement_batches": 61,
+    "synth.usdc_transfers": 10,
+    "synth.users": 2000
+  },
+  "run_id": "run-20261219T165331178647",
+  "seed": 42,
+  "stages": {
+    "generate": {
+      "seconds": 0.353,
+      "status": "ok"
+    },
+    "resolve_playbooks": {
+      "seconds": 0.048,
+      "status": "ok"
+    }
+  },
+  "started_at": "2026-12-19T16:53:31+00:00"
+}

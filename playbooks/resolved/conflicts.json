@@ -1,0 +1,116 @@
+{
+  "QuickBite_AR": [
+    {
+      "code": "FX_PRICING_IN_CONTROLLED_MARKET",
+      "severity": "block",
+      "message": "QuickBite quiere precios en USD pero AR tiene control cambiario: el usuario pagaría con recargo de 30.0% y brecha de 25.0%.",
+      "remediation": "Fijar precios y línea en ARS al tipo oficial."
+    },
+    {
+      "code": "COST_METRIC_MISMATCH",
+      "severity": "warn",
+      "message": "El cliente comunica APR 36.0%; AR exige informar CFT (≈ 53.4% con supuestos sintéticos).",
+      "remediation": "Mostrar CFT en el resumen y en la oferta; APR solo como dato secundario."
+    },
+    {
+      "code": "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+      "severity": "warn",
+      "message": "En AR los usuarios esperan cuotas sin interés; QuickBite las ofrece con interés.",
+      "remediation": "Ofrecer hasta 3 cuotas sin interés financiadas por el comercio (QuickBite) en su propia app."
+    },
+    {
+      "code": "KYC_BELOW_MARKET",
+      "severity": "block",
+      "message": "KYC nivel 1 del cliente es menor al nivel 2 que exige AR.",
+      "remediation": "Subir el onboarding a KYC nivel 2 (documento + prueba de vida)."
+    },
+    {
+      "code": "CREDIT_LINE_EROSION_BY_INFLATION",
+      "severity": "warn",
+      "message": "Con inflación mensual de 4.0% una línea nominal fija pierde ~21% de poder de compra en 6 meses.",
+      "remediation": "Indexar la línea mensualmente por inflación (4.0% sintético)."
+    }
+  ],
+  "QuickBite_MX": [
+    {
+      "code": "COST_METRIC_MISMATCH",
+      "severity": "warn",
+      "message": "El cliente comunica APR 36.0%; MX exige informar CAT (≈ 50.8% con supuestos sintéticos).",
+      "remediation": "Mostrar CAT en el resumen y en la oferta; APR solo como dato secundario."
+    },
+    {
+      "code": "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+      "severity": "warn",
+      "message": "En MX los usuarios esperan cuotas sin interés; QuickBite las ofrece con interés.",
+      "remediation": "Ofrecer hasta 3 cuotas sin interés financiadas por el comercio (QuickBite) en su propia app."
+    },
+    {
+      "code": "KYC_BELOW_MARKET",
+      "severity": "block",
+      "message": "KYC nivel 1 del cliente es menor al nivel 2 que exige MX.",
+      "remediation": "Subir el onboarding a KYC nivel 2 (documento + prueba de vida)."
+    }
+  ],
+  "QuickBite_CO": [
+    {
+      "code": "COST_METRIC_MISMATCH",
+      "severity": "warn",
+      "message": "El cliente comunica APR 36.0%; CO exige informar EA (≈ 42.6% con supuestos sintéticos).",
+      "remediation": "Mostrar EA en el resumen y en la oferta; APR solo como dato secundario."
+    },
+    {
+      "code": "RATE_ABOVE_CAP",
+      "severity": "block",
+      "message": "EA 42.6% supera el tope de 40.0% de CO.",
+      "remediation": "Bajar APR a 34.12% (→ EA 40.0%)."
+    }
+  ],
+  "QuickBite_BR": [
+    {
+      "code": "COST_METRIC_MISMATCH",
+      "severity": "warn",
+      "message": "El cliente comunica APR 36.0%; BR exige informar CET (≈ 46.0% con supuestos sintéticos).",
+      "remediation": "Mostrar CET en el resumen y en la oferta; APR solo como dato secundario."
+    },
+    {
+      "code": "INSTALLMENTS_EXPECTED_INTEREST_FREE",
+      "severity": "warn",
+      "message": "En BR los usuarios esperan cuotas sin interés; QuickBite las ofrece con interés.",
+      "remediation": "Ofrecer hasta 3 cuotas sin interés financiadas por el comercio (QuickBite) en su propia app."
+    },
+    {
+      "code": "KYC_BELOW_MARKET",
+      "severity": "block",
+      "message": "KYC nivel 1 del cliente es menor al nivel 2 que exige BR.",
+      "remediation": "Subir el onboarding a KYC nivel 2 (documento + prueba de vida)."
+    }
+  ],
+  "QuickBite_CL": [
+    {
+      "code": "NO_LOCAL_ISSUING_USE_GLOBAL",
+      "severity": "warn",
+      "message": "CL no tiene emisión local: el programa corre sobre Global Card (USD, liquidación usdc).",
+      "remediation": "Emitir Global Card en USD; el usuario ve el consumo en su moneda con FX del día."
+    },
+    {
+      "code": "KYC_BELOW_MARKET",
+      "severity": "block",
+      "message": "KYC nivel 1 del cliente es menor al nivel 2 que exige CL.",
+      "remediation": "Subir el onboarding a KYC nivel 2 (documento + prueba de vida)."
+    }
+  ],
+  "QuickBite_PE": [
+    {
+      "code": "NO_LOCAL_ISSUING_USE_GLOBAL",
+      "severity": "warn",
+      "message": "PE no tiene emisión local: el programa corre sobre Global Card (USD, liquidación usdc).",
+      "remediation": "Emitir Global Card en USD; el usuario ve el consumo en su moneda con FX del día."
+    },
+    {
+      "code": "KYC_BELOW_MARKET",
+      "severity": "block",
+      "message": "KYC nivel 1 del cliente es menor al nivel 2 que exige PE.",
+      "remediation": "Subir el onboarding a KYC nivel 2 (documento + prueba de vida)."
+    }
+  ]
+}
