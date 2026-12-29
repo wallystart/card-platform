@@ -1,8 +1,8 @@
 """3-way reconciliation (E5): authorization ↔ network presentment ↔ settlement (fiat CSV / USDC on-chain).
 
 Pure function of silver (+ ingest logs) and of the cut-off date `as_of`: running it again gives the same result.
-It does NOT read lake/_truth (hard rule 4). No automatic money action: every money difference stays as a proposal in
-`pendiente_humano` (hard rule 5).
+It does NOT read the ground truth folder of the lake (hard rule 4). No automatic money action: every money
+difference stays as a proposal in `pendiente_humano` (hard rule 5).
 """
 
 from __future__ import annotations
