@@ -564,3 +564,69 @@ def g2_catalog(paths: Paths) -> Check:
 
 def to_dict(c: Check) -> dict:
     return asdict(c)
+
+
+# ---------------------------------------------------------------------- G3 terms (RB-100)
+NOT_QUALIFIER_RE = re.compile(r"\((?:solo|sola|en la prosa)\)")
+
+
+def _not_words(terms_path: Path) -> tuple[list[str], list[str]]:
+    """Words of the column "Not" of TERMS.md: (checkable as text, not checkable as text).
+
+    An entry with a qualifier, such as "token (solo)" or "anomalía (para lo que marca el conciliador)", forbids one use of
+    the word, not every use: a text search cannot tell them apart, so it is reported as not checkable. So is a word that
+    is the term of another concept."""
+    rows = [r for r in terms_path.read_text().splitlines() if r.startswith("|") and not r.startswith("|---")]
+    header = [c.strip() for c in rows[0].strip("|").split("|")]
+    col, es = header.index("Not"), header.index("es")
+    cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows[1:]]
+    terms = {re.sub(r"`", "", r[es]).lower() for r in cells}
+    words, unchecked = [], []
+    for r in cells:
+        for w in re.split(r",(?![^(]*\))", r[col]):
+            w = w.strip()
+            if not w or w == "—":
+                continue
+            plain = re.sub(r'^"([^"]+)"$', r"\1", w).lower()
+            if NOT_QUALIFIER_RE.search(w) or "(" in w or '"' in plain or " para " in f" {plain} ":
+                unchecked.append(w)  # qualified: forbids one use of the word, not every use
+            elif plain in terms:
+                unchecked.append(w)  # the word is the term of another concept
+            else:
+                words.append(plain)
+    return sorted(set(words)), sorted(set(unchecked))
+
+
+def _prose(text: str) -> str:
+    """Spec text without code blocks and inline code: identifiers are not prose."""
+    text = re.sub(r"```.*?```", " ", text, flags=re.S)
+    return re.sub(r"`[^`]*`", " ", text).lower()
+
+
+def g3_terms(terms_path: Path | None = None, specs_dir: Path | None = None) -> Check:
+    """Governance, not meaning: counts the specs that use a word of the column "Not" of TERMS.md. Never FAIL."""
+    c = Check("G3", "Términos (RB-100): specs con palabras de la columna Not de TERMS.md")
+    terms_path, specs_dir = terms_path or REPO / "TERMS.md", specs_dir or REPO / "specs"
+    if not terms_path.exists():
+        c.status, c.summary = "SKIP", "no hay TERMS.md"
+        return c
+    words, unchecked = _not_words(terms_path)
+    specs = sorted(specs_dir.glob("E*-S*-*.md"))
+    found = {}
+    for p in specs:
+        prose = _prose(p.read_text())
+        hits = sorted(w for w in words if re.search(rf"(?<!\w){re.escape(w)}(?!\w)", prose))
+        if hits:
+            found[p.name] = hits
+    c.evidence.update(
+        specs=len(specs),
+        specs_con_palabras_not=len(found),
+        detalle=found,
+        palabras_verificadas=len(words),
+        no_verificables_por_texto=unchecked,
+    )
+    c.summary = (
+        f"{len(found)} de {len(specs)} specs usan una palabra de la columna Not "
+        f"({len(words)} palabras verificadas, {len(unchecked)} no verificables por texto); informativo, nunca FAIL"
+    )
+    return c

@@ -193,3 +193,21 @@ def test_e9_s3_iceberg_ids_are_not_pans(tmp_path):
     doc["properties"] = {"note": make_pan(random.Random(3))}
     meta.write_text(json.dumps(doc))
     assert K.v3_security(paths).status == "FAIL"
+
+
+def test_e9_s7_ac3_g3_cuenta_y_nunca_falla(tmp_path):
+    terms = tmp_path / "TERMS.md"
+    terms.write_text(
+        "| Concept | es | en | Code | Not |\n|---|---|---|---|---|\n"
+        "| A run | ejecución | run | `run_id` | corrida, run |\n"
+        "| An authorization | autorización | authorization | `auth_id` | auth, token (solo) |\n"
+    )
+    specs = tmp_path / "specs"
+    specs.mkdir()
+    (specs / "E1-S1-a.md").write_text("# E1-S1 a\nLa corrida diaria termina.\n")
+    (specs / "E1-S2-b.md").write_text("# E1-S2 b\nEl campo `run_id` y el token de tarjeta.\n")
+    c = K.g3_terms(terms, specs)
+    assert c.status == "PASS"
+    assert c.evidence["specs_con_palabras_not"] == 1
+    assert c.evidence["detalle"] == {"E1-S1-a.md": ["corrida"]}
+    assert "token (solo)" in c.evidence["no_verificables_por_texto"]

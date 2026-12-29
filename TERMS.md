@@ -7,7 +7,7 @@ Usa la columna `es` en la prosa y la columna `Code` en el código. NO DEBE usar 
 | Concept | es | en | Code | Not |
 |---|---|---|---|---|
 | Usuario con al menos una compra aprobada y no reversada en los últimos 30 días al corte y con su tarjeta no bloqueada. Una sola definición. | cliente activo | active customer | macro `is_active_customer`, `dim_customer.is_active` | usuario activo, cliente vigente |
-| Una tabla, un modelo, una métrica o un tablero del catálogo. | activo del catálogo | catalog asset | `assets`, `fqn` | asset, recurso |
+| Una tabla, un modelo, una métrica o un tablero del catálogo. | activo del catálogo | catalog asset | `assets`, `fqn` | asset |
 | La respuesta del emisor a un pedido de autorización: aprobada o rechazada. Una por `auth_id`. | autorización | authorization | `auth_id`, `auth_request`, `auth_response` | auth |
 | Una autorización y lo que le sigue: presentación, liquidación y estado. Una fila por `auth_id`. | transacción | transaction | `silver.transactions`, `recon_transactions` | movimiento |
 | Lo que la red informa que el comercio cobró, en el archivo diario de la red. Puede diferir de la autorización y llegar tarde. | presentación | presentment | `presentment_id`, `silver.presentments` | presentment, clearing, cobro de la red |
@@ -15,10 +15,10 @@ Usa la columna `es` en la prosa y la columna `Code` en el código. NO DEBE usar 
 | Las presentaciones de un día y una moneda de facturación. Unidad de la liquidación. | lote | batch | `batch_id` | batch |
 | El vínculo que el conciliador establece entre una presentación y una autorización, con su regla y su score. | emparejamiento | match | `recon_matches` | match, matching, "se concilian" para un vínculo |
 | Una transacción cuya autorización, presentación y liquidación coinciden. | conciliada | reconciled | estado `SETTLED` | matcheada, cuadrada, cerrada |
-| Lo que el conciliador marca para que alguien lo resuelva: tipo, monto en riesgo, antigüedad, evidencia, acción sugerida. | excepción | exception | `recon_exceptions`, estado `EXCEPTION_<tipo>` | anomalía, diferencia, error |
+| Lo que el conciliador marca para que alguien lo resuelva: tipo, monto en riesgo, antigüedad, evidencia, acción sugerida. | excepción | exception | `recon_exceptions`, estado `EXCEPTION_<tipo>` | anomalía (para lo que marca el conciliador), diferencia (como nombre de la excepción) |
 | Una excepción de un tipo con plata en juego. Su propuesta queda en `pendiente_humano`. | excepción monetaria | monetary exception | `MONETARY` | excepción de plata, diferencia de plata |
-| Lo que el generador inyecta a propósito y etiqueta en la verdad. El conciliador no la lee. | anomalía | anomaly | `lake/_truth/anomalies.parquet` | excepción, error |
-| Un aviso que la ingesta deja en el ledger para un agente. No es una excepción. | alerta | alert | `events` del ledger | excepción |
+| Lo que el generador inyecta a propósito y etiqueta en la verdad. El conciliador no la lee. | anomalía | anomaly | `lake/_truth/anomalies.parquet` | excepción (para lo que inyecta el generador) |
+| Un aviso que la ingesta deja en el ledger para un agente. No es una excepción. | alerta | alert | `events` del ledger | excepción (para un aviso) |
 | La diferencia de plata abierta en una excepción, en su moneda y en USD. | monto en riesgo | amount at risk | `amount_at_risk_minor`, `amount_at_risk_usd_minor` | plata en riesgo |
 | El estado de una propuesta o tarea que espera la decisión de una persona. Ningún agente la cierra. | `pendiente_humano` | pending human | `pendiente_humano` | requiere humano, aprobación humana, decide un humano |
 | Las reglas sintéticas de un mercado: moneda, régimen de FX, inflación, cuotas, métrica de costo, tope de tasa, KYC, liquidación. | playbook de mercado | market playbook | `MarketPlaybook`, `playbooks/markets/*.yaml` | reglas del mercado, playbook de cada mercado |

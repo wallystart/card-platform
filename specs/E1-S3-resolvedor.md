@@ -1,7 +1,8 @@
 # E1-S3 Resolvedor y detector de conflictos
 
 ## Por qué
-El playbook de cliente choca con el playbook de cada mercado. El resolvedor lo detecta antes de emitir una tarjeta.
+El playbook de cliente choca con el playbook de mercado de cada país. El resolvedor detecta el choque antes de emitir una
+tarjeta.
 
 ## Qué
 - `resolve(client, market)` devuelve un `ProgramConfig` propuesto, remediado y siempre válido. También devuelve los
@@ -19,4 +20,4 @@ El playbook de cliente choca con el playbook de cada mercado. El resolvedor lo d
 - **AC-4** Dado el resolvedor, cuando escribo resultados, entonces existe un YAML por país y `conflicts.json`.
 
 ## Fuera de alcance
-- Aprobación humana de los conflictos `block` (la registra el ledger en E8).
+- La decisión de una persona sobre los conflictos `block` (la registra el ledger en E8).

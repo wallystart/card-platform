@@ -26,6 +26,7 @@ def run_all(paths, quick: bool = False, only: list[str] | None = None) -> dict:
         ("V6", lambda: K.v6_agent_claims(paths)),
         ("G1", K.g1_programs),
         ("G2", lambda: K.g2_catalog(paths)),
+        ("G3", K.g3_terms),
     ]
     results = []
     for cid, fn in plan:
