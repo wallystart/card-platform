@@ -1,12 +1,12 @@
 # Veredicto del Juez: **PASS**
 
-Generado: 2026-12-29T15:12:43+00:00
+Generado: 2026-12-29T15:48:05+00:00
 
 | # | chequeo | estado | resumen |
 |---|---|---|---|
-| V1 | Spec ↔ tests | ✅ PASS | 116 AC de 53 specs con test; 120 tests en verde |
+| V1 | Spec ↔ tests | ✅ PASS | 119 AC de 54 specs con test; 124 tests en verde |
 | V2 | Conservación del dinero | ✅ PASS | cierra en 35 (moneda, día) de autorizaciones, 61 de presentaciones y 61 lotes; toda diferencia tiene excepción |
-| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 3688 objetos (lake fuera de la zona de red, runs, state, ledger) |
+| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 3795 objetos (lake fuera de la zona de red, runs, state, ledger) |
 | V4 | Idempotencia y reproducibilidad | ✅ PASS | 29 tablas (gold, recon, silver) con hash de contenido idéntico al re-ejecutar |
 | V5 | Calidad del conciliador (precisión/recall vs verdad) | ✅ PASS | 12 tipos; precisión mínima 1.000, recall mínimo 1.000 |
 | V6 | Afirmaciones de agentes | ✅ PASS | 151 tareas done, todas con artefactos verificables |
@@ -15,14 +15,14 @@ Generado: 2026-12-29T15:12:43+00:00
 
 ## V1 — Spec ↔ tests
 
-**PASS** · 116 AC de 53 specs con test; 120 tests en verde
+**PASS** · 119 AC de 54 specs con test; 124 tests en verde
 
 ```json
 {
-  "specs": 53,
-  "acceptance_criteria": 116,
+  "specs": 54,
+  "acceptance_criteria": 119,
   "sin_test": [],
-  "tests": 120,
+  "tests": 124,
   "failed": [],
   "pytest_rc": 0,
   "pytest_tail": [
@@ -46,11 +46,11 @@ Generado: 2026-12-29T15:12:43+00:00
 
 ## V3 — Seguridad del dato (PAN/PII)
 
-**PASS** · 0 PAN/PII en 3688 objetos (lake fuera de la zona de red, runs, state, ledger)
+**PASS** · 0 PAN/PII en 3795 objetos (lake fuera de la zona de red, runs, state, ledger)
 
 ```json
 {
-  "objetos_escaneados": 3688,
+  "objetos_escaneados": 3795,
   "hallazgos": []
 }
 ```

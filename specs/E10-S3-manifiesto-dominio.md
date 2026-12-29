@@ -4,8 +4,8 @@
 "Plataforma como producto": un equipo nuevo pide un dominio con un archivo, no con un ticket ni código.
 
 ## Qué
-- `domains/<dominio>.yaml` → carpetas del lake, modelos dbt + schema con tests mínimos y owner, entrada de catálogo y DAG
-  de Airflow generado (`infra/airflow/dags/dominio_<x>.py`). `make domains`.
+- `domains/<dominio>.yaml` → carpetas del lake, modelos dbt + schema con tests mínimos y owner, entrada de catálogo y su
+  tarea en el DAG de la plataforma (`infra/airflow/dags/cardplat_daily.py`, E10-S2). `make domains`.
 
 ## Criterios
 - **AC-1** Dado `domains/fraude.yaml`, cuando provisiono, entonces se crean carpeta del lake, modelos dbt, schema con

@@ -79,8 +79,9 @@ Guion de demo de 5 minutos con capturas: [`docs/DEMO.md`](docs/DEMO.md). Último
 ## Stack
 
 Python, DuckDB, Parquet, dbt (`dbt-duckdb`), JSON Schema, pydantic, FastAPI, Streamlit, SQLite y OpenMetadata.
-Corre en una sola máquina a propósito, para iterar rápido. Cada pieza tiene su equivalente en un stack de nube:
-DuckDB por Spark, Parquet local por S3 con Delta o Iceberg, y un cron por un orquestador.
+Corre en una sola máquina a propósito, para iterar rápido; en Gilbert (un mini PC Linux) corren OpenMetadata y
+Airflow 3, que procesa un día de negocio por run. Cada pieza tiene su equivalente en un stack de nube:
+DuckDB por Spark, Parquet local por S3 con Delta o Iceberg, y Airflow en docker por un Airflow gestionado.
 
 ## Cómo se construyó
 
@@ -95,7 +96,7 @@ la nombran, una ejecución real con evidencia en `runs/` y pasa por el verificad
 - Datos y parámetros de mercado sintéticos: no reflejan regulación real.
 - Con datos sintéticos el conciliador encuentra el 100% de las anomalías. Con datos reales lo difícil son los casos
   ambiguos, que este proyecto todavía no modela.
-- Iceberg cubre una sola tabla; Airflow quedó a medias (DAG generado, sin scheduler).
+- Iceberg cubre una sola tabla.
 - El modo LLM de los agentes está listo pero apagado: las corridas usan reglas deterministas.
 
 — Julian Biltes ([@wallystart](https://github.com/wallystart))

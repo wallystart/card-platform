@@ -1,17 +1,17 @@
 {
   "verdict": "PASS",
-  "ts": "2026-12-29T15:12:43+00:00",
+  "ts": "2026-12-29T15:48:05+00:00",
   "checks": [
     {
       "id": "V1",
       "name": "Spec ↔ tests",
       "status": "PASS",
-      "summary": "116 AC de 53 specs con test; 120 tests en verde",
+      "summary": "119 AC de 54 specs con test; 124 tests en verde",
       "evidence": {
-        "specs": 53,
-        "acceptance_criteria": 116,
+        "specs": 54,
+        "acceptance_criteria": 119,
         "sin_test": [],
-        "tests": 120,
+        "tests": 124,
         "failed": [],
         "pytest_rc": 0,
         "pytest_tail": [
@@ -35,9 +35,9 @@
       "id": "V3",
       "name": "Seguridad del dato (PAN/PII)",
       "status": "PASS",
-      "summary": "0 PAN/PII en 3688 objetos (lake fuera de la zona de red, runs, state, ledger)",
+      "summary": "0 PAN/PII en 3795 objetos (lake fuera de la zona de red, runs, state, ledger)",
       "evidence": {
-        "objetos_escaneados": 3688,
+        "objetos_escaneados": 3795,
         "hallazgos": []
       }
     },

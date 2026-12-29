@@ -1,5 +1,6 @@
 """Plataforma como producto (E10-S3): un manifiesto declarativo `domains/<dominio>.yaml` provisiona el dominio:
-carpetas del lake, esqueleto dbt con tests mínimos, entrada de catálogo con owner y DAG de Airflow generado."""
+carpetas del lake, esqueleto dbt con tests mínimos, entrada de catálogo con owner y su tarea en el DAG de
+Airflow de la plataforma (E10-S2), que se genera desde todos los manifiestos."""
 
 from __future__ import annotations
 
@@ -81,8 +82,9 @@ def provision(m: DomainManifest, paths: Paths, dbt_models: Path = DBT_MODELS, da
     )
     created.append(str(sp))
     dags.mkdir(parents=True, exist_ok=True)
-    dag = dags / f"dominio_{m.name}.py"
-    dag.write_text(render_dag(m))
+    others = [x for x in load_manifests() if x.name != m.name]
+    dag = dags / f"{PLATFORM_DAG}.py"
+    dag.write_text(render_dag(sorted([*others, m], key=lambda x: x.name)))
     created.append(str(dag))
     entry = {
         "name": m.display_name,
@@ -98,43 +100,119 @@ def provision(m: DomainManifest, paths: Paths, dbt_models: Path = DBT_MODELS, da
     return {"domain": m.name, "created": created}
 
 
-def render_dag(m: DomainManifest) -> str:
-    """DAG generado desde configuración: ingest → dbt (modelos del dominio) → recon → catálogo → verify."""
+PLATFORM_DAG = "cardplat_daily"
+# (step, owner agent) of the shared pipeline; each domain adds a dbt_<domain> step after the quality review.
+CORE_HEAD = [("ingest", "Forja"), ("dbt_silver", "Forja"), ("quality", "Lupa")]
+CORE_TAIL = [("recon", "Balanza"), ("dbt_gold", "Forja"), ("catalog", "Mapa"), ("summary", "Brújula")]
+GROUPS = {
+    "dbt_silver": "dbt",
+    "quality": "dbt",
+    "recon": "recon",
+    "dbt_gold": "recon",
+    "catalog": "catalog",
+    "summary": "catalog",
+}
+
+
+def render_dag(manifests: list[DomainManifest]) -> str:
+    """One platform DAG generated from every domain manifest (Airflow 3).
+
+    ingest → dbt (silver, quality, one task per domain) → recon (+ gold) → catalog → verify, for one business day.
+    The logical date is the business day; start and end come from the synthetic horizon. The tasks run in series
+    (they share the DuckDB warehouse and the SQLite ledger)."""
+    plan = (
+        [[n, o, 60] for n, o in CORE_HEAD]
+        + [[f"dbt_{m.name}", m.owner, m.sla_minutes] for m in manifests]
+        + [[n, o, 60] for n, o in CORE_TAIL]
+        + [["verify", "Juez", 60]]
+    )
+    names = ", ".join(f"domains/{m.name}.yaml" for m in manifests) or "(none)"
+    header = (
+        f"# GENERATED from {names} by cardplat.platform.domains — do not edit by hand.\n"
+        "# Regenerate with `make domains`.\n"
+    )
     return (
-        GEN_HEADER.format(name=m.name)
-        + f'''import os
-from datetime import datetime, timedelta
+        header
+        + f'''import json
+import os
+import subprocess
+from datetime import datetime, timedelta, timezone
 
-from airflow import DAG
-from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG, TaskGroup
 
-REPO = os.environ.get("CARDPLAT_REPO", os.path.expanduser("~/card-platform/app"))
-DEFAULT_ARGS = {{"owner": "{m.owner}", "retries": 2, "retry_delay": timedelta(minutes=5),
-                "sla": timedelta(minutes={m.sla_minutes})}}
-
-
-def _ledger(status):
-    def cb(context):
-        import subprocess
-
-        subprocess.run(["uv", "run", "python", "scripts/ledger.py", "log", "--agent", "airflow", "--story",
-                        "dominio-{m.name}", "--kind", context["task_instance"].task_id, "--status", status],
-                       cwd=REPO, check=False)
-    return cb
+APP = os.environ.get("CARDPLAT_REPO", os.path.expanduser("~/card-platform/app"))
+DAG_ID = "{PLATFORM_DAG}"
+# [step, owner agent, execution timeout in minutes]; dbt_<domain> steps come from the domain manifests
+PLAN = {json.dumps(plan, ensure_ascii=False)}
+GROUPS = {json.dumps(GROUPS)}
+UV = "uv run --frozen --quiet python -m"
 
 
-with DAG(dag_id="dominio_{m.name}", description="{m.description}", schedule="{m.schedule}",
-         start_date=datetime(2026, 12, 1), catchup=False, default_args=DEFAULT_ARGS, tags=["{m.name}", "cardplat"],
-         on_success_callback=_ledger("done"), on_failure_callback=_ledger("failed")) as dag:
-    ingest = BashOperator(task_id="ingest", bash_command=f"cd {{REPO}} && make day DAY={{{{{{{{ ds }}}}}}}}")
-    dbt = BashOperator(task_id="dbt_{m.name}",
-                       bash_command=f"cd {{REPO}} && uv run dbt build --select {m.name} --project-dir dbt "
-                                    "--profiles-dir dbt")
-    recon = BashOperator(task_id="recon", bash_command=f"cd {{REPO}} && uv run python -m cardplat.cli replay "
-                                                       "--day {{{{ ds }}}}")
-    catalog = BashOperator(task_id="catalog", bash_command=f"cd {{REPO}} && make catalog")
-    verify = BashOperator(task_id="verify", bash_command=f"cd {{REPO}} && make verify")
-    ingest >> dbt >> recon >> catalog >> verify
+def horizon():
+    """Business days of the synthetic horizon (start .. start + horizon - 1). Without data: no end date."""
+    try:
+        with open(os.path.join(APP, "lake/landing/reference/synth_config.json")) as f:
+            cfg = json.load(f)
+        start = datetime.fromisoformat(cfg["start"]).replace(tzinfo=timezone.utc)
+        return start, start + timedelta(days=cfg["horizon"] - 1)
+    except (OSError, ValueError, KeyError):
+        return datetime(2026, 12, 1, tzinfo=timezone.utc), None
+
+
+def to_ledger(state):
+    def callback(context):
+        ti = context["ti"]
+        subprocess.run(
+            UV.split() + ["cardplat.agents.airflow_ledger", "--state", state, "--dag-id", DAG_ID,
+                          "--run-id", context["run_id"], "--task-id", ti.task_id, "--day", context["ds"],
+                          "--try-number", str(ti.try_number), "--max-tries", str(ti.task.retries + 1)],
+            cwd=APP, check=False, timeout=300,
+        )
+    return callback
+
+
+def step(name, owner, minutes=60):
+    return BashOperator(
+        task_id=name,
+        owner=owner,
+        bash_command=(f"cd {{APP}} && {{UV}} cardplat.agents.step --step {{name}} --day {{{{{{{{ ds }}}}}}}} "
+                      "--run-id airflow-{{{{ ds_nodash }}}} --attempt {{{{ ti.try_number }}}}"),
+        execution_timeout=timedelta(minutes=minutes),
+    )
+
+
+START, END = horizon()
+with DAG(
+    dag_id=DAG_ID,
+    description="Daily run of the card platform for one business day, generated from domains/*.yaml",
+    schedule="@daily",
+    start_date=START,
+    end_date=END,
+    catchup=True,
+    max_active_runs=1,
+    max_active_tasks=1,
+    default_args={{
+        "retries": 2,
+        "retry_delay": timedelta(minutes=1),
+        "on_success_callback": to_ledger("success"),
+        "on_retry_callback": to_ledger("retry"),
+        "on_failure_callback": to_ledger("failed"),
+    }},
+    tags=["cardplat"] + {json.dumps([m.name for m in manifests])},
+) as dag:
+    chain, groups = [], {{}}
+    for name, owner, minutes in PLAN:
+        group = GROUPS.get(name, "dbt" if name.startswith("dbt_") else None)
+        if group is None:
+            chain.append(step(name, owner, minutes))
+            continue
+        if group not in groups:
+            groups[group] = TaskGroup(group_id=group)
+        with groups[group]:
+            chain.append(step(name, owner, minutes))
+    for up, down in zip(chain, chain[1:]):
+        up >> down
 '''
     )
 

@@ -1,4 +1,4 @@
-# Estado del proyecto — 2026-12-19
+# Estado del proyecto — 2026-12-29
 
 Proyecto de práctica end-to-end: plataforma de datos de un emisor/procesador de tarjetas (estilo Pomelo) con un
 cliente global ficticio (QuickBite), operada por un equipo de 8 agentes con nombre y cerrada por un verificador
@@ -17,8 +17,9 @@ Piezas sueltas: `make run` (pipeline determinista batch) · `make week` / `make 
 `make impact COL=capa.tabla.columna` · `make domains` · `make board` · `make console` · `make api` · `make receiver` ·
 `make gilbert-deploy` / `make gilbert-sync`. Guion de 5 minutos: [`docs/DEMO.md`](DEMO.md).
 
-Gilbert (ver [`docs/GILBERT.md`](GILBERT.md)): OpenMetadata 2.1.2 en `:8585`, cron cada 10 min que procesa el próximo
-día de negocio con el equipo de agentes, y la corrida a escala grande (`--scale big`, 50k usuarios × 30 días).
+Gilbert (ver [`docs/GILBERT.md`](GILBERT.md)): OpenMetadata 2.1.2 en `:8585`, Airflow 3 en `:8080` con el DAG
+`cardplat_daily` (un día de negocio por run, cada tarea es el paso de un agente) y la corrida a escala grande
+(`--scale big`, 50k usuarios × 30 días). El cron de antes quedó comentado (`make gilbert-cron-on` lo restaura).
 
 ## Qué está hecho
 
@@ -34,20 +35,19 @@ día de negocio con el equipo de agentes, y la corrida a escala grande (`--scale
 | E7 Catálogo | ✅ | OpenMetadata en Gilbert cargado por REST; catálogo propio JSON/HTML; impacto de columna; MCP propio (3 herramientas) |
 | E8 Agentes | ✅ | Ledger SQLite, estado vivo, runtime + gateway de modelos (Claude opcional, reglas por defecto), A2A-lite, subagentes de construcción, corrida diaria con re-planificación |
 | E9 Juez | ✅ | V1–V6 + gobierno, reporte md/json, gate por exit code |
-| E10 Orquestación | ✅ S1, S3 · ⚠️ S2 | Cron en Gilbert, manifiesto de dominio (fraude) que provisiona todo; DAG de Airflow generado pero Airflow no desplegado |
+| E10 Orquestación | ✅ | Cron en Gilbert (E10-S1, ahora apagado); manifiesto de dominio (fraude) que provisiona todo; Airflow 3 en Gilbert con un DAG generado desde los manifiestos: 19 días procesados, Juez en PASS |
 | E11 Tableros | ✅ | Agentes, ROI por logs (antes/después), negocio con SQL y confianza |
 | E12 Demo | ✅ | `make demo`, guion, este documento |
 
 Números de la última corrida (escala chica, semilla 42, 2000 usuarios, 7 días + 12 de cola de red): 8.326
 autorizaciones, 7.761 presentaciones, 374 anomalías inyectadas; el conciliador las encuentra con precisión y recall
 1,000 en los 12 tipos; V2 cierra la plata en 35 (moneda, día) y 61 lotes; 0 PAN/PII en ~3.600 objetos escaneados;
-reproducible por hash en 29 tablas; 167 tareas de agentes con evidencia verificada. 120 tests; Juez en PASS en los
-8 chequeos (`runs/verify/latest.md`). `make demo` completo: 232 s.
+reproducible por hash en 29 tablas; 167 tareas de agentes con evidencia verificada. 124 tests (119 AC de 54 specs); Juez en PASS en los
+8 chequeos (`runs/verify/latest.md`). `make demo` completo: 239 s (2026-12-29).
 
 ## Qué no está hecho
 - **Iceberg** (E3-S4) cubre solo `bronze.presentments` (un snapshot por día, time travel probado); el pipeline
   sigue escribiendo Parquet plano.
-- **E10-S2 Airflow (opcional):** DAG generado y validado con stubs, sin scheduler real (ver `docs/BLOQUEOS.md`).
 - **Modo LLM de los agentes:** el gateway está listo (Claude Opus 5.5 con fallbacks del lado del servidor) pero las
   corridas y los tests usan reglas deterministas (costo 0). Activarlo: `uv sync --extra llm` y `ANTHROPIC_API_KEY`.
 - **Capturas** en `docs/img/` (Playwright sobre Chrome contra los servicios de la demo).
