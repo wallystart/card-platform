@@ -1,12 +1,12 @@
 # Veredicto del Juez: **PASS**
 
-Generado: 2026-12-29T16:56:28+00:00
+Generado: 2026-12-29T17:15:04+00:00
 
 | # | chequeo | estado | resumen |
 |---|---|---|---|
 | V1 | Spec ↔ tests | ✅ PASS | 128 AC de 56 specs con test; 133 tests en verde |
 | V2 | Conservación del dinero | ✅ PASS | cierra en 35 (moneda, día) de autorizaciones, 72 de presentaciones y 72 lotes; toda diferencia tiene excepción |
-| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 3829 objetos (lake fuera de la zona de red, runs, state, ledger) |
+| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 3831 objetos (lake fuera de la zona de red, runs, state, ledger) |
 | V4 | Idempotencia y reproducibilidad | ✅ PASS | 29 tablas (gold, recon, silver) con hash de contenido idéntico al re-ejecutar |
 | V5 | Calidad del conciliador (precisión/recall vs verdad) | ✅ PASS | 12 tipos; precisión mínima 1.000, recall mínimo 1.000; ambiguos (sin umbral): ambiguous_twin_purchase P=1.000 R=1.000, ambiguous_partial_presentments P=1.000 R=1.000, ambiguous_multi_candidate P=1.000 R=1.000, late_out_of_window P=1.000 R=1.000, fx_tolerance_edge P=1.000 R=0.545; matches equivocados: 0 |
 | V6 | Afirmaciones de agentes | ✅ PASS | 160 tareas done, todas con artefactos verificables |
@@ -47,11 +47,11 @@ Generado: 2026-12-29T16:56:28+00:00
 
 ## V3 — Seguridad del dato (PAN/PII)
 
-**PASS** · 0 PAN/PII en 3829 objetos (lake fuera de la zona de red, runs, state, ledger)
+**PASS** · 0 PAN/PII en 3831 objetos (lake fuera de la zona de red, runs, state, ledger)
 
 ```json
 {
-  "objetos_escaneados": 3829,
+  "objetos_escaneados": 3831,
   "hallazgos": []
 }
 ```
