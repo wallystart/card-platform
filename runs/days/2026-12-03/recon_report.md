@@ -12,7 +12,8 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | EXCEPTION_AMOUNT_MISMATCH_FX | 7 |
 | EXCEPTION_AMOUNT_MISMATCH_TIP | 36 |
 | EXCEPTION_AMOUNT_MISMATCH_UNEXPLAINED | 2 |
-| PRESENTED | 1034 |
+| EXCEPTION_LATE_INCREMENT | 1 |
+| PRESENTED | 1033 |
 | REVERSED | 132 |
 | SETTLED | 1156 |
 
@@ -35,6 +36,7 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | AMOUNT_MISMATCH_UNEXPLAINED | 2 | 2 | 0.12 |
 | CROSS_REGION_DUPLICATE_EVENT | 36 | 0 | 0.00 |
 | DUPLICATE_PRESENTMENT | 4 | 4 | 57.60 |
+| LATE_INCREMENT | 1 | 0 | 0.00 |
 | ORPHAN_PRESENTMENT | 6 | 6 | 236.69 |
 | REVERSAL_WITHOUT_AUTH | 7 | 7 | 17.02 |
 | SCHEMA_DRIFT | 1 | 1 | 0.00 |

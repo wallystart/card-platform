@@ -24,7 +24,7 @@ select billing_currency, count(*) n, sum(final_billing_amount_minor) monto_minor
 |---|---|---|
 | AMBIGUOUS | 13 | 222.21 |
 | ORPHAN_PRESENTMENT | 4 | 101.72 |
-| AMOUNT_MISMATCH_TIP | 20 | 36.86 |
+| AMOUNT_MISMATCH_TIP | 19 | 34.99 |
 | REVERSAL_WITHOUT_AUTH | 5 | 11.57 |
 | AMOUNT_MISMATCH_FX | 3 | 0.02 |
 

@@ -1,6 +1,6 @@
 # Propuestas de ajuste — corte 2026-12-05
 
-Estado: **pendiente_humano** (157 propuestas). Ninguna se ejecutó.
+Estado: **pendiente_humano** (156 propuestas). Ninguna se ejecutó.
 
 - EX-6fd1ac87968cb5 SETTLEMENT_SHORT USD 263.79 → Reclamar a la red la diferencia del lote (pedido de ajuste).
 - EX-5e4c9bc491594b AMBIGUOUS USD 113.37 → Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible.

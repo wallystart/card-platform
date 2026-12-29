@@ -10,8 +10,9 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | DECLINED | 154 |
 | EXCEPTION_AMBIGUOUS | 41 |
 | EXCEPTION_AMOUNT_MISMATCH_FX | 15 |
-| EXCEPTION_AMOUNT_MISMATCH_TIP | 62 |
+| EXCEPTION_AMOUNT_MISMATCH_TIP | 61 |
 | EXCEPTION_AMOUNT_MISMATCH_UNEXPLAINED | 4 |
+| EXCEPTION_LATE_INCREMENT | 1 |
 | EXCEPTION_SETTLEMENT_SHORT | 553 |
 | PRESENTED | 1068 |
 | REVERSED | 224 |
@@ -32,16 +33,17 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 |---|---|---|---|
 | AMBIGUOUS | 41 | 41 | 804.05 |
 | AMOUNT_MISMATCH_FX | 15 | 15 | 0.47 |
-| AMOUNT_MISMATCH_TIP | 62 | 62 | 122.07 |
+| AMOUNT_MISMATCH_TIP | 61 | 61 | 120.17 |
 | AMOUNT_MISMATCH_UNEXPLAINED | 4 | 4 | 0.19 |
 | CROSS_REGION_DUPLICATE_EVENT | 56 | 0 | 0.00 |
 | DUPLICATE_PRESENTMENT | 10 | 10 | 178.26 |
+| LATE_INCREMENT | 2 | 0 | 0.00 |
 | ORPHAN_PRESENTMENT | 15 | 15 | 733.41 |
 | REVERSAL_WITHOUT_AUTH | 8 | 8 | 17.54 |
 | SCHEMA_DRIFT | 19 | 19 | 0.00 |
 | SETTLEMENT_SHORT | 2 | 2 | 376.83 |
 
-## Top 10 por monto en riesgo (157 propuestas en pendiente_humano)
+## Top 10 por monto en riesgo (156 propuestas en pendiente_humano)
 
 | excepción | tipo | entidad | USD | antigüedad (d) | acción sugerida |
 |---|---|---|---|---|---|

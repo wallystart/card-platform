@@ -1,29 +1,29 @@
 # Veredicto del Juez: **PASS**
 
-Generado: 2026-12-29T18:07:21+00:00
+Generado: 2026-12-29T19:46:09+00:00
 
 | # | chequeo | estado | resumen |
 |---|---|---|---|
-| V1 | Spec ↔ tests | ✅ PASS | 128 AC de 56 specs con test; 134 tests en verde |
+| V1 | Spec ↔ tests | ✅ PASS | 132 AC de 57 specs con test; 137 tests en verde |
 | V2 | Conservación del dinero | ✅ PASS | cierra en 35 (moneda, día) de autorizaciones, 72 de presentaciones y 72 lotes; toda diferencia tiene excepción |
-| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 3835 objetos (lake fuera de la zona de red, runs, state, ledger) |
+| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 3841 objetos (lake fuera de la zona de red, runs, state, ledger) |
 | V4 | Idempotencia y reproducibilidad | ✅ PASS | 29 tablas (gold, recon, silver) con hash de contenido idéntico al re-ejecutar |
-| V5 | Calidad del conciliador (precisión/recall vs verdad) | ✅ PASS | 12 tipos; precisión mínima 1.000, recall mínimo 1.000; ambiguos (sin umbral): ambiguous_twin_purchase P=1.000 R=1.000, ambiguous_partial_presentments P=1.000 R=1.000, ambiguous_multi_candidate P=1.000 R=1.000, late_out_of_window P=1.000 R=1.000, fx_tolerance_edge P=1.000 R=0.545; matches equivocados: 0 |
+| V5 | Calidad del conciliador (precisión/recall vs verdad) | ✅ PASS | 12 tipos; precisión mínima 1.000, recall mínimo 1.000; informativos (sin umbral): ambiguous_twin_purchase P=1.000 R=1.000, ambiguous_partial_presentments P=1.000 R=1.000, ambiguous_multi_candidate P=1.000 R=1.000, late_out_of_window P=1.000 R=1.000, fx_tolerance_edge P=1.000 R=0.545, incremental_after_midnight P=1.000 R=1.000; matches equivocados: 0 |
 | V6 | Afirmaciones de agentes | ✅ PASS | 154 tareas done, todas con artefactos verificables |
 | G1 | Configuraciones de programa válidas contra reglas de mercado | ✅ PASS | 6 programas cumplen tope, KYC, moneda, rail, métrica y cuotas de su mercado |
 | G2 | Catálogo completo (owner, descripción, glosario, linaje) | ✅ PASS | 7 activos gold con owner, descripción, glosario y linaje hasta landing |
-| G3 | Términos (RB-100): specs con palabras de la columna Not de TERMS.md | ✅ PASS | 0 de 56 specs usan una palabra de la columna Not (36 palabras verificadas, 11 no verificables por texto); informativo, nunca FAIL |
+| G3 | Términos (RB-100): specs con palabras de la columna Not de TERMS.md | ✅ PASS | 0 de 57 specs usan una palabra de la columna Not (36 palabras verificadas, 11 no verificables por texto); informativo, nunca FAIL |
 
 ## V1 — Spec ↔ tests
 
-**PASS** · 128 AC de 56 specs con test; 134 tests en verde
+**PASS** · 132 AC de 57 specs con test; 137 tests en verde
 
 ```json
 {
-  "specs": 56,
-  "acceptance_criteria": 128,
+  "specs": 57,
+  "acceptance_criteria": 132,
   "sin_test": [],
-  "tests": 134,
+  "tests": 137,
   "failed": [],
   "pytest_rc": 0,
   "pytest_tail": [
@@ -47,11 +47,11 @@ Generado: 2026-12-29T18:07:21+00:00
 
 ## V3 — Seguridad del dato (PAN/PII)
 
-**PASS** · 0 PAN/PII en 3835 objetos (lake fuera de la zona de red, runs, state, ledger)
+**PASS** · 0 PAN/PII en 3841 objetos (lake fuera de la zona de red, runs, state, ledger)
 
 ```json
 {
-  "objetos_escaneados": 3835,
+  "objetos_escaneados": 3841,
   "hallazgos": []
 }
 ```
@@ -70,7 +70,7 @@ Generado: 2026-12-29T18:07:21+00:00
 
 ## V5 — Calidad del conciliador (precisión/recall vs verdad)
 
-**PASS** · 12 tipos; precisión mínima 1.000, recall mínimo 1.000; ambiguos (sin umbral): ambiguous_twin_purchase P=1.000 R=1.000, ambiguous_partial_presentments P=1.000 R=1.000, ambiguous_multi_candidate P=1.000 R=1.000, late_out_of_window P=1.000 R=1.000, fx_tolerance_edge P=1.000 R=0.545; matches equivocados: 0
+**PASS** · 12 tipos; precisión mínima 1.000, recall mínimo 1.000; informativos (sin umbral): ambiguous_twin_purchase P=1.000 R=1.000, ambiguous_partial_presentments P=1.000 R=1.000, ambiguous_multi_candidate P=1.000 R=1.000, late_out_of_window P=1.000 R=1.000, fx_tolerance_edge P=1.000 R=0.545, incremental_after_midnight P=1.000 R=1.000; matches equivocados: 0
 
 | tipo | verdad | detectadas | TP | FP | FN | precisión | recall |
 |---|---|---|---|---|---|---|---|
@@ -91,6 +91,7 @@ Generado: 2026-12-29T18:07:21+00:00
 | AMBIGUOUS (ambiguous_multi_candidate) | 11 | 86 | 11 | 0 | 0 | 1.000 | 1.000 |
 | AMBIGUOUS (late_out_of_window) | 15 | 86 | 15 | 0 | 0 | 1.000 | 1.000 |
 | AMOUNT_MISMATCH_FX (fx_tolerance_edge) | 11 | 25 | 6 | 0 | 5 | 1.000 | 0.545 |
+| LATE_INCREMENT (incremental_after_midnight) | 1 | 1 | 1 | 0 | 0 | 1.000 | 1.000 |
 
 ## V6 — Afirmaciones de agentes
 
@@ -135,11 +136,11 @@ Generado: 2026-12-29T18:07:21+00:00
 
 ## G3 — Términos (RB-100): specs con palabras de la columna Not de TERMS.md
 
-**PASS** · 0 de 56 specs usan una palabra de la columna Not (36 palabras verificadas, 11 no verificables por texto); informativo, nunca FAIL
+**PASS** · 0 de 57 specs usan una palabra de la columna Not (36 palabras verificadas, 11 no verificables por texto); informativo, nunca FAIL
 
 ```json
 {
-  "specs": 56,
+  "specs": 57,
   "specs_con_palabras_not": 0,
   "detalle": {},
   "palabras_verificadas": 36,

@@ -1,6 +1,6 @@
 # Propuestas de ajuste — corte 2026-12-02
 
-Estado: **pendiente_humano** (45 propuestas). Ninguna se ejecutó.
+Estado: **pendiente_humano** (44 propuestas). Ninguna se ejecutó.
 
 - EX-df8119b9212cf8 ORPHAN_PRESENTMENT USD 42.70 → Disputar con la red / pedir contracargo: presentación sin autorización.
 - EX-6c9be77aaf3ae7 AMBIGUOUS USD 36.92 → Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible.

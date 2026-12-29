@@ -9,7 +9,8 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | AUTHORIZED | 840 |
 | DECLINED | 28 |
 | EXCEPTION_AMOUNT_MISMATCH_FX | 2 |
-| EXCEPTION_AMOUNT_MISMATCH_TIP | 6 |
+| EXCEPTION_AMOUNT_MISMATCH_TIP | 5 |
+| EXCEPTION_LATE_INCREMENT | 1 |
 | PRESENTED | 329 |
 | REVERSED | 33 |
 
@@ -25,11 +26,12 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | tipo | total | abiertas | monto en riesgo abierto (USD) |
 |---|---|---|---|
 | AMOUNT_MISMATCH_FX | 2 | 2 | 0.02 |
-| AMOUNT_MISMATCH_TIP | 6 | 6 | 9.56 |
+| AMOUNT_MISMATCH_TIP | 5 | 5 | 9.18 |
 | CROSS_REGION_DUPLICATE_EVENT | 11 | 0 | 0.00 |
+| LATE_INCREMENT | 1 | 0 | 0.00 |
 | REVERSAL_WITHOUT_AUTH | 4 | 4 | 7.36 |
 
-## Top 10 por monto en riesgo (12 propuestas en pendiente_humano)
+## Top 10 por monto en riesgo (11 propuestas en pendiente_humano)
 
 | excepción | tipo | entidad | USD | antigüedad (d) | acción sugerida |
 |---|---|---|---|---|---|
@@ -42,4 +44,4 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | EX-3cc7d826bb59a5 | AMOUNT_MISMATCH_TIP | 9b532a64-3a6 | 1.48 | 0 | Aceptar diferencia por propina dentro de tolerancia del MCC. |
 | EX-a7db361fabf5f5 | REVERSAL_WITHOUT_AUTH | ce855c89-bb9 | 0.93 | 0 | Revisar con el autorizador: reversa que no referencia ninguna autorización. |
 | EX-e43c27cc349cbe | REVERSAL_WITHOUT_AUTH | aa7c4378-fee | 0.70 | 0 | Revisar con el autorizador: reversa que no referencia ninguna autorización. |
-| EX-6b66dc37433e22 | AMOUNT_MISMATCH_TIP | 53e8e839-9ea | 0.38 | 0 | Aceptar diferencia por propina dentro de tolerancia del MCC. |
+| EX-e3b608cfc1d117 | AMOUNT_MISMATCH_FX | 5c9f938d-dee | 0.01 | 0 | Ajustar al cliente la diferencia de FX entre autorización y presentación. |

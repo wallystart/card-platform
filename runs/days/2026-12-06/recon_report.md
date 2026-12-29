@@ -38,6 +38,7 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | AMOUNT_MISMATCH_UNEXPLAINED | 5 | 5 | 0.21 |
 | CROSS_REGION_DUPLICATE_EVENT | 68 | 0 | 0.00 |
 | DUPLICATE_PRESENTMENT | 13 | 13 | 285.45 |
+| LATE_INCREMENT | 1 | 0 | 0.00 |
 | LATE_PRESENTMENT | 1 | 0 | 0.00 |
 | MISSING_PRESENTMENT | 11 | 11 | 346.86 |
 | ORPHAN_PRESENTMENT | 16 | 16 | 786.17 |
