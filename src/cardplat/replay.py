@@ -1,4 +1,4 @@
-"""Backfill seguro de un día (E5-S5): borrar-y-reescribir la partición, reconstruir y comparar totales."""
+"""Safe backfill of one day (E5-S5): delete and rewrite the partition, rebuild and compare totals."""
 
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ def replay(paths: Paths, day: str, seed: int = 0) -> RunManifest:
             raise RuntimeError("dbt silver falló en replay")
     with m.stage("reconcile"):
         m.row_counts.update(reconcile(paths, None, paths.runs / m.run_id))
-    with m.stage("dbt_gold"):  # gold depende de silver y de la conciliación: también se reconstruye
+    with m.stage("dbt_gold"):  # gold depends on silver and on the reconciliation: rebuild it too
         if not build(paths, "gold")["success"]:
             raise RuntimeError("dbt gold falló en replay")
     with m.stage("totals_after"):

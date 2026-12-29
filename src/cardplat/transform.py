@@ -1,4 +1,4 @@
-"""Corre dbt (dbt-duckdb) sobre el CARDPLAT_HOME indicado."""
+"""Runs dbt (dbt-duckdb) on the given CARDPLAT_HOME."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def run_dbt(paths: Paths, args: list[str]) -> dict:
     out = {"success": bool(res.success), "results": results}
     (paths.state / f"dbt_{args[0]}_last.json").write_text(json.dumps(out, indent=2, default=str))
     rr = target / "run_results.json"
-    if rr.exists() and "--select" in args:  # conservar resultados por capa (la confianza usa silver + gold)
+    if rr.exists() and "--select" in args:  # keep the results per layer (confidence uses silver + gold)
         sel = args[args.index("--select") + 1]
         (paths.state / f"dbt_run_results_{sel}.json").write_text(rr.read_text())
         (paths.state / f"dbt_build_{sel}.json").write_text(json.dumps(out, indent=2, default=str))
