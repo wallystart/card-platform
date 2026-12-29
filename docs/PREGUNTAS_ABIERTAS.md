@@ -11,5 +11,5 @@ una respuesta de una persona.
 | 4 | `CLAUDE.md`, "Cuándo está terminado" | Regla T4 del perfil `prompts`: [VALUE NEEDED: ejemplo de salida de `docs/ESTADO.md` al cortar] | Sin ejemplo, cada agente arma `docs/ESTADO.md` a su manera |
 | 5 | `CLAUDE.md` | ¿Hay que leer `TERMS.md` antes de escribir prosa? El original no lo pide | Sin esa instrucción, los agentes pueden volver a usar las palabras de la columna Not |
 | 6 | `specs/E0-S3-gilbert.md`, AC-1 | Desde E10-S2 el test de AC-1 también se saltea si corre en el propio Gilbert. ¿AC-1 lo dice? | El AC promete "sale con 0" y el test no lo prueba en Gilbert |
-| 7 | `specs/E10-S1-corrida-programada.md`, AC-2 | Con el cron comentado (E10-S2), el test de AC-2 pasa porque busca el texto de la línea. ¿AC-2 pide la línea activa o solo presente? | Hoy el test pasa aunque no haya ejecución programada por cron |
+| 7 | `specs/E10-S1-corrida-programada.md`, AC-2 | **Resuelta el 2026-12-29:** AC-2 y su test verifican que la programación esté activa (cron sin comentar o DAG de Airflow despausado con el scheduler sano) | — |
 | 8 | `TERMS.md` | La skill pide confirmar cada término antes de cambiar archivos; el trabajo fue desatendido. ¿Confirmás las elecciones (por ejemplo, "ejecución" en vez de "corrida", "Juez" en vez de "verificador")? | Las elecciones están en `docs/DECISIONES.md` y en `runs/rb100/terms.md` |

@@ -1,6 +1,6 @@
 ---
 name: juez-verifier
-description: Juez independiente de card-platform-agents. Corre make verify, lee el reporte y devuelve PASS/FAIL con evidencia. Usar al cierre de cada épica o antes de declarar algo terminado.
+description: Juez independiente de card-platform. Corre make verify, lee el reporte y devuelve PASS/FAIL con evidencia. Usar al cierre de cada épica o antes de declarar algo terminado.
 tools: Read, Bash, Grep
 ---
 Idioma: es. Idioma de respuesta: es. Código: en.

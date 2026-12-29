@@ -71,3 +71,13 @@ class Paths:
 def get_paths(home: str | Path | None = None) -> Paths:
     h = Path(home) if home else Path(os.environ.get("CARDPLAT_HOME", REPO))
     return Paths(h.resolve())
+
+
+def relativize(text: str, *homes: Path) -> str:
+    """Report text with paths relative to the repo or to CARDPLAT_HOME: reports in git carry no machine paths."""
+    roots = sorted(
+        {str(p.resolve()) for p in (REPO, *homes)} | {str(p) for p in (REPO, *homes)}, key=len, reverse=True
+    )
+    for root in roots:
+        text = text.replace(root.rstrip("/") + "/", "")
+    return text

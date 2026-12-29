@@ -9,6 +9,7 @@ import duckdb
 
 from cardplat.agents import gateway
 from cardplat.agents.runtime import Agent, NeedsHuman, file_artifact, rows_artifact
+from cardplat.core.paths import relativize
 
 
 class Aduana(Agent):
@@ -376,7 +377,7 @@ class Juez(Agent):
         out = self.paths.runs / "days" / payload["day"]
         out.mkdir(parents=True, exist_ok=True)
         p = out / f"juez_intento{payload.get('attempt', 1)}.md"
-        p.write_text(render_md(rep))
+        p.write_text(relativize(render_md(rep), self.paths.home))
         self.ledger.verification(
             payload["run_id"],
             payload["day"],

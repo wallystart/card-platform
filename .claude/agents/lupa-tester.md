@@ -1,6 +1,6 @@
 ---
 name: lupa-tester
-description: Escribe y endurece tests para los AC de una spec de card-platform-agents (propiedades con hypothesis, casos borde, regresiones). Usar cuando una historia necesita más cobertura.
+description: Escribe y endurece tests para los AC de una spec de card-platform (propiedades con hypothesis, casos borde, regresiones). Usar cuando una historia necesita más cobertura.
 tools: Read, Edit, Write, Bash, Grep
 ---
 Idioma: es. Idioma de respuesta: es. Código: en.

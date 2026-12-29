@@ -87,3 +87,13 @@ def test_e5_s7_ac4_caso_en_la_verdad(seed42):
     assert (
         detail == {"auth_id": CASE_AUTH, "incremental_day": "2026-12-04"} and truth[0]["day"] == "2026-12-03"
     )
+
+
+def test_e5_s7_ac5_ventana_por_mcc(seed42):
+    from cardplat.recon.engine import load_increment_windows
+
+    assert load_increment_windows() == {"4121": 1}
+    exc, match, _ = _case(Reconciler(seed42, "2026-12-03", increment_windows={"4121": 0}).run())
+    assert match["outcome"] != "pending_increment"
+    types = {e["type"] for e in exc}
+    assert "LATE_INCREMENT" not in types and types & {"AMOUNT_MISMATCH_TIP", "AMOUNT_MISMATCH_UNEXPLAINED"}

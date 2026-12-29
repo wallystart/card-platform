@@ -6,7 +6,8 @@ Per truth type t with expected exception E(t):
   explains. If several types expect the same E, a false alarm counts against all of them (conservative).
 The 12 types of E2-S7 have a threshold (AC-1 of E5-S4). The ambiguous types of E2-S8 are reported with their real
 number and the confusion matrix, without a threshold: the right answer is to abstain, and the number measures how well
-it abstains. With `presentment_links.parquet` it also counts definitive matches against the wrong authorization.
+it abstains. With `presentment_links.parquet` it also counts definitive matches against the wrong authorization: one is
+enough for FAIL (E9-S5 AC-4).
 """
 
 from __future__ import annotations
@@ -138,11 +139,14 @@ def score(paths: Paths) -> dict:
         E: {"n": len(D[E]), "explicadas_por_la_verdad": len(D[E] & valid.get(E, set()))}
         for E in sorted(set(D) - set(TRUTH_TO_EXC.values()))
     }
+    links = _links(paths, exc)
+    if links is not None:  # a definitive match against the wrong authorization is a FAIL (E9-S5 AC-4)
+        ok &= links["matches_equivocados"] == 0
     return {
         "pass": ok,
         "by_type": rows,
         "other_exception_types": other,
-        "links": _links(paths, exc),
+        "links": links,
         "thresholds": {"precision": PRECISION_MIN, "recall": RECALL_MIN, "aplican_a": sorted(GATED)},
     }
 

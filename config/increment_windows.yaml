@@ -1,0 +1,7 @@
+# Days the conciliator waits for an incremental authorization, per MCC (E5-S7).
+# A presentment above its authorization in one of these MCCs stays LATE_INCREMENT (pending, no proposal) for this many
+# days after the authorization; after that, the difference is a tip or unexplained. An MCC not listed does not wait.
+# Synthetic values: the generator only creates increments for rides.
+"4121": 1     # rides: a ride can cross midnight, the increment arrives the next day at most
+# "7011": 3   # hotels (example): the folio can grow until check-out
+# "7512": 7   # car rentals (example): fuel and extra days are charged at return

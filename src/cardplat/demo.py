@@ -14,7 +14,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from cardplat.core.paths import REPO, get_paths
+from cardplat.core.paths import REPO, get_paths, relativize
 
 SERVICES = {
     "api": ["uvicorn", "cardplat.api.app:app", "--port", "8600"],
@@ -271,6 +271,7 @@ def main(argv=None) -> int:
         "Reporte del Juez: `runs/verify/latest.md` · FAIL provocado: `runs/verify/demo_fail_provocado.md`",
         "Para detener: `make demo-stop`",
     ]
+    md = relativize("\n".join(md), paths.home).splitlines()
     (out / "demo.md").write_text("\n".join(md) + "\n")
     print("\n".join(md[-5:]))
     print(f"\nDEMO lista en {total:.0f}s → runs/demo/demo.md")

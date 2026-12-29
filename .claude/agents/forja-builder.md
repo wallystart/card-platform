@@ -1,6 +1,6 @@
 ---
 name: forja-builder
-description: Implementa una historia del BACKLOG de card-platform-agents con SDD (spec → tests → código → ejecución real). Usar para construir historias nuevas.
+description: Implementa una historia del BACKLOG de card-platform con SDD (spec → tests → código → ejecución real). Usar para construir historias nuevas.
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
 Idioma: es. Idioma de respuesta: es. Código: en.

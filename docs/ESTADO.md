@@ -81,13 +81,13 @@ E2-S8.
 
 Verificación completa:
 - V2 cierra la plata en 35 pares (moneda, día), 72 días de presentaciones y 72 lotes.
-- V3: 0 PAN ni PII en 3841 objetos escaneados.
+- V3: 0 PAN ni PII en 3847 objetos escaneados.
 - V4: hash idéntico en 29 tablas.
-- V6: 154 tareas de agentes con evidencia verificada.
-- 137 tests (132 AC de 57 specs). Juez en PASS en los 9 chequeos (`runs/verify/latest.md`).
+- V6: 155 tareas de agentes con evidencia verificada.
+- 139 tests (134 AC de 57 specs). Juez en PASS en los 9 chequeos (`runs/verify/latest.md`).
 - `make demo` completo: 250 s. Los 19 días de negocio pasan la verificación diaria al primer intento.
 - Un viaje que cruza la medianoche (incremento al día siguiente de su presentación) queda `LATE_INCREMENT` pendiente
-  y se resuelve solo cuando llega el incremento (E5-S7).
+  y se resuelve solo cuando llega el incremento (E5-S7). La ventana es por MCC (`config/increment_windows.yaml`).
 
 ## Qué no está hecho
 - **Iceberg** (E3-S4) cubre solo `bronze.presentments`: un snapshot por día, time travel probado. El pipeline sigue
