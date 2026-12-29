@@ -1,6 +1,6 @@
-"""Ledger de agentes (SQLite, state/agents.db): registro A2A-lite, tareas, latidos, eventos, costos, verificaciones.
+"""Agent ledger (SQLite, state/agents.db): A2A-lite registry, tasks, heartbeats, events, costs, verifications.
 
-Los agentes no se llaman entre sí: publican y toman tareas de acá; se descubren por su Agent Card.
+Agents do not call each other: they publish and take tasks here, and find each other by their Agent Card.
 """
 
 from __future__ import annotations
@@ -180,7 +180,7 @@ class Ledger:
             (agent, next_run_at, what),
         )
 
-    # propuestas que requieren humano (regla dura 5)
+    # proposals that need a human (hard rule 5)
     def propose(self, agent, task_id, kind, ref, amount_usd_minor, summary) -> str:
         pid = f"P-{kind[:4]}-{ref}"
         self._x(

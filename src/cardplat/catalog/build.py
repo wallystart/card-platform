@@ -1,5 +1,5 @@
-"""Catálogo propio (E7-S1 fallback / E7-S2): mismo modelo que OpenMetadata — activos, owners, dominios, glosario, tags y
-linaje landing → bronze → silver → gold → métricas → tableros. Escribe state/catalog/catalog.json + index.html."""
+"""Own catalog (E7-S1 fallback / E7-S2): same model as OpenMetadata — assets, owners, domains, glossary, tags and
+lineage landing → bronze → silver → gold → metrics → dashboards. Writes state/catalog/catalog.json + index.html."""
 
 from __future__ import annotations
 
@@ -126,7 +126,7 @@ def build_catalog(paths: Paths) -> dict:
             **kw,
         }
 
-    # landing: un activo por contrato (eventos y archivos)
+    # landing: one asset per contract (events and files)
     for kind in ("events", "files"):
         for name, c in reg[kind].items():
             versions = list(c["versions"])
@@ -187,7 +187,7 @@ def build_catalog(paths: Paths) -> dict:
         )
         if src:
             edges.add((src, fqn))
-        else:  # snapshots y referencia: vienen de landing/internal y landing/reference
+        else:  # snapshots and reference data: they come from landing/internal and landing/reference
             ref = f"landing.{bpath.split('/')[-1]}"
             if ref not in assets:
                 add(
@@ -200,7 +200,7 @@ def build_catalog(paths: Paths) -> dict:
                 )
             edges.add((ref, fqn))
     assets["bronze._dedupe"]["domain"] = "Conciliación"
-    # silver + gold desde el manifiesto de dbt
+    # silver + gold from the dbt manifest
     man = json.loads((paths.state / "dbt_target" / "manifest.json").read_text())
     for n in man["nodes"].values():
         if n["resource_type"] != "model":
@@ -227,7 +227,7 @@ def build_catalog(paths: Paths) -> dict:
             edges.add(("bronze." + b.replace("/", "."), fqn))
         for r in re.findall(r"recon\('([^']+)'\)", n.get("raw_code", "")):
             edges.add((f"recon.{r}", fqn))
-    # conciliación
+    # reconciliation
     for name, desc, terms in (
         (
             "recon_exceptions",
@@ -251,7 +251,7 @@ def build_catalog(paths: Paths) -> dict:
         )
         for u in RECON_UPSTREAM:
             edges.add((u, fqn))
-    # métricas
+    # metrics
     from cardplat.metrics.confidence import load_dictionary
 
     for m in load_dictionary():
@@ -278,7 +278,7 @@ def build_catalog(paths: Paths) -> dict:
         )
         for u in uses:
             edges.add((u, fqn))
-    # linaje: ¿llega hasta landing?
+    # lineage: does it reach landing?
     ups = defaultdict(set)
     downs = defaultdict(set)
     for a, b in edges:
@@ -303,7 +303,7 @@ def build_catalog(paths: Paths) -> dict:
     domains = dict(DOMAINS)
     for f in sorted(
         (paths.state / "catalog" / "domains").glob("*.json")
-    ):  # dominios provisionados por manifiesto
+    ):  # domains provisioned by a manifest
         d = json.loads(f.read_text())
         domains[d["name"]] = {"owner": d["owner"], "description": d["description"], "manifest": d["manifest"]}
     cat = {
@@ -349,7 +349,7 @@ Mismo modelo que OpenMetadata: activos, owners, dominios, glosario, tags y linaj
 
 
 def impact(paths: Paths, column_fqn: str) -> dict:
-    """'Si cambio esta columna, ¿qué rompo?': modelos que usan la columna + todo lo que depende de ellos."""
+    """'If I change this column, what breaks?': models that use the column + everything that depends on them."""
     cat_p = paths.state / "catalog" / "catalog.json"
     cat = json.loads(cat_p.read_text()) if cat_p.exists() else build_catalog(paths)
     assets = {a["fqn"]: a for a in cat["assets"]}

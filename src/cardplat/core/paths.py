@@ -1,4 +1,4 @@
-"""Rutas del proyecto. Todo configurable por CARDPLAT_HOME para poder correr en un directorio temporal (V4)."""
+"""Project paths. All configurable with CARDPLAT_HOME, so the project can run in a temporary directory (V4)."""
 
 from __future__ import annotations
 

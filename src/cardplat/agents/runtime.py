@@ -1,7 +1,7 @@
-"""Runtime liviano de agentes (E8-S2/S3/S4). Sin framework: cada agente es una clase con `handle(kind, payload)`.
+"""Lightweight agent runtime (E8-S2/S3/S4). No framework: each agent is a class with `handle(kind, payload)`.
 
-Las partes deterministas (ingesta, dbt, conciliación, verificación) son HERRAMIENTAS; el agente decide el orden,
-clasifica y redacta. Todo pasa por el ledger: latidos, eventos, costos, artefactos.
+The deterministic parts (ingest, dbt, reconciliation, verification) are TOOLS; the agent decides the order,
+classifies and writes. Everything goes through the ledger: heartbeats, events, costs, artifacts.
 """
 
 from __future__ import annotations
@@ -25,8 +25,9 @@ def load_cards() -> dict[str, dict]:
 
 # ---------------------------------------------------------------------- E8-S2 estado vivo
 def live_state(ledger: Ledger, agent: str, now: datetime) -> dict:
-    """trabajando: latido < 60 s con tarea running · ocioso: latido reciente sin tarea · dormido: sin latido > 5 min
-    con agenda futura · bloqueado: tarea en blocked/pendiente_humano · caído: sin latido y con tarea running vieja."""
+    """trabajando: heartbeat < 60 s with a running task · ocioso: heartbeat < 5 min, no running task · dormido: no
+    heartbeat for > 5 min, with a future schedule · bloqueado: a task in blocked/pendiente_humano · caído: a running
+    task whose last heartbeat is 60 s old or more."""
     db = ledger.db
     hb = db.execute(
         "select ts, state, task_id from heartbeats where agent=? order by ts desc limit 1", (agent,)
@@ -79,7 +80,7 @@ def rows_artifact(path: Path, home: Path, min_rows: int = 1) -> dict:
 
 
 class NeedsHuman(Exception):
-    """El agente terminó su parte pero el resultado requiere decisión humana."""
+    """The agent finished its part, but the result needs a human decision."""
 
     def __init__(self, msg: str, artifacts: list | None = None, result: dict | None = None):
         super().__init__(msg)
@@ -97,7 +98,7 @@ class Agent:
         raise NotImplementedError
 
     def step(self) -> str | None:
-        """Toma una tarea de su rol del ledger, la ejecuta y registra el resultado."""
+        """Takes a task of its role from the ledger, runs it and records the result."""
         t = self.ledger.claim(self.name, self.role)
         if t is None:
             self.ledger.heartbeat(self.name, "ocioso")
@@ -111,7 +112,7 @@ class Agent:
             status = "done"
         except NeedsHuman as h:
             artifacts, result, status = h.artifacts, {**h.result, "motivo": str(h)}, "pendiente_humano"
-        except Exception as e:  # noqa: BLE001 — la falla queda registrada; Atlas decide
+        except Exception as e:  # noqa: BLE001 — the failure is recorded; Atlas decides
             artifacts, result, status = [], {"error": repr(e)}, "failed"
             self.ledger.event(self.name, f"{t['kind']}.error", tid, level="error", error=repr(e))
         secs = time.perf_counter() - t0

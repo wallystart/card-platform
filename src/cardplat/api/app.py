@@ -1,4 +1,4 @@
-"""API estilo emisor (E6-S1). Datos sintéticos; cliente ficticio. `make api` → http://127.0.0.1:8600/docs"""
+"""Issuer-style API (E6-S1). Synthetic data; fictitious client. `make api` → http://127.0.0.1:8600/docs"""
 
 from __future__ import annotations
 

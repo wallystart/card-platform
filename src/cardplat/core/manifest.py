@@ -1,4 +1,4 @@
-"""Manifiesto de corrida: runs/<run_id>/manifest.json."""
+"""Run manifest: runs/<run_id>/manifest.json."""
 
 from __future__ import annotations
 

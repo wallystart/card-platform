@@ -1,6 +1,6 @@
-"""Carga el catálogo propio en OpenMetadata (E7-S2) por REST: dominios, glosario, clasificación, owners, tablas por capa,
-métricas y linaje. Idempotente (PUT = create-or-update). Uso: túnel `ssh -L 18585:localhost:8585 gilbert -N` y
-`python -m cardplat.catalog.openmetadata --url http://localhost:18585`."""
+"""Loads the own catalog into OpenMetadata (E7-S2) over REST: domains, glossary, classification, owners, tables per
+layer, metrics and lineage. Idempotent (PUT = create-or-update). Usage: tunnel `ssh -L 18585:localhost:8585 gilbert -N`
+and `python -m cardplat.catalog.openmetadata --url http://localhost:18585`."""
 
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ class OM:
         self.created[kind] = self.created.get(kind, 0) + 1
         try:
             return r.json()
-        except ValueError:  # /lineage responde 200 sin cuerpo
+        except ValueError:  # /lineage answers 200 with no body
             return {}
 
     def get(self, path: str) -> dict | None:
@@ -76,7 +76,7 @@ def load(url: str, email: str, password: str) -> dict:
     paths = get_paths(os.environ.get("CARDPLAT_HOME"))
     cat = json.loads((paths.state / "catalog" / "catalog.json").read_text())
     om = OM(url, email, password)
-    # owners: un usuario por agente + Julian (sintéticos, sin emails reales)
+    # owners: one user per agent + Julian (synthetic, no real emails)
     users = {}
     for o in cat["owners"]:
         u = om.put(
@@ -121,7 +121,7 @@ def load(url: str, email: str, password: str) -> dict:
         )
         if t:
             gterm[term] = t["fullyQualifiedName"]
-    # clasificación
+    # classification
     om.put(
         "/classifications",
         {"name": "CardPlat", "description": "Clasificación de datos del proyecto"},
@@ -134,7 +134,7 @@ def load(url: str, email: str, password: str) -> dict:
         ("sintetico", "Parámetro sintético."),
     ):
         om.put("/tags", {"classification": "CardPlat", "name": tag, "description": desc}, "tag")
-    # servicio, base y esquemas por capa
+    # service, database and schemas per layer
     om.put(
         "/services/databaseServices",
         {
@@ -194,7 +194,7 @@ def load(url: str, email: str, password: str) -> dict:
             t = om.put("/tables", body, "table")
         if t:
             ids[a["fqn"]] = t["id"]
-    # métricas (entidad Metric de OpenMetadata)
+    # metrics (OpenMetadata Metric entity)
     metric_ids = {}
     for a in cat["assets"]:
         if a["layer"] != "metric":
@@ -221,7 +221,7 @@ def load(url: str, email: str, password: str) -> dict:
             {"edge": {"fromEntity": {"id": src, "type": "table"}, "toEntity": {"id": dst, "type": dtype}}},
             "lineage",
         )
-    # comprobación: activos gold con owner, descripción, glosario y linaje hacia arriba
+    # check: gold assets with owner, description, glossary and upstream lineage
     checks = []
     for a in cat["assets"]:
         if a["layer"] != "gold" or a["fqn"] not in ids:

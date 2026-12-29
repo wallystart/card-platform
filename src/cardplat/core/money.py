@@ -1,4 +1,4 @@
-"""Dinero en enteros (unidad mínima) + ISO 4217. Nunca floats para montos."""
+"""Money as integers (minor unit) + ISO 4217. Never floats for amounts."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ def from_minor(minor: int, currency: str) -> float:
 def convert_minor(
     amount_minor: int, from_ccy: str, to_ccy: str, rate_from_per_usd: float, rate_to_per_usd: float
 ) -> tuple[int, float]:
-    """Convierte vía USD. Devuelve (monto en unidad mínima destino, tasa destino/origen aplicada)."""
+    """Converts through USD. Returns (amount in the target minor unit, applied target/source rate)."""
     if from_ccy == to_ccy:
         return amount_minor, 1.0
     rate = rate_to_per_usd / rate_from_per_usd

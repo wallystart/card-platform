@@ -1,4 +1,4 @@
-"""Receptor de webhooks de prueba: verifica la firma y guarda lo recibido. `make receiver` (puerto 8601)."""
+"""Test webhook receiver: checks the signature and stores what it receives. `make receiver` (port 8601)."""
 
 from __future__ import annotations
 

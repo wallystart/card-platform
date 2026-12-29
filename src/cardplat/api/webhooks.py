@@ -1,5 +1,5 @@
-"""Webhooks salientes (E6-S2): transaction.processed, transaction.reversed, credit_line.paused.
-Firma HMAC-SHA256 (header X-Cardplat-Signature), reintentos con backoff exponencial y bitácora de entregas."""
+"""Outgoing webhooks (E6-S2): transaction.processed, transaction.reversed, credit_line.paused.
+HMAC-SHA256 signature (header X-Cardplat-Signature), retries with exponential backoff and a delivery log."""
 
 from __future__ import annotations
 
@@ -87,7 +87,7 @@ class WebhookSender:
 
     def send(self, event: dict) -> bool:
         if self.already(event["id"]):
-            return True  # idempotente: no se re-envía lo entregado
+            return True  # idempotent: what was delivered is not sent again
         body = json.dumps({**event, "created": datetime.now(UTC).isoformat()}, sort_keys=True).encode()
         headers = {
             "Content-Type": "application/json",
