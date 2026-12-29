@@ -6,43 +6,46 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 
 | estado | n |
 |---|---|
-| AUTHORIZED | 1154 |
+| AUTHORIZED | 1155 |
 | DECLINED | 58 |
+| EXCEPTION_AMBIGUOUS | 14 |
 | EXCEPTION_AMOUNT_MISMATCH_FX | 3 |
-| EXCEPTION_AMOUNT_MISMATCH_TIP | 16 |
-| PRESENTED | 831 |
+| EXCEPTION_AMOUNT_MISMATCH_TIP | 20 |
+| PRESENTED | 826 |
 | REVERSED | 89 |
-| SETTLED | 337 |
+| SETTLED | 329 |
 
 ## Matching
 
 | regla | n |
 |---|---|
-| heuristic | 69 |
-| none | 1 |
-| reference | 1118 |
+| ambiguous | 13 |
+| heuristic | 68 |
+| none | 4 |
+| reference | 1110 |
 
 ## Excepciones
 
 | tipo | total | abiertas | monto en riesgo abierto (USD) |
 |---|---|---|---|
-| AMOUNT_MISMATCH_FX | 3 | 3 | 0.04 |
-| AMOUNT_MISMATCH_TIP | 16 | 16 | 28.80 |
+| AMBIGUOUS | 13 | 13 | 222.21 |
+| AMOUNT_MISMATCH_FX | 3 | 3 | 0.02 |
+| AMOUNT_MISMATCH_TIP | 20 | 20 | 36.86 |
 | CROSS_REGION_DUPLICATE_EVENT | 24 | 0 | 0.00 |
-| ORPHAN_PRESENTMENT | 1 | 1 | 79.75 |
+| ORPHAN_PRESENTMENT | 4 | 4 | 101.72 |
 | REVERSAL_WITHOUT_AUTH | 5 | 5 | 11.57 |
 
-## Top 10 por monto en riesgo (25 propuestas en pendiente_humano)
+## Top 10 por monto en riesgo (45 propuestas en pendiente_humano)
 
 | excepción | tipo | entidad | USD | antigüedad (d) | acción sugerida |
 |---|---|---|---|---|---|
-| EX-d365b62fed476f | ORPHAN_PRESENTMENT | 7671ad58-40b | 79.75 | 0 | Disputar con la red / pedir contracargo: presentación sin autorización. |
-| EX-df65fa226e7bf9 | AMOUNT_MISMATCH_TIP | d2853d1b-761 | 5.55 | 0 | Aceptar diferencia por propina dentro de tolerancia del MCC. |
-| EX-77de51586583f5 | REVERSAL_WITHOUT_AUTH | 086aa9f1-070 | 4.24 | 1 | Revisar con el autorizador: reversa que no referencia ninguna autorización. |
-| EX-04c06271869324 | REVERSAL_WITHOUT_AUTH | 33ca4482-444 | 4.21 | 0 | Revisar con el autorizador: reversa que no referencia ninguna autorización. |
-| EX-4bad242cb1a120 | AMOUNT_MISMATCH_TIP | 88c1368f-d92 | 3.85 | 1 | Aceptar diferencia por propina dentro de tolerancia del MCC. |
-| EX-31f4d05c507405 | AMOUNT_MISMATCH_TIP | 10751fc3-45d | 3.31 | 0 | Aceptar diferencia por propina dentro de tolerancia del MCC. |
-| EX-257833ee7a0fbb | AMOUNT_MISMATCH_TIP | 928fc952-bd5 | 2.43 | 0 | Aceptar diferencia por propina dentro de tolerancia del MCC. |
-| EX-12e0832503a2a5 | AMOUNT_MISMATCH_TIP | 5a955d2e-e62 | 1.85 | 0 | Aceptar diferencia por propina dentro de tolerancia del MCC. |
-| EX-3c9d018704baa9 | AMOUNT_MISMATCH_TIP | ec44f595-be4 | 1.75 | 0 | Aceptar diferencia por propina dentro de tolerancia del MCC. |
-| EX-4a7027f112cc37 | AMOUNT_MISMATCH_TIP | a731096b-54e | 1.72 | 1 | Aceptar diferencia por propina dentro de tolerancia del MCC. |
+| EX-df8119b9212cf8 | ORPHAN_PRESENTMENT | d10697ff-44d | 42.70 | 0 | Disputar con la red / pedir contracargo: presentación sin autorización. |
+| EX-6c9be77aaf3ae7 | AMBIGUOUS | 6cdc4fc2-e46 | 36.92 | 0 | Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible. |
+| EX-cb6f9103e1d109 | AMBIGUOUS | 6c695837-634 | 36.92 | 0 | Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible. |
+| EX-0c24209f267784 | AMBIGUOUS | a70cedcd-031 | 30.10 | 0 | Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible. |
+| EX-5f61758ca2495a | ORPHAN_PRESENTMENT | 7f3ce15a-429 | 29.64 | 0 | Disputar con la red / pedir contracargo: presentación sin autorización. |
+| EX-a3f19dea503ca1 | AMBIGUOUS | 7400dd40-76f | 28.96 | 0 | Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible. |
+| EX-91501a3428961f | AMBIGUOUS | 9c347fe4-c02 | 21.08 | 0 | Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible. |
+| EX-a66be74ed156b6 | AMBIGUOUS | f0b3ed1a-17e | 21.08 | 0 | Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible. |
+| EX-4d119da4608d63 | ORPHAN_PRESENTMENT | b3357389-761 | 15.25 | 0 | Disputar con la red / pedir contracargo: presentación sin autorización. |
+| EX-6709186469acf6 | ORPHAN_PRESENTMENT | 32e8e1ab-a86 | 14.13 | 0 | Disputar con la red / pedir contracargo: presentación sin autorización. |

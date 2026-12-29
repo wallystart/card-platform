@@ -1,0 +1,65 @@
+[
+ {
+  "version": "before (19cca57)",
+  "definitive_matches": 7753,
+  "wrong_matches": 17,
+  "wrong_matches_by_truth_type": {
+   "ambiguous_twin_purchase": 16,
+   "late_out_of_window": 1
+  },
+  "exceptions_by_type": {
+   "AMOUNT_MISMATCH_FX": 25,
+   "AMOUNT_MISMATCH_TIP": 114,
+   "AMOUNT_MISMATCH_UNEXPLAINED": 36,
+   "CROSS_REGION_DUPLICATE_EVENT": 75,
+   "DUPLICATE_PRESENTMENT": 23,
+   "LATE_PRESENTMENT": 39,
+   "MISSING_PRESENTMENT": 65,
+   "ORPHAN_PRESENTMENT": 38,
+   "REVERSAL_WITHOUT_AUTH": 11,
+   "SCHEMA_DRIFT": 21,
+   "SETTLEMENT_SHORT": 5,
+   "USDC_AMOUNT_DIFF": 1,
+   "USDC_MISSING": 2
+  },
+  "ambiguous_anomalies_landed_as": {
+   "ambiguous_multi_candidate -> no exception": 11,
+   "ambiguous_partial_presentments -> AMOUNT_MISMATCH_UNEXPLAINED": 30,
+   "ambiguous_twin_purchase -> no exception": 30,
+   "fx_tolerance_edge -> AMOUNT_MISMATCH_FX": 6,
+   "fx_tolerance_edge -> AMOUNT_MISMATCH_UNEXPLAINED": 5,
+   "late_out_of_window -> AMOUNT_MISMATCH_UNEXPLAINED": 1,
+   "late_out_of_window -> ORPHAN_PRESENTMENT": 14
+  }
+ },
+ {
+  "version": "now",
+  "definitive_matches": 7681,
+  "wrong_matches": 0,
+  "wrong_matches_by_truth_type": {},
+  "exceptions_by_type": {
+   "AMBIGUOUS": 86,
+   "AMOUNT_MISMATCH_FX": 25,
+   "AMOUNT_MISMATCH_TIP": 114,
+   "AMOUNT_MISMATCH_UNEXPLAINED": 5,
+   "CROSS_REGION_DUPLICATE_EVENT": 75,
+   "DUPLICATE_PRESENTMENT": 23,
+   "LATE_PRESENTMENT": 39,
+   "MISSING_PRESENTMENT": 39,
+   "ORPHAN_PRESENTMENT": 24,
+   "REVERSAL_WITHOUT_AUTH": 11,
+   "SCHEMA_DRIFT": 21,
+   "SETTLEMENT_SHORT": 5,
+   "USDC_AMOUNT_DIFF": 1,
+   "USDC_MISSING": 2
+  },
+  "ambiguous_anomalies_landed_as": {
+   "ambiguous_multi_candidate -> AMBIGUOUS": 11,
+   "ambiguous_partial_presentments -> AMBIGUOUS": 30,
+   "ambiguous_twin_purchase -> AMBIGUOUS": 30,
+   "fx_tolerance_edge -> AMOUNT_MISMATCH_FX": 6,
+   "fx_tolerance_edge -> AMOUNT_MISMATCH_UNEXPLAINED": 5,
+   "late_out_of_window -> AMBIGUOUS": 15
+  }
+ }
+]

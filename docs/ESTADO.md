@@ -27,23 +27,43 @@ Gilbert (ver [`docs/GILBERT.md`](GILBERT.md)): OpenMetadata 2.1.2 en `:8585`, Ai
 |---|---|---|
 | E0 Base | ✅ | uv + Makefile, manifiesto por corrida, logs JSON, acceso a Gilbert por clave |
 | E1 Playbooks | ✅ | 7 mercados + QuickBite validados con pydantic; resolvedor con 7 reglas de conflicto; escenarios (cepo on/off, devaluación, inflación) con diff |
-| E2 Datos sintéticos | ✅ | Entidades, autorizaciones ISO-8583-like por región, archivos de red, USDC on-chain, crédito/cobranza, ops de consola, 12 tipos de anomalía con verdad |
+| E2 Datos sintéticos | ✅ | Entidades, autorizaciones ISO-8583-like por región, archivos de red, USDC on-chain, crédito/cobranza, ops de consola, 12 tipos de anomalía con verdad y 5 casos ambiguos (E2-S8) |
 | E3 Contratos e ingesta | ✅ | JSON Schema versionado (v2 compatible e incompatible), token vault HMAC, bronze con DLQ, dedupe entre regiones, marca de agua |
 | E4 dbt | ✅ | 18 modelos silver + 7 gold, tests dbt, FX/inflación (nominal vs real), una sola definición de cliente activo, métricas con confianza calculada |
-| E5 Conciliación | ✅ | Máquina de estados, matching por referencia y heurístico con regla y score, liquidación fiat + USDC, excepciones accionables en `pendiente_humano`, replay seguro |
+| E5 Conciliación | ✅ | Máquina de estados, matching por referencia y heurístico con regla y score, liquidación fiat + USDC, excepciones accionables en `pendiente_humano`, replay seguro; no adivina: los casos con más de una lectura quedan `AMBIGUOUS` (E5-S6) |
 | E6 API y consola | ✅ | FastAPI con client-credentials, OpenAPI, webhooks firmados con backoff, consola Streamlit con auditoría que vuelve al lake |
 | E7 Catálogo | ✅ | OpenMetadata en Gilbert cargado por REST; catálogo propio JSON/HTML; impacto de columna; MCP propio (3 herramientas) |
 | E8 Agentes | ✅ | Ledger SQLite, estado vivo, runtime + gateway de modelos (Claude opcional, reglas por defecto), A2A-lite, subagentes de construcción, corrida diaria con re-planificación |
-| E9 Juez | ✅ | V1–V6 + gobierno, reporte md/json, gate por exit code |
+| E9 Juez | ✅ | V1–V6 + gobierno, reporte md/json, gate por exit code; V5 con matriz de confusión y matches equivocados |
 | E10 Orquestación | ✅ | Cron en Gilbert (E10-S1, ahora apagado); manifiesto de dominio (fraude) que provisiona todo; Airflow 3 en Gilbert con un DAG generado desde los manifiestos: 19 días procesados, Juez en PASS |
 | E11 Tableros | ✅ | Agentes, ROI por logs (antes/después), negocio con SQL y confianza |
 | E12 Demo | ✅ | `make demo`, guion, este documento |
 
-Números de la última corrida (escala chica, semilla 42, 2000 usuarios, 7 días + 12 de cola de red): 8.326
-autorizaciones, 7.761 presentaciones, 374 anomalías inyectadas; el conciliador las encuentra con precisión y recall
-1,000 en los 12 tipos; V2 cierra la plata en 35 (moneda, día) y 61 lotes; 0 PAN/PII en ~3.600 objetos escaneados;
-reproducible por hash en 29 tablas; 167 tareas de agentes con evidencia verificada. 124 tests (119 AC de 54 specs); Juez en PASS en los
-8 chequeos (`runs/verify/latest.md`). `make demo` completo: 239 s (2026-12-29).
+Números de la última corrida (escala chica, semilla 42, 2000 usuarios, 7 días + 12 de cola de red; 2026-12-29):
+8.352 autorizaciones, 7.791 presentaciones, 470 anomalías inyectadas (373 de los 12 tipos de E2-S7 y 97 ambiguas
+de E2-S8).
+
+| Conciliador contra la verdad (V5) | Precisión | Recall |
+|---|---|---|
+| 12 tipos de E2-S7 (con umbral 0,98 / 0,95) | 1,000 | 1,000 |
+| `ambiguous_twin_purchase` (30) | 1,000 | 1,000 |
+| `ambiguous_partial_presentments` (30) | 1,000 | 1,000 |
+| `ambiguous_multi_candidate` (11) | 1,000 | 1,000 |
+| `late_out_of_window` (15) | 1,000 | 1,000 |
+| `fx_tolerance_edge` (11) | 1,000 | 0,545 |
+
+- En los ambiguos, recall 1,000 quiere decir que el conciliador **se abstiene** bien: marca `AMBIGUOUS` con la
+  autorización verdadera entre los candidatos. No los resuelve: 86 presentaciones esperan a un humano.
+- Los bordes de FX a 2 unidades mínimas salen como `AMOUNT_MISMATCH_UNEXPLAINED` (5 de 11); la tolerancia de
+  1 unidad no cambió.
+- Matches definitivos equivocados: 0 de 7.681 (el conciliador anterior: 17 con los mismos datos).
+- A 10.000 usuarios (semilla 7): 4 ambigüedades naturales bajan la precisión de `AMBIGUOUS` a 0,927–0,973, recall de
+  `fx_tolerance_edge` 0,510, 0 matches equivocados de 38.640 (antes: 82). A esa escala `usdc_missing` da recall 0,5:
+  un lote liquidado el último día todavía está dentro de la tolerancia de confirmación (ver `docs/BLOQUEOS.md`).
+
+V2 cierra la plata en 35 (moneda, día), 72 días de presentaciones y 72 lotes; 0 PAN/PII en 3.707 objetos escaneados;
+reproducible por hash en 29 tablas; 158 tareas de agentes con evidencia verificada. 128 tests (124 AC de 55 specs);
+Juez en PASS en los 8 chequeos (`runs/verify/latest.md`). `make demo` completo: 240 s.
 
 ## Qué no está hecho
 - **Iceberg** (E3-S4) cubre solo `bronze.presentments` (un snapshot por día, time travel probado); el pipeline

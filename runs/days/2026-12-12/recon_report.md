@@ -7,53 +7,56 @@ Datos sintéticos. Ninguna acción monetaria se ejecutó: las propuestas quedan 
 | estado | n |
 |---|---|
 | DECLINED | 232 |
-| EXCEPTION_AMOUNT_MISMATCH_FX | 21 |
-| EXCEPTION_AMOUNT_MISMATCH_TIP | 115 |
-| EXCEPTION_SETTLEMENT_SHORT | 351 |
-| EXCEPTION_USDC_AMOUNT_DIFF | 13 |
-| EXCEPTION_USDC_MISSING | 103 |
-| EXPIRED_AUTH | 44 |
-| PRESENTED | 21 |
-| RESOLVED_LATE_ARRIVAL | 8 |
+| EXCEPTION_AMBIGUOUS | 67 |
+| EXCEPTION_AMOUNT_MISMATCH_FX | 25 |
+| EXCEPTION_AMOUNT_MISMATCH_TIP | 114 |
+| EXCEPTION_AMOUNT_MISMATCH_UNEXPLAINED | 5 |
+| EXCEPTION_SETTLEMENT_SHORT | 1146 |
+| EXCEPTION_USDC_MISSING | 121 |
+| EXPIRED_AUTH | 59 |
+| PRESENTED | 37 |
+| RESOLVED_LATE_ARRIVAL | 9 |
 | REVERSED | 341 |
-| SETTLED | 7077 |
+| SETTLED | 6196 |
 
 ## Matching
 
 | regla | n |
 |---|---|
-| heuristic | 375 |
+| ambiguous | 71 |
+| heuristic | 374 |
 | none | 24 |
-| reference | 7357 |
+| reference | 7302 |
 
 ## Excepciones
 
 | tipo | total | abiertas | monto en riesgo abierto (USD) |
 |---|---|---|---|
-| AMOUNT_MISMATCH_FX | 21 | 21 | 0.69 |
-| AMOUNT_MISMATCH_TIP | 115 | 115 | 228.28 |
-| CROSS_REGION_DUPLICATE_EVENT | 74 | 0 | 0.00 |
-| DUPLICATE_PRESENTMENT | 23 | 23 | 439.58 |
+| AMBIGUOUS | 71 | 71 | 1,196.23 |
+| AMOUNT_MISMATCH_FX | 25 | 25 | 0.82 |
+| AMOUNT_MISMATCH_TIP | 114 | 114 | 212.08 |
+| AMOUNT_MISMATCH_UNEXPLAINED | 5 | 5 | 0.21 |
+| CROSS_REGION_DUPLICATE_EVENT | 75 | 0 | 0.00 |
+| DUPLICATE_PRESENTMENT | 23 | 23 | 480.66 |
 | LATE_PRESENTMENT | 34 | 0 | 0.00 |
-| MISSING_PRESENTMENT | 44 | 44 | 711.59 |
-| ORPHAN_PRESENTMENT | 24 | 24 | 1,271.90 |
+| MISSING_PRESENTMENT | 59 | 59 | 1,178.88 |
+| ORPHAN_PRESENTMENT | 24 | 24 | 1,067.17 |
 | REVERSAL_WITHOUT_AUTH | 11 | 11 | 26.81 |
 | SCHEMA_DRIFT | 21 | 21 | 0.00 |
-| SETTLEMENT_SHORT | 3 | 3 | 219.89 |
-| USDC_AMOUNT_DIFF | 1 | 1 | 3.67 |
-| USDC_MISSING | 1 | 1 | 2,010.48 |
+| SETTLEMENT_SHORT | 5 | 5 | 674.68 |
+| USDC_MISSING | 1 | 1 | 2,465.09 |
 
-## Top 10 por monto en riesgo (243 propuestas en pendiente_humano)
+## Top 10 por monto en riesgo (338 propuestas en pendiente_humano)
 
 | excepción | tipo | entidad | USD | antigüedad (d) | acción sugerida |
 |---|---|---|---|---|---|
-| EX-ee93c74536b13b | USDC_MISSING | B20261206-US | 2,010.48 | 2 | Reclamar la transferencia USDC del lote vencida la tolerancia de confirmación. |
-| EX-49c14a097a8d94 | SETTLEMENT_SHORT | B20261203-CO | 116.74 | 8 | Reclamar a la red la diferencia del lote (pedido de ajuste). |
+| EX-ee93c74536b13b | USDC_MISSING | B20261206-US | 2,465.09 | 2 | Reclamar la transferencia USDC del lote vencida la tolerancia de confirmación. |
+| EX-6fd1ac87968cb5 | SETTLEMENT_SHORT | B20261204-AR | 263.79 | 7 | Reclamar a la red la diferencia del lote (pedido de ajuste). |
+| EX-b9a560c1c6196a | SETTLEMENT_SHORT | B20261206-AR | 167.08 | 5 | Reclamar a la red la diferencia del lote (pedido de ajuste). |
+| EX-8ebb86802f2ed9 | MISSING_PRESENTMENT | 0881977b-feb | 146.09 | 6 | Liberar el saldo retenido de la autorización vencida (propuesta, requiere humano). |
+| EX-5e4c9bc491594b | AMBIGUOUS | cf01d8fa-06b | 113.37 | 9 | Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible. |
+| EX-bdbcf70f9036a9 | AMBIGUOUS | 08727cfc-b0a | 113.37 | 9 | Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible. |
+| EX-a6f7f13cd351c6 | SETTLEMENT_SHORT | B20261204-MX | 113.04 | 7 | Reclamar a la red la diferencia del lote (pedido de ajuste). |
 | EX-8bbbf09a5b248f | ORPHAN_PRESENTMENT | 9fe6484d-189 | 88.88 | 7 | Disputar con la red / pedir contracargo: presentación sin autorización. |
-| EX-67e07175a63d78 | ORPHAN_PRESENTMENT | 4661a90c-fde | 87.60 | 4 | Disputar con la red / pedir contracargo: presentación sin autorización. |
-| EX-f0abb013fc1304 | ORPHAN_PRESENTMENT | 7a669016-d4b | 85.63 | 6 | Disputar con la red / pedir contracargo: presentación sin autorización. |
-| EX-967fdd94509048 | SETTLEMENT_SHORT | B20261204-US | 82.02 | 7 | Reclamar a la red la diferencia del lote (pedido de ajuste). |
+| EX-e143d207e3d074 | ORPHAN_PRESENTMENT | 2b4c5b40-e5d | 87.04 | 4 | Disputar con la red / pedir contracargo: presentación sin autorización. |
 | EX-c05b3bf5cb24e5 | ORPHAN_PRESENTMENT | 3f6ff65c-0d4 | 81.89 | 7 | Disputar con la red / pedir contracargo: presentación sin autorización. |
-| EX-9c952373e329f6 | ORPHAN_PRESENTMENT | 46e5e733-906 | 80.69 | 9 | Disputar con la red / pedir contracargo: presentación sin autorización. |
-| EX-d365b62fed476f | ORPHAN_PRESENTMENT | 7671ad58-40b | 79.75 | 10 | Disputar con la red / pedir contracargo: presentación sin autorización. |
-| EX-5c9e97ce080bb6 | ORPHAN_PRESENTMENT | 018fa03a-774 | 77.86 | 9 | Disputar con la red / pedir contracargo: presentación sin autorización. |

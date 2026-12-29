@@ -5,7 +5,7 @@ Generado: 2026-12-01
 | # | chequeo | estado | resumen |
 |---|---|---|---|
 | V2 | Conservación del dinero | ✅ PASS | cierra en 5 (moneda, día) de autorizaciones, 5 de presentaciones y 5 lotes; toda diferencia tiene excepción |
-| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 637 objetos (lake fuera de la zona de red, runs, state, ledger) |
+| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 547 objetos (lake fuera de la zona de red, runs, state, ledger) |
 | V6 | Afirmaciones de agentes | ✅ PASS | 6 tareas done, todas con artefactos verificables |
 | G1 | Configuraciones de programa válidas contra reglas de mercado | ✅ PASS | 6 programas cumplen tope, KYC, moneda, rail, métrica y cuotas de su mercado |
 | V5d | Precisión diaria del conciliador (recall se mide al cierre) | ✅ PASS | precisión mínima 1.000 |
@@ -25,11 +25,11 @@ Generado: 2026-12-01
 
 ## V3 — Seguridad del dato (PAN/PII)
 
-**PASS** · 0 PAN/PII en 637 objetos (lake fuera de la zona de red, runs, state, ledger)
+**PASS** · 0 PAN/PII en 547 objetos (lake fuera de la zona de red, runs, state, ledger)
 
 ```json
 {
-  "objetos_escaneados": 637,
+  "objetos_escaneados": 547,
   "hallazgos": []
 }
 ```
@@ -73,9 +73,15 @@ Generado: 2026-12-01
   "pass": true,
   "by_type": [
     {
+      "type": "AMOUNT_MISMATCH_FX",
+      "detected": 2,
+      "tp": 2,
+      "precision": 1.0
+    },
+    {
       "type": "AMOUNT_MISMATCH_TIP",
-      "detected": 3,
-      "tp": 3,
+      "detected": 6,
+      "tp": 6,
       "precision": 1.0
     },
     {

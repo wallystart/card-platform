@@ -5,8 +5,8 @@ Generado: 2026-12-05
 | # | chequeo | estado | resumen |
 |---|---|---|---|
 | V2 | Conservación del dinero | ✅ PASS | cierra en 25 (moneda, día) de autorizaciones, 25 de presentaciones y 25 lotes; toda diferencia tiene excepción |
-| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 1339 objetos (lake fuera de la zona de red, runs, state, ledger) |
-| V6 | Afirmaciones de agentes | ✅ PASS | 35 tareas done, todas con artefactos verificables |
+| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 1251 objetos (lake fuera de la zona de red, runs, state, ledger) |
+| V6 | Afirmaciones de agentes | ✅ PASS | 42 tareas done, todas con artefactos verificables |
 | G1 | Configuraciones de programa válidas contra reglas de mercado | ✅ PASS | 6 programas cumplen tope, KYC, moneda, rail, métrica y cuotas de su mercado |
 | V5d | Precisión diaria del conciliador (recall se mide al cierre) | ✅ PASS | precisión mínima 1.000 |
 
@@ -25,22 +25,22 @@ Generado: 2026-12-05
 
 ## V3 — Seguridad del dato (PAN/PII)
 
-**PASS** · 0 PAN/PII en 1339 objetos (lake fuera de la zona de red, runs, state, ledger)
+**PASS** · 0 PAN/PII en 1251 objetos (lake fuera de la zona de red, runs, state, ledger)
 
 ```json
 {
-  "objetos_escaneados": 1339,
+  "objetos_escaneados": 1251,
   "hallazgos": []
 }
 ```
 
 ## V6 — Afirmaciones de agentes
 
-**PASS** · 35 tareas done, todas con artefactos verificables
+**PASS** · 42 tareas done, todas con artefactos verificables
 
 ```json
 {
-  "tareas_done": 35,
+  "tareas_done": 42,
   "dijo_que_hizo_y_no_hay_evidencia": []
 }
 ```
@@ -73,33 +73,45 @@ Generado: 2026-12-05
   "pass": true,
   "by_type": [
     {
+      "type": "AMBIGUOUS",
+      "detected": 41,
+      "tp": 41,
+      "precision": 1.0
+    },
+    {
       "type": "AMOUNT_MISMATCH_FX",
-      "detected": 11,
-      "tp": 11,
+      "detected": 15,
+      "tp": 15,
       "precision": 1.0
     },
     {
       "type": "AMOUNT_MISMATCH_TIP",
-      "detected": 66,
-      "tp": 66,
+      "detected": 62,
+      "tp": 62,
+      "precision": 1.0
+    },
+    {
+      "type": "AMOUNT_MISMATCH_UNEXPLAINED",
+      "detected": 4,
+      "tp": 4,
       "precision": 1.0
     },
     {
       "type": "CROSS_REGION_DUPLICATE_EVENT",
-      "detected": 58,
-      "tp": 58,
+      "detected": 56,
+      "tp": 56,
       "precision": 1.0
     },
     {
       "type": "DUPLICATE_PRESENTMENT",
-      "detected": 8,
-      "tp": 8,
+      "detected": 10,
+      "tp": 10,
       "precision": 1.0
     },
     {
       "type": "ORPHAN_PRESENTMENT",
-      "detected": 12,
-      "tp": 12,
+      "detected": 15,
+      "tp": 15,
       "precision": 1.0
     },
     {
@@ -116,8 +128,8 @@ Generado: 2026-12-05
     },
     {
       "type": "SETTLEMENT_SHORT",
-      "detected": 3,
-      "tp": 3,
+      "detected": 2,
+      "tp": 2,
       "precision": 1.0
     }
   ],

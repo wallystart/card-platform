@@ -113,14 +113,15 @@ def v2_money(paths: Paths) -> Check:
                 problems.append(
                     {"ecuacion": "0.dinero_entero", "tabla": p.name, "columna": col, "tipo": str(typ)}
                 )
-    # (A) lado autorización: aprobado − reversado = presentado + pendiente + vencido, por moneda y día
+    # (A) lado autorización: aprobado − reversado = presentado + pendiente + vencido + ambiguo, por moneda y día
     a = _rows(f"""
         with t as (select * from read_parquet('{R}/recon_transactions.parquet'))
         select billing_currency cur, auth_date d,
           sum(billing_amount_minor) filter (where state not in ('DECLINED','REVERSED')) approved_net,
           sum(billing_amount_minor) filter (where presentment_id is not null) presented,
           sum(billing_amount_minor) filter (where state = 'AUTHORIZED') pending,
-          sum(billing_amount_minor) filter (where state = 'EXPIRED_AUTH') expired
+          sum(billing_amount_minor) filter (where state = 'EXPIRED_AUTH') expired,
+          sum(billing_amount_minor) filter (where state = 'EXCEPTION_AMBIGUOUS' and presentment_id is null) ambiguous
         from t group by 1, 2 order by 1, 2""")
     exp = {
         r["e"]: r["amt"]
@@ -133,7 +134,7 @@ def v2_money(paths: Paths) -> Check:
         from read_parquet('{R}/recon_transactions.parquet') t where state='EXPIRED_AUTH' group by 1,2""")
     for r in a:
         lhs = r["approved_net"] or 0
-        rhs = (r["presented"] or 0) + (r["pending"] or 0) + (r["expired"] or 0)
+        rhs = (r["presented"] or 0) + (r["pending"] or 0) + (r["expired"] or 0) + (r["ambiguous"] or 0)
         if lhs != rhs:
             problems.append({"ecuacion": "A", "moneda": r["cur"], "dia": str(r["d"]), "lhs": lhs, "rhs": rhs})
     expired_total = sum(x["amt"] for x in expired_by)
@@ -145,7 +146,22 @@ def v2_money(paths: Paths) -> Check:
                 "excepciones_missing": sum(exp.values()),
             }
         )
-    # (B) presentado (red) = autorizado conciliado + diferencias explicadas + huérfanas + duplicadas
+    # (A') toda autorización ambigua es candidata de una excepción AMBIGUOUS abierta (espera a un humano)
+    amb_auths = {
+        r["a"]
+        for r in _rows(
+            f"select auth_id a from read_parquet('{R}/recon_transactions.parquet') "
+            "where state='EXCEPTION_AMBIGUOUS' and presentment_id is null"
+        )
+    }
+    amb_cands = set()
+    for r in _rows(f"select evidence from {exc} where type='AMBIGUOUS' and status='open'"):
+        amb_cands.update(json.loads(r["evidence"]).get("candidatos", []))
+    if amb_auths - amb_cands:
+        problems.append(
+            {"ecuacion": "A.ambiguas_explicadas", "sin_excepcion": sorted(amb_auths - amb_cands)[:5]}
+        )
+    # (B) presentado (red) = autorizado conciliado + diferencias explicadas + huérfanas + duplicadas + ambiguas
     b = _rows(f"""
         with p as (select * from read_parquet('{S}/presentments.parquet')),
         m as (select * from read_parquet('{R}/recon_matches.parquet')),
@@ -159,13 +175,17 @@ def v2_money(paths: Paths) -> Check:
             coalesce((select sum(amt) from e where e.presentment_id = p.presentment_id
                       and e.type in ('AMOUNT_MISMATCH_TIP','AMOUNT_MISMATCH_FX','AMOUNT_MISMATCH_UNEXPLAINED')), 0) exc_delta,
             case when m.outcome = 'orphan' then p.billing_amount_minor else 0 end orphan,
-            case when m.outcome = 'duplicate' then p.billing_amount_minor else 0 end dup
+            case when m.outcome = 'duplicate' then p.billing_amount_minor else 0 end dup,
+            case when m.outcome = 'ambiguous' then p.billing_amount_minor else 0 end amb,
+            coalesce((select sum(amt) from e where e.presentment_id = p.presentment_id
+                      and e.type = 'AMBIGUOUS'), 0) exc_amb
           from p left join m using (presentment_id) left join t on t.auth_id = m.auth_id)
         select cur, d, sum(pres) pres, sum(matched_auth) matched, sum(delta) delta, sum(abs(delta)) absdelta,
-               sum(exc_delta) exc_delta, sum(orphan) orphan, sum(dup) dup from x group by 1,2 order by 1,2""")
+               sum(exc_delta) exc_delta, sum(orphan) orphan, sum(dup) dup, sum(amb) amb, sum(exc_amb) exc_amb
+        from x group by 1,2 order by 1,2""")
     for r in b:
-        rhs = r["matched"] + r["delta"] + r["orphan"] + r["dup"]
-        if r["pres"] != rhs or r["absdelta"] != r["exc_delta"]:
+        rhs = r["matched"] + r["delta"] + r["orphan"] + r["dup"] + r["amb"]
+        if r["pres"] != rhs or r["absdelta"] != r["exc_delta"] or r["amb"] != r["exc_amb"]:
             problems.append(
                 {
                     "ecuacion": "B",
@@ -175,6 +195,8 @@ def v2_money(paths: Paths) -> Check:
                     "explicado": rhs,
                     "dif_explicada_por_excepciones": r["exc_delta"],
                     "dif_calculada": r["absdelta"],
+                    "ambiguo": r["amb"],
+                    "ambiguo_en_excepciones": r["exc_amb"],
                 }
             )
     # (C) liquidado = presentado neto de fees − faltantes + excedentes (por lote)
@@ -402,9 +424,17 @@ def v5_quality(paths: Paths) -> Check:
     if not s["pass"]:
         bad = [r["type"] for r in s["by_type"] if not r["pass"]]
         return c.fail(f"tipos bajo umbral: {bad}")
-    minp = min(r["precision"] for r in s["by_type"])
-    minr = min(r["recall"] for r in s["by_type"])
-    c.summary = f"{len(s['by_type'])} tipos; precisión mínima {minp:.3f}, recall mínimo {minr:.3f}"
+    gated = [r for r in s["by_type"] if r["gated"]]
+    minp = min(r["precision"] for r in gated)
+    minr = min(r["recall"] for r in gated)
+    c.summary = f"{len(gated)} tipos; precisión mínima {minp:.3f}, recall mínimo {minr:.3f}"
+    amb = [r for r in s["by_type"] if not r["gated"]]
+    if amb:
+        c.summary += "; ambiguos (sin umbral): " + ", ".join(
+            f"{r['truth_type']} P={r['precision']:.3f} R={r['recall']:.3f}" for r in amb
+        )
+    if s.get("links"):
+        c.summary += f"; matches equivocados: {s['links']['matches_equivocados']}"
     return c
 
 

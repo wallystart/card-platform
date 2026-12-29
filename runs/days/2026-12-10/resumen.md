@@ -17,14 +17,16 @@ select billing_currency, count(*) n, sum(final_billing_amount_minor) monto_minor
 
 | type | n | usd |
 |---|---|---|
-| USDC_MISSING | 1 | 2,010.48 |
-| ORPHAN_PRESENTMENT | 24 | 1,271.90 |
-| MISSING_PRESENTMENT | 32 | 622.36 |
-| DUPLICATE_PRESENTMENT | 23 | 439.58 |
-| AMOUNT_MISMATCH_TIP | 115 | 228.28 |
-| SETTLEMENT_SHORT | 3 | 219.89 |
+| USDC_MISSING | 1 | 2,465.09 |
+| AMBIGUOUS | 71 | 1,196.23 |
+| ORPHAN_PRESENTMENT | 24 | 1,067.17 |
+| MISSING_PRESENTMENT | 46 | 950.20 |
+| SETTLEMENT_SHORT | 5 | 674.68 |
+| DUPLICATE_PRESENTMENT | 23 | 480.66 |
+| AMOUNT_MISMATCH_TIP | 114 | 212.08 |
 | REVERSAL_WITHOUT_AUTH | 11 | 26.81 |
-| AMOUNT_MISMATCH_FX | 21 | 0.69 |
+| AMOUNT_MISMATCH_FX | 25 | 0.82 |
+| AMOUNT_MISMATCH_UNEXPLAINED | 5 | 0.21 |
 | SCHEMA_DRIFT | 21 | 0.00 |
 
 ```sql
@@ -35,13 +37,13 @@ select type, count(*) n, sum(amount_at_risk_usd_minor)/100.0 usd from read_parqu
 
 | settled | presentadas |
 |---|---|
-| 7005 | 7695 |
+| 6120 | 7639 |
 
 ```sql
 select count(*) filter (where state='SETTLED') settled, count(*) filter (where presentment_id is not null) presentadas from read_parquet('lake/recon/recon_transactions.parquet')
 ```
 
-**Confianza del día:** 0.910 (tests 1.000 × conciliado 0.910)
+**Confianza del día:** 0.801 (tests 1.000 × conciliado 0.801)
 
 ## Métricas del diccionario (vía MCP del catálogo)
 
