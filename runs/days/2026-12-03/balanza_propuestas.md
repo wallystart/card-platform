@@ -1,6 +1,6 @@
 # Propuestas de ajuste — corte 2026-12-03
 
-Estado: **pendiente_humano** (86 propuestas). Ninguna se ejecutó.
+Estado: **pendiente_humano** (85 propuestas). Ninguna se ejecutó.
 
 - EX-5e4c9bc491594b AMBIGUOUS USD 113.37 → Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible.
 - EX-bdbcf70f9036a9 AMBIGUOUS USD 113.37 → Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una lectura posible.

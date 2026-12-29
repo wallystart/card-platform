@@ -1,29 +1,29 @@
 # Veredicto del Juez: **PASS**
 
-Generado: 2026-12-29T17:15:04+00:00
+Generado: 2026-12-29T18:07:21+00:00
 
 | # | chequeo | estado | resumen |
 |---|---|---|---|
-| V1 | Spec ↔ tests | ✅ PASS | 128 AC de 56 specs con test; 133 tests en verde |
+| V1 | Spec ↔ tests | ✅ PASS | 128 AC de 56 specs con test; 134 tests en verde |
 | V2 | Conservación del dinero | ✅ PASS | cierra en 35 (moneda, día) de autorizaciones, 72 de presentaciones y 72 lotes; toda diferencia tiene excepción |
-| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 3831 objetos (lake fuera de la zona de red, runs, state, ledger) |
+| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 3835 objetos (lake fuera de la zona de red, runs, state, ledger) |
 | V4 | Idempotencia y reproducibilidad | ✅ PASS | 29 tablas (gold, recon, silver) con hash de contenido idéntico al re-ejecutar |
 | V5 | Calidad del conciliador (precisión/recall vs verdad) | ✅ PASS | 12 tipos; precisión mínima 1.000, recall mínimo 1.000; ambiguos (sin umbral): ambiguous_twin_purchase P=1.000 R=1.000, ambiguous_partial_presentments P=1.000 R=1.000, ambiguous_multi_candidate P=1.000 R=1.000, late_out_of_window P=1.000 R=1.000, fx_tolerance_edge P=1.000 R=0.545; matches equivocados: 0 |
-| V6 | Afirmaciones de agentes | ✅ PASS | 160 tareas done, todas con artefactos verificables |
+| V6 | Afirmaciones de agentes | ✅ PASS | 154 tareas done, todas con artefactos verificables |
 | G1 | Configuraciones de programa válidas contra reglas de mercado | ✅ PASS | 6 programas cumplen tope, KYC, moneda, rail, métrica y cuotas de su mercado |
 | G2 | Catálogo completo (owner, descripción, glosario, linaje) | ✅ PASS | 7 activos gold con owner, descripción, glosario y linaje hasta landing |
 | G3 | Términos (RB-100): specs con palabras de la columna Not de TERMS.md | ✅ PASS | 0 de 56 specs usan una palabra de la columna Not (36 palabras verificadas, 11 no verificables por texto); informativo, nunca FAIL |
 
 ## V1 — Spec ↔ tests
 
-**PASS** · 128 AC de 56 specs con test; 133 tests en verde
+**PASS** · 128 AC de 56 specs con test; 134 tests en verde
 
 ```json
 {
   "specs": 56,
   "acceptance_criteria": 128,
   "sin_test": [],
-  "tests": 133,
+  "tests": 134,
   "failed": [],
   "pytest_rc": 0,
   "pytest_tail": [
@@ -47,11 +47,11 @@ Generado: 2026-12-29T17:15:04+00:00
 
 ## V3 — Seguridad del dato (PAN/PII)
 
-**PASS** · 0 PAN/PII en 3831 objetos (lake fuera de la zona de red, runs, state, ledger)
+**PASS** · 0 PAN/PII en 3835 objetos (lake fuera de la zona de red, runs, state, ledger)
 
 ```json
 {
-  "objetos_escaneados": 3831,
+  "objetos_escaneados": 3835,
   "hallazgos": []
 }
 ```
@@ -94,11 +94,11 @@ Generado: 2026-12-29T17:15:04+00:00
 
 ## V6 — Afirmaciones de agentes
 
-**PASS** · 160 tareas done, todas con artefactos verificables
+**PASS** · 154 tareas done, todas con artefactos verificables
 
 ```json
 {
-  "tareas_done": 160,
+  "tareas_done": 154,
   "dijo_que_hizo_y_no_hay_evidencia": []
 }
 ```

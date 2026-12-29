@@ -1,17 +1,17 @@
 {
   "verdict": "PASS",
-  "ts": "2026-12-29T17:15:04+00:00",
+  "ts": "2026-12-29T18:07:21+00:00",
   "checks": [
     {
       "id": "V1",
       "name": "Spec ↔ tests",
       "status": "PASS",
-      "summary": "128 AC de 56 specs con test; 133 tests en verde",
+      "summary": "128 AC de 56 specs con test; 134 tests en verde",
       "evidence": {
         "specs": 56,
         "acceptance_criteria": 128,
         "sin_test": [],
-        "tests": 133,
+        "tests": 134,
         "failed": [],
         "pytest_rc": 0,
         "pytest_tail": [
@@ -35,9 +35,9 @@
       "id": "V3",
       "name": "Seguridad del dato (PAN/PII)",
       "status": "PASS",
-      "summary": "0 PAN/PII en 3831 objetos (lake fuera de la zona de red, runs, state, ledger)",
+      "summary": "0 PAN/PII en 3835 objetos (lake fuera de la zona de red, runs, state, ledger)",
       "evidence": {
-        "objetos_escaneados": 3831,
+        "objetos_escaneados": 3835,
         "hallazgos": []
       }
     },
@@ -371,9 +371,9 @@
       "id": "V6",
       "name": "Afirmaciones de agentes",
       "status": "PASS",
-      "summary": "160 tareas done, todas con artefactos verificables",
+      "summary": "154 tareas done, todas con artefactos verificables",
       "evidence": {
-        "tareas_done": 160,
+        "tareas_done": 154,
         "dijo_que_hizo_y_no_hay_evidencia": []
       }
     },

@@ -10,8 +10,8 @@ Cada número viene con el SQL que lo produjo. Datos sintéticos.
 |---|---|---|
 | ARS | 300 | 744289433 |
 | BRL | 235 | 2625370 |
-| COP | 145 | 1219453403 |
-| MXN | 281 | 11183931 |
+| COP | 145 | 1219805401 |
+| MXN | 281 | 11186068 |
 | USD | 143 | 289744 |
 
 ```sql
@@ -24,7 +24,7 @@ select billing_currency, count(*) n, sum(final_billing_amount_minor) monto_minor
 |---|---|---|
 | AMBIGUOUS | 23 | 527.46 |
 | ORPHAN_PRESENTMENT | 6 | 236.69 |
-| AMOUNT_MISMATCH_TIP | 37 | 62.45 |
+| AMOUNT_MISMATCH_TIP | 36 | 61.59 |
 | DUPLICATE_PRESENTMENT | 4 | 57.60 |
 | REVERSAL_WITHOUT_AUTH | 7 | 17.02 |
 | AMOUNT_MISMATCH_FX | 7 | 0.20 |

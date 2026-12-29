@@ -198,3 +198,14 @@ def test_e2_s7_ac3_sin_pan_fuera_de_network(lake):
 def test_e2_s7_ac4_doce_tipos(lake):
     # the twelve types of E2-S7, plus the ambiguous ones of E2-S8
     assert set(x["type"] for x in _truth(lake[0])) == set(ANOMALY_TYPES) | set(AMBIGUOUS_TYPES)
+
+
+def test_e2_s2_incremental_auth_same_day(tmp_path):
+    """An incremental authorization is on the day of its authorization: the presentment includes it.
+
+    Seed 42 with 2000 users had a ride whose incremental event fell after midnight (found on 2026-12-03)."""
+    generate(tmp_path, seed=42, users=2000, days=7)
+    events = _events(tmp_path)
+    day = {e["auth_id"]: e["event_ts"][:10] for e in events if e["event_type"] == "auth_request"}
+    inc = [e for e in events if e["event_type"] == "incremental_auth"]
+    assert inc and all(e["event_ts"][:10] == day[e["auth_id"]] for e in inc)
