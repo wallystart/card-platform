@@ -44,6 +44,8 @@ ACTIONS = {
     "USDC_AMOUNT_DIFF": "Reclamar la diferencia on-chain del lote.",
     "CROSS_REGION_DUPLICATE_EVENT": "Ninguna: deduplicado en ingesta.",
     "SCHEMA_DRIFT": "Migrar consumidores a ops_event v2 o pedir al productor volver a v1; re-ingerir DLQ.",
+    "AMBIGUOUS": "Elegir a mano la autorización entre los candidatos: el conciliador no asigna si hay más de una"
+    " lectura posible.",
 }
 MONETARY = {
     "MISSING_PRESENTMENT",
@@ -58,6 +60,7 @@ MONETARY = {
     "SETTLEMENT_MISSING",
     "USDC_MISSING",
     "USDC_AMOUNT_DIFF",
+    "AMBIGUOUS",
 }
 
 EXC_SCHEMA = pa.schema(
@@ -215,116 +218,211 @@ class Reconciler:
 
     # ------------------------------------------------------------------ E5-S2 auth ↔ presentación
     def match_presentments(self):
+        """Two passes; the conciliator does not guess (E5-S6).
+
+        1. Reference (auth_ref = approval_code). One presentment per authorization: match. Copies with the same
+           amounts: the first matches, the rest are DUPLICATE. Presentments with different amounts on one
+           authorization (partial? extra charge?): AMBIGUOUS, none matches.
+        2. Heuristic for presentments without a usable reference, only over authorizations that no reference
+           matched: card token + merchant + amount within tolerance + window. One candidate: match. More than one:
+           AMBIGUOUS with the candidates. None in the window but one outside it: AMBIGUOUS (out of window).
+        """
         auths = {t["auth_id"]: t for t in self.txns if t["approved"]}
         by_code = {t["approval_code"]: t for t in auths.values() if t["approval_code"]}
         by_card = defaultdict(list)
         for t in auths.values():
             by_card[t["card_id"]].append(t)
-        matched: dict[str, dict] = {}  # auth_id -> presentación que lo concilió
-        matches = []
-        for p in sorted(self.pres, key=lambda p: (str(p["presentment_date"]), p["presentment_id"])):
-            a, rule, score = None, None, 0.0
+        order = sorted(self.pres, key=lambda p: (str(p["presentment_date"]), p["presentment_id"]))
+        matched: dict[str, dict] = {}  # auth_id -> presentment that reconciled it
+        self.ambiguous_auths: dict[str, list[str]] = defaultdict(list)  # auth_id -> ambiguous presentments
+        out: dict[str, dict] = {}
+        ref_rule = "reference:auth_ref=approval_code"
+
+        by_ref = defaultdict(list)
+        for p in order:
             if p["auth_ref"] and p["auth_ref"] in by_code:
-                a, rule, score = by_code[p["auth_ref"]], "reference:auth_ref=approval_code", 1.0
-            else:
-                a, rule, score = self._heuristic(p, by_card.get(p["card_id"], []), matched)
-            if a is None:
-                self.add_exc(
-                    "ORPHAN_PRESENTMENT",
-                    "presentment",
-                    p["presentment_id"],
-                    p["presentment_date"],
-                    p["billing_amount_minor"],
-                    p["billing_currency"],
-                    evidence={
-                        "auth_ref": p["auth_ref"],
-                        "card_last4": p["last4"],
-                        "merchant_id": p["merchant_id"],
-                        "regla": "sin referencia ni candidato",
-                    },
-                    presentment_id=p["presentment_id"],
-                    card_id=p["card_id"],
-                    batch_id=p["batch_id"],
-                )
-                matches.append(
-                    {
-                        "presentment_id": p["presentment_id"],
-                        "auth_id": None,
-                        "rule": "none",
-                        "score": 0.0,
-                        "outcome": "orphan",
-                    }
-                )
+                by_ref[by_code[p["auth_ref"]]["auth_id"]].append(p)
+        for auth_id, ps in by_ref.items():
+            a, first = auths[auth_id], ps[0]
+            same = [
+                q
+                for q in ps[1:]
+                if q["txn_amount_minor"] == first["txn_amount_minor"]
+                and q["billing_amount_minor"] == first["billing_amount_minor"]
+            ]
+            if len(same) == len(ps) - 1:
+                matched[auth_id] = first
+                out[first["presentment_id"]] = self._match(a, first, ref_rule, 1.0)
+                for q in same:
+                    out[q["presentment_id"]] = self._duplicate(a, q, first, ref_rule, 1.0)
                 continue
-            if a["auth_id"] in matched:
+            for q in ps:
+                out[q["presentment_id"]] = self._ambiguous(
+                    q,
+                    [auth_id],
+                    "varias presentaciones con montos distintos para una autorización",
+                    ref_rule,
+                    presentments=[x["presentment_id"] for x in ps],
+                    suma_presentada_txn=sum(x["txn_amount_minor"] for x in ps),
+                    autorizado_txn=a["final_txn_amount_minor"],
+                )
+        ref_matched = set(by_ref)
+        heur_rule = "heuristic:card_token+merchant+amount_tol+window"
+        for p in order:
+            if p["presentment_id"] in out:
+                continue
+            cands = [a for a in by_card.get(p["card_id"], []) if a["auth_id"] not in ref_matched]
+            inside, outside = self._candidates(p, cands)
+            free = [a for a, _ in inside if a["auth_id"] not in matched]
+            if len(free) == 1:
+                a, score = next((a, sc) for a, sc in inside if a["auth_id"] == free[0]["auth_id"])
+                matched[a["auth_id"]] = p
+                out[p["presentment_id"]] = self._match(a, p, heur_rule, score)
+            elif len(free) > 1:
+                out[p["presentment_id"]] = self._ambiguous(
+                    p, [a["auth_id"] for a in free], "más de una autorización candidata", heur_rule
+                )
+            elif inside:  # every candidate already has its presentment
+                a, score = inside[0]
                 first = matched[a["auth_id"]]
-                same = (
-                    first["txn_amount_minor"] == p["txn_amount_minor"]
+                if (
+                    len(inside) == 1
+                    and first["txn_amount_minor"] == p["txn_amount_minor"]
                     and first["billing_amount_minor"] == p["billing_amount_minor"]
+                ):
+                    out[p["presentment_id"]] = self._duplicate(a, p, first, heur_rule, score)
+                else:
+                    out[p["presentment_id"]] = self._ambiguous(
+                        p,
+                        [a["auth_id"] for a, _ in inside],
+                        "los candidatos ya tienen presentación",
+                        heur_rule,
+                    )
+            elif outside:
+                out[p["presentment_id"]] = self._ambiguous(
+                    p,
+                    [a["auth_id"] for a in outside],
+                    f"candidato fuera de la ventana de {HEURISTIC_WINDOW_DAYS} días",
+                    heur_rule,
                 )
-                self.add_exc(
-                    "DUPLICATE_PRESENTMENT" if same else "AMOUNT_MISMATCH_UNEXPLAINED",
-                    "presentment",
-                    p["presentment_id"],
-                    p["presentment_date"],
-                    p["billing_amount_minor"],
-                    p["billing_currency"],
-                    evidence={
-                        "primera_presentacion": first["presentment_id"],
-                        "regla": rule,
-                        "mismo_monto": same,
-                    },
-                    presentment_id=p["presentment_id"],
-                    auth_id=a["auth_id"],
-                    card_id=p["card_id"],
-                    batch_id=p["batch_id"],
-                )
-                matches.append(
-                    {
-                        "presentment_id": p["presentment_id"],
-                        "auth_id": a["auth_id"],
-                        "rule": rule,
-                        "score": score,
-                        "outcome": "duplicate",
-                    }
-                )
-                continue
-            matched[a["auth_id"]] = p
-            outcome = self._classify_amount(a, p, rule)
-            matches.append(
-                {
-                    "presentment_id": p["presentment_id"],
-                    "auth_id": a["auth_id"],
-                    "rule": rule,
-                    "score": round(score, 4),
-                    "outcome": outcome,
-                }
-            )
+            else:
+                out[p["presentment_id"]] = self._orphan(p)
         self.matched = matched
         self.auths = auths
-        return matches
+        return [out[p["presentment_id"]] for p in order]
 
-    def _heuristic(self, p, cands, matched):
-        """Tarjeta (por token) + comercio + monto con tolerancia + ventana de fechas. Prefiere no conciliadas."""
-        best, best_score = None, 0.0
+    def _candidates(self, p, cands):
+        """(candidates in the window with their score, candidates outside the window). Same card and merchant,
+        presented amount between the authorized one and its tip tolerance."""
+        inside, outside = [], []
         pdate = _d(p["presentment_date"])
         for a in cands:
             if a["merchant_id"] != p["merchant_id"]:
                 continue
-            lag = (pdate - _d(a["auth_date"])).days
-            if lag < 0 or lag > HEURISTIC_WINDOW_DAYS:
-                continue
             base = a["final_txn_amount_minor"]
             diff = (p["txn_amount_minor"] - base) / base if base else 1
-            tol = TIP_TOLERANCE.get(a["mcc"], 0.0)
-            if not (0 <= diff <= tol + 1e-9):
+            if not (0 <= diff <= TIP_TOLERANCE.get(a["mcc"], 0.0) + 1e-9):
                 continue
-            score = 0.9 - diff - lag * 0.01 - (0.5 if a["auth_id"] in matched else 0)
-            if score > best_score:
-                best, best_score = a, score
-        if best is None:
-            return None, None, 0.0
-        return best, "heuristic:card_token+merchant+amount_tol+window", best_score
+            lag = (pdate - _d(a["auth_date"])).days
+            if lag < 0:
+                continue
+            if lag > HEURISTIC_WINDOW_DAYS:
+                outside.append(a)
+                continue
+            inside.append((a, round(0.9 - diff - lag * 0.01, 4)))
+        inside.sort(key=lambda x: (-x[1], x[0]["auth_id"]))
+        outside.sort(key=lambda a: a["auth_id"])
+        return inside, outside
+
+    def _refs(self, p, a=None) -> dict:
+        return dict(
+            presentment_id=p["presentment_id"],
+            auth_id=a["auth_id"] if a else None,
+            card_id=p["card_id"],
+            batch_id=p["batch_id"],
+        )
+
+    def _match(self, a, p, rule, score) -> dict:
+        outcome = self._classify_amount(a, p, rule)
+        return {
+            "presentment_id": p["presentment_id"],
+            "auth_id": a["auth_id"],
+            "rule": rule,
+            "score": round(score, 4),
+            "outcome": outcome,
+        }
+
+    def _duplicate(self, a, p, first, rule, score) -> dict:
+        self.add_exc(
+            "DUPLICATE_PRESENTMENT",
+            "presentment",
+            p["presentment_id"],
+            p["presentment_date"],
+            p["billing_amount_minor"],
+            p["billing_currency"],
+            evidence={"primera_presentacion": first["presentment_id"], "regla": rule, "mismo_monto": True},
+            **self._refs(p, a),
+        )
+        return {
+            "presentment_id": p["presentment_id"],
+            "auth_id": a["auth_id"],
+            "rule": rule,
+            "score": round(score, 4),
+            "outcome": "duplicate",
+        }
+
+    def _ambiguous(self, p, candidates, why, rule, **extra) -> dict:
+        for c in candidates:
+            self.ambiguous_auths[c].append(p["presentment_id"])
+        self.add_exc(
+            "AMBIGUOUS",
+            "presentment",
+            p["presentment_id"],
+            p["presentment_date"],
+            p["billing_amount_minor"],
+            p["billing_currency"],
+            evidence={
+                "motivo": why,
+                "candidatos": sorted(candidates),
+                "regla": rule,
+                "auth_ref": p["auth_ref"],
+                "card_last4": p["last4"],
+                "merchant_id": p["merchant_id"],
+                **extra,
+            },
+            **self._refs(p),
+        )
+        return {
+            "presentment_id": p["presentment_id"],
+            "auth_id": None,
+            "rule": "ambiguous:" + rule.split(":")[0],
+            "score": 0.0,
+            "outcome": "ambiguous",
+        }
+
+    def _orphan(self, p) -> dict:
+        self.add_exc(
+            "ORPHAN_PRESENTMENT",
+            "presentment",
+            p["presentment_id"],
+            p["presentment_date"],
+            p["billing_amount_minor"],
+            p["billing_currency"],
+            evidence={
+                "auth_ref": p["auth_ref"],
+                "card_last4": p["last4"],
+                "merchant_id": p["merchant_id"],
+                "regla": "sin referencia ni candidato",
+            },
+            **self._refs(p),
+        )
+        return {
+            "presentment_id": p["presentment_id"],
+            "auth_id": None,
+            "rule": "none",
+            "score": 0.0,
+            "outcome": "orphan",
+        }
 
     def _classify_amount(self, a, p, rule) -> str:
         ev = {
@@ -543,6 +641,9 @@ class Reconciler:
                 sm.to("DECLINED", ad.isoformat())
             elif t["reversed"]:
                 sm.to("REVERSED", str(t["reversed_ts"])[:10])
+            elif p is None and t["auth_id"] in self.ambiguous_auths:
+                # a presentment may be this one's, but the conciliator does not pick: a human does
+                sm.to("EXCEPTION_AMBIGUOUS", ad.isoformat())
             elif p is None:
                 if (A - ad).days > EXPIRY_DAYS:
                     sm.to("EXPIRED_AUTH", (ad + timedelta(days=EXPIRY_DAYS + 1)).isoformat())

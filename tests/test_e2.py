@@ -7,7 +7,7 @@ from datetime import date
 import pyarrow.parquet as pq
 import pytest
 
-from cardplat.synth.generator import ANOMALY_TYPES, generate
+from cardplat.synth.generator import AMBIGUOUS_TYPES, ANOMALY_TYPES, generate
 from cardplat.synth.pan import find_pans
 
 KW = dict(seed=11, users=300, days=4)
@@ -196,4 +196,5 @@ def test_e2_s7_ac3_sin_pan_fuera_de_network(lake):
 
 
 def test_e2_s7_ac4_doce_tipos(lake):
-    assert set(x["type"] for x in _truth(lake[0])) == set(ANOMALY_TYPES)
+    # the twelve types of E2-S7, plus the ambiguous ones of E2-S8
+    assert set(x["type"] for x in _truth(lake[0])) == set(ANOMALY_TYPES) | set(AMBIGUOUS_TYPES)

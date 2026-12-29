@@ -8,11 +8,11 @@ Cada número viene con el SQL que lo produjo. Datos sintéticos.
 
 | billing_currency | n | monto_minor |
 |---|---|---|
-| ARS | 345 | 759575320 |
-| BRL | 256 | 2799077 |
+| ARS | 346 | 762108423 |
+| BRL | 257 | 2814912 |
 | COP | 152 | 1296230151 |
-| MXN | 294 | 11335172 |
-| USD | 126 | 229918 |
+| MXN | 295 | 11352972 |
+| USD | 127 | 233610 |
 
 ```sql
 select billing_currency, count(*) n, sum(final_billing_amount_minor) monto_minor from read_parquet('lake/silver/transactions.parquet') where auth_date = date '2026-12-01' and auth_status='APPROVED' group by 1 order by 1
@@ -22,8 +22,9 @@ select billing_currency, count(*) n, sum(final_billing_amount_minor) monto_minor
 
 | type | n | usd |
 |---|---|---|
+| AMOUNT_MISMATCH_TIP | 6 | 9.56 |
 | REVERSAL_WITHOUT_AUTH | 4 | 7.36 |
-| AMOUNT_MISMATCH_TIP | 3 | 6.85 |
+| AMOUNT_MISMATCH_FX | 2 | 0.02 |
 
 ```sql
 select type, count(*) n, sum(amount_at_risk_usd_minor)/100.0 usd from read_parquet('lake/recon/recon_exceptions.parquet') where status='open' group by 1 order by 3 desc
@@ -33,7 +34,7 @@ select type, count(*) n, sum(amount_at_risk_usd_minor)/100.0 usd from read_parqu
 
 | settled | presentadas |
 |---|---|
-| 0 | 340 |
+| 0 | 337 |
 
 ```sql
 select count(*) filter (where state='SETTLED') settled, count(*) filter (where presentment_id is not null) presentadas from read_parquet('lake/recon/recon_transactions.parquet')

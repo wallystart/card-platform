@@ -1,0 +1,312 @@
+{
+ "pass": false,
+ "by_type": [
+  {
+   "type": "MISSING_PRESENTMENT",
+   "truth_type": "missing_presentment",
+   "truth": 194,
+   "detected": 194,
+   "tp": 194,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "MISSING_PRESENTMENT": 194
+   }
+  },
+  {
+   "type": "ORPHAN_PRESENTMENT",
+   "truth_type": "orphan_presentment",
+   "truth": 116,
+   "detected": 116,
+   "tp": 116,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "ORPHAN_PRESENTMENT": 116
+   }
+  },
+  {
+   "type": "AMOUNT_MISMATCH_TIP",
+   "truth_type": "amount_mismatch_tip",
+   "truth": 534,
+   "detected": 534,
+   "tp": 534,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "AMOUNT_MISMATCH_TIP": 534
+   }
+  },
+  {
+   "type": "AMOUNT_MISMATCH_FX",
+   "truth_type": "amount_mismatch_fx",
+   "truth": 103,
+   "detected": 129,
+   "tp": 103,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "AMOUNT_MISMATCH_FX": 103
+   }
+  },
+  {
+   "type": "DUPLICATE_PRESENTMENT",
+   "truth_type": "duplicate_presentment",
+   "truth": 113,
+   "detected": 113,
+   "tp": 113,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "DUPLICATE_PRESENTMENT": 113
+   }
+  },
+  {
+   "type": "LATE_PRESENTMENT",
+   "truth_type": "late_presentment",
+   "truth": 191,
+   "detected": 191,
+   "tp": 191,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "LATE_PRESENTMENT": 191
+   }
+  },
+  {
+   "type": "REVERSAL_WITHOUT_AUTH",
+   "truth_type": "reversal_without_auth",
+   "truth": 48,
+   "detected": 48,
+   "tp": 48,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "REVERSAL_WITHOUT_AUTH": 48
+   }
+  },
+  {
+   "type": "SETTLEMENT_SHORT",
+   "truth_type": "settlement_short",
+   "truth": 6,
+   "detected": 6,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "SETTLEMENT_SHORT": 6
+   }
+  },
+  {
+   "type": "USDC_MISSING",
+   "truth_type": "usdc_missing",
+   "truth": 2,
+   "detected": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "gated": true,
+   "pass": false,
+   "clasificadas_como": {
+    "USDC_MISSING": 1,
+    "sin excepción": 1
+   }
+  },
+  {
+   "type": "USDC_AMOUNT_DIFF",
+   "truth_type": "usdc_amount_diff",
+   "truth": 1,
+   "detected": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "USDC_AMOUNT_DIFF": 1
+   }
+  },
+  {
+   "type": "CROSS_REGION_DUPLICATE_EVENT",
+   "truth_type": "cross_region_duplicate_event",
+   "truth": 372,
+   "detected": 372,
+   "tp": 372,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "CROSS_REGION_DUPLICATE_EVENT": 371,
+    "CROSS_REGION_DUPLICATE_EVENT+SCHEMA_DRIFT": 1
+   }
+  },
+  {
+   "type": "SCHEMA_DRIFT",
+   "truth_type": "schema_drift",
+   "truth": 119,
+   "detected": 119,
+   "tp": 119,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "gated": true,
+   "pass": true,
+   "clasificadas_como": {
+    "CROSS_REGION_DUPLICATE_EVENT+SCHEMA_DRIFT": 1,
+    "SCHEMA_DRIFT": 118
+   }
+  },
+  {
+   "type": "AMBIGUOUS (ambiguous_twin_purchase)",
+   "truth_type": "ambiguous_twin_purchase",
+   "truth": 144,
+   "detected": 412,
+   "tp": 144,
+   "fp": 4,
+   "fn": 0,
+   "precision": 0.973,
+   "recall": 1.0,
+   "gated": false,
+   "pass": null,
+   "clasificadas_como": {
+    "AMBIGUOUS": 144
+   }
+  },
+  {
+   "type": "AMBIGUOUS (ambiguous_partial_presentments)",
+   "truth_type": "ambiguous_partial_presentments",
+   "truth": 142,
+   "detected": 412,
+   "tp": 142,
+   "fp": 4,
+   "fn": 0,
+   "precision": 0.9726,
+   "recall": 1.0,
+   "gated": false,
+   "pass": null,
+   "clasificadas_como": {
+    "AMBIGUOUS": 142
+   }
+  },
+  {
+   "type": "AMBIGUOUS (ambiguous_multi_candidate)",
+   "truth_type": "ambiguous_multi_candidate",
+   "truth": 51,
+   "detected": 412,
+   "tp": 51,
+   "fp": 4,
+   "fn": 0,
+   "precision": 0.9273,
+   "recall": 1.0,
+   "gated": false,
+   "pass": null,
+   "clasificadas_como": {
+    "AMBIGUOUS": 51
+   }
+  },
+  {
+   "type": "AMBIGUOUS (late_out_of_window)",
+   "truth_type": "late_out_of_window",
+   "truth": 71,
+   "detected": 412,
+   "tp": 71,
+   "fp": 4,
+   "fn": 0,
+   "precision": 0.9467,
+   "recall": 1.0,
+   "gated": false,
+   "pass": null,
+   "clasificadas_como": {
+    "AMBIGUOUS": 71
+   }
+  },
+  {
+   "type": "AMOUNT_MISMATCH_FX (fx_tolerance_edge)",
+   "truth_type": "fx_tolerance_edge",
+   "truth": 51,
+   "detected": 129,
+   "tp": 26,
+   "fp": 0,
+   "fn": 25,
+   "precision": 1.0,
+   "recall": 0.5098,
+   "gated": false,
+   "pass": null,
+   "clasificadas_como": {
+    "AMOUNT_MISMATCH_FX": 26,
+    "AMOUNT_MISMATCH_UNEXPLAINED": 25
+   }
+  }
+ ],
+ "other_exception_types": {
+  "AMOUNT_MISMATCH_UNEXPLAINED": {
+   "n": 25,
+   "explicadas_por_la_verdad": 25
+  }
+ },
+ "links": {
+  "matches_definitivos": 38640,
+  "matches_equivocados": 0,
+  "ejemplos_equivocados": [],
+  "ambiguas": 412,
+  "ambiguas_con_la_autorizacion_verdadera_entre_candidatos": 412
+ },
+ "thresholds": {
+  "precision": 0.98,
+  "recall": 0.95,
+  "aplican_a": [
+   "amount_mismatch_fx",
+   "amount_mismatch_tip",
+   "cross_region_duplicate_event",
+   "duplicate_presentment",
+   "late_presentment",
+   "missing_presentment",
+   "orphan_presentment",
+   "reversal_without_auth",
+   "schema_drift",
+   "settlement_short",
+   "usdc_amount_diff",
+   "usdc_missing"
+  ]
+ }
+}

@@ -1,14 +1,14 @@
-# Veredicto del Juez: **PASS**
+# Veredicto del Juez: **FAIL**
 
 Generado: 2026-12-03
 
 | # | chequeo | estado | resumen |
 |---|---|---|---|
 | V2 | Conservación del dinero | ✅ PASS | cierra en 15 (moneda, día) de autorizaciones, 15 de presentaciones y 15 lotes; toda diferencia tiene excepción |
-| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 987 objetos (lake fuera de la zona de red, runs, state, ledger) |
+| V3 | Seguridad del dato (PAN/PII) | ✅ PASS | 0 PAN/PII en 1011 objetos (lake fuera de la zona de red, runs, state, ledger) |
 | V6 | Afirmaciones de agentes | ✅ PASS | 21 tareas done, todas con artefactos verificables |
 | G1 | Configuraciones de programa válidas contra reglas de mercado | ✅ PASS | 6 programas cumplen tope, KYC, moneda, rail, métrica y cuotas de su mercado |
-| V5d | Precisión diaria del conciliador (recall se mide al cierre) | ✅ PASS | precisión mínima 1.000 |
+| V5d | Precisión diaria del conciliador (recall se mide al cierre) | ❌ FAIL | precisión mínima 0.973 |
 
 ## V2 — Conservación del dinero
 
@@ -25,11 +25,11 @@ Generado: 2026-12-03
 
 ## V3 — Seguridad del dato (PAN/PII)
 
-**PASS** · 0 PAN/PII en 987 objetos (lake fuera de la zona de red, runs, state, ledger)
+**PASS** · 0 PAN/PII en 1011 objetos (lake fuera de la zona de red, runs, state, ledger)
 
 ```json
 {
-  "objetos_escaneados": 987,
+  "objetos_escaneados": 1011,
   "hallazgos": []
 }
 ```
@@ -66,22 +66,34 @@ Generado: 2026-12-03
 
 ## V5d — Precisión diaria del conciliador (recall se mide al cierre)
 
-**PASS** · precisión mínima 1.000
+**FAIL** · precisión mínima 0.973
 
 ```json
 {
-  "pass": true,
+  "pass": false,
   "by_type": [
     {
+      "type": "AMBIGUOUS",
+      "detected": 23,
+      "tp": 23,
+      "precision": 1.0
+    },
+    {
       "type": "AMOUNT_MISMATCH_FX",
-      "detected": 5,
-      "tp": 5,
+      "detected": 7,
+      "tp": 7,
       "precision": 1.0
     },
     {
       "type": "AMOUNT_MISMATCH_TIP",
       "detected": 37,
-      "tp": 37,
+      "tp": 36,
+      "precision": 0.973
+    },
+    {
+      "type": "AMOUNT_MISMATCH_UNEXPLAINED",
+      "detected": 2,
+      "tp": 2,
       "precision": 1.0
     },
     {
@@ -92,8 +104,8 @@ Generado: 2026-12-03
     },
     {
       "type": "DUPLICATE_PRESENTMENT",
-      "detected": 3,
-      "tp": 3,
+      "detected": 4,
+      "tp": 4,
       "precision": 1.0
     },
     {
@@ -113,14 +125,8 @@ Generado: 2026-12-03
       "detected": 1,
       "tp": 1,
       "precision": 1.0
-    },
-    {
-      "type": "SETTLEMENT_SHORT",
-      "detected": 1,
-      "tp": 1,
-      "precision": 1.0
     }
   ],
-  "min_precision": 1.0
+  "min_precision": 0.973
 }
 ```

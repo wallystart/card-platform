@@ -80,6 +80,25 @@ DEFAULT_RATES = {
 }
 MIN_PER_TYPE = 2  # garantiza que cada tipo aparezca aunque la escala sea chica (para medir recall)
 
+# Ambiguous cases (E2-S8): the data alone does not say which authorization a presentment belongs to, or the
+# difference sits on the edge of the FX tolerance. The truth keeps the real answer in `detail`.
+AMBIGUOUS_TYPES = [
+    "ambiguous_twin_purchase",  # two identical purchases (card, merchant, amount, day), presented without reference
+    "ambiguous_partial_presentments",  # one authorization, two partial presentments that add up to it
+    "ambiguous_multi_candidate",  # a presentment without reference that fits two authorizations
+    "fx_tolerance_edge",  # the network's own FX rate leaves the difference at the tolerance (+1) or just past it (+2)
+    "late_out_of_window",  # a presentment without reference that arrives after the heuristic matching window
+]
+AMBIGUOUS_RATES = {
+    "ambiguous_twin_purchase": 0.002,
+    "ambiguous_partial_presentments": 0.002,
+    "ambiguous_multi_candidate": 0.002,
+    "fx_tolerance_edge": 0.01,
+    "late_out_of_window": 0.002,
+}
+FX_EDGE_TOLERANCE_MINOR = 1  # the conciliator's FX tolerance (policy); the edge cases land at +1 and +2
+MATCH_WINDOW_DAYS = 10  # the conciliator's heuristic window; late_out_of_window lands at 11-12 days
+
 
 @dataclass
 class SynthConfig:
@@ -89,7 +108,7 @@ class SynthConfig:
     users: int = 2000
     scenario: str = "base"
     auths_per_user_day: float = 0.6
-    rates: dict = field(default_factory=lambda: dict(DEFAULT_RATES))
+    rates: dict = field(default_factory=lambda: {**DEFAULT_RATES, **AMBIGUOUS_RATES})
     drift_from_day: int = 2  # desde qué día un productor de ops_events publica el contrato v2 (incompatible)
     wallet_v2_from_day: int = 3  # desde qué día auth_request trae v2 compatible (campo opcional wallet_type)
 
@@ -139,7 +158,14 @@ class Generator:
         return self.fx[(day, ccy)]
 
     def _truth(
-        self, typ: str, entity_type: str, entity_id: str, day: str, amount_minor: int = 0, currency: str = ""
+        self,
+        typ: str,
+        entity_type: str,
+        entity_id: str,
+        day: str,
+        amount_minor: int = 0,
+        currency: str = "",
+        detail: dict | None = None,
     ) -> None:
         self.truth.append(
             {
@@ -150,6 +176,7 @@ class Generator:
                 "day": day,
                 "amount_minor": int(amount_minor),
                 "currency": currency,
+                "detail": json.dumps(detail, sort_keys=True) if detail else "",
             }
         )
 
@@ -283,6 +310,80 @@ class Generator:
                 n = self._poisson(rng, cfg.auths_per_user_day)
                 for _ in range(n):
                     self.auths.append(self._one_auth(rng, day, di, card, u, available))
+        self.counts["auths"] = len(self.auths)
+
+    # ------------------------------------------------------------------ E2-S8 ambiguous authorizations
+    def _clone_auth(self, rng, a: dict, txn_minor: int, minutes: int) -> dict:
+        """A second, real authorization on the same card and merchant (its own events and approval code)."""
+        evs = {e["event_type"]: e for e in self.events if e.get("auth_id") == a["auth_id"]}
+        bill, fx = convert_minor(
+            txn_minor,
+            a["txn_ccy"],
+            a["bill_ccy"],
+            self.rate(a["day"], a["txn_ccy"]),
+            self.rate(a["day"], a["bill_ccy"]),
+        )
+        ts = a["ts"] + timedelta(minutes=minutes)
+        if ts.date().isoformat() != a["day"]:
+            ts = a["ts"] - timedelta(minutes=minutes)
+        auth_id, approval = _uuid(rng), _ref(rng)
+        req = dict(evs["auth_request"])
+        req.update(
+            event_id=_uuid(rng),
+            event_ts=ts.isoformat(),
+            auth_id=auth_id,
+            txn_amount_minor=txn_minor,
+            billing_amount_minor=bill,
+            fx_rate=fx,
+            installments=1,
+        )
+        resp = dict(evs["auth_response"])
+        resp.update(
+            event_id=_uuid(rng),
+            event_ts=(ts + timedelta(milliseconds=rng.randint(80, 900))).isoformat(),
+            auth_id=auth_id,
+            approval_code=approval,
+        )
+        self.events += [req, resp]
+        b = dict(a)
+        b.update(
+            auth_id=auth_id, ts=ts, txn_minor=txn_minor, bill_minor=bill, fx_rate=fx, approval_code=approval
+        )
+        return b
+
+    def ambiguous_auths(self) -> None:
+        """Adds the second authorization of the twin and multi-candidate cases, and tags the bases (E2-S8)."""
+        rng = self.rng("ambiguous-auths")
+        last = _d(self.cfg.start, self.cfg.horizon - 1)
+        base = [
+            a
+            for a in self.auths
+            if a["approved"] and not a["reversed"] and not a["incremental_txn"] and a["ts"].hour < 22
+        ]
+        used: set[str] = set()
+
+        def pick(typ, items):
+            items = [a for a in items if a["auth_id"] not in used]
+            chosen = [items[i] for i in sorted(self._select(self.rng(f"sel-{typ}"), items, typ))]
+            used.update(a["auth_id"] for a in chosen)
+            return chosen
+
+        for a in pick("ambiguous_twin_purchase", base):
+            twin = self._clone_auth(rng, a, a["txn_minor"], rng.randint(3, 90))
+            a["_ambig"] = twin["_ambig"] = ("twin", a["auth_id"])
+            self.auths.append(twin)
+        tip_base = [a for a in base if a["merchant"]["mcc"] in TIP_MCCS]
+        for a in pick("ambiguous_multi_candidate", tip_base):
+            # the other authorization is a bit smaller: the presented amount fits it as a tip (2-8%)
+            other = self._clone_auth(rng, a, max(1, int(a["txn_minor"] / (1 + rng.uniform(0.02, 0.08)))), 45)
+            a["_ambig"] = ("multi", a["auth_id"], other["auth_id"])
+            other["_ambig"] = ("multi_unpresented", a["auth_id"])
+            self.auths.append(other)
+        for a in pick("ambiguous_partial_presentments", [a for a in base if a["txn_minor"] >= 10]):
+            a["_ambig"] = ("partial", a["auth_id"])
+        late_ok = [a for a in base if _d(a["day"], MATCH_WINDOW_DAYS + 2) <= last]
+        for a in pick("late_out_of_window", late_ok):
+            a["_ambig"] = ("late_out", a["auth_id"])
         self.counts["auths"] = len(self.auths)
 
     @staticmethod
@@ -441,7 +542,7 @@ class Generator:
     def network(self) -> None:
         rng = self.rng("network")
         cfg = self.cfg
-        presentable = [a for a in self.auths if a["approved"] and not a["reversed"]]
+        presentable = [a for a in self.auths if a["approved"] and not a["reversed"] and "_ambig" not in a]
         sel = {
             t: self._select(self.rng(f"sel-{t}"), presentable, t)
             for t in ("missing_presentment", "late_presentment")
@@ -535,6 +636,8 @@ class Generator:
                 p["billing_currency"],
             )
 
+        self._fx_edges()
+
         # duplicadas: la red presenta dos veces lo mismo
         dup_cands = [p for p in self.presentments if not p.get("_anomaly") and not p["_late"]]
         dups = []
@@ -597,9 +700,142 @@ class Generator:
                 prog.billing_currency,
             )
 
+        self._ambiguous_presentments()
         self.presentments.sort(key=lambda p: (p["presentment_date"], p["presentment_id"]))
         self.counts["presentments"] = len(self.presentments)
         self._settlement(rng)
+
+    def _fx_edges(self) -> None:
+        """The network bills with its own FX rate: the difference to the presentment-day rate is +1 or +2 minor units."""
+        rng = self.rng("fx-edge")
+        cands = [
+            p
+            for p in self.presentments
+            if p["txn_currency"] != p["billing_currency"]
+            and not p.get("_anomaly")
+            and not p["_late"]
+            and not p["_auth"]["incremental_txn"]
+        ]
+        for n, j in enumerate(
+            sorted(self._select(self.rng("sel-fx_tolerance_edge"), cands, "fx_tolerance_edge"))
+        ):
+            p, a = cands[j], cands[j]["_auth"]
+            expected, _ = convert_minor(
+                p["txn_amount_minor"],
+                a["txn_ccy"],
+                a["bill_ccy"],
+                self.rate(p["presentment_date"], a["txn_ccy"]),
+                self.rate(p["presentment_date"], a["bill_ccy"]),
+            )
+            side = "inside" if n % 2 == 0 else "outside"
+            delta = (
+                FX_EDGE_TOLERANCE_MINOR if side == "inside" else FX_EDGE_TOLERANCE_MINOR + 1
+            ) * rng.choice([1, -1])
+            new = expected + delta
+            if new == p["billing_amount_minor"]:  # the day's rate already moved it by delta: go the other way
+                delta, new = -delta, expected - delta
+            diff = new - p["billing_amount_minor"]
+            p["billing_amount_minor"] = new
+            p["interchange_fee_minor"] = self._fee(new)
+            p["_anomaly"] = "fx_tolerance_edge"
+            self._truth(
+                "fx_tolerance_edge",
+                "presentment",
+                p["presentment_id"],
+                p["presentment_date"],
+                diff,
+                p["billing_currency"],
+                {"side": side, "minor_units_from_presentment_day_rate": delta, "cause": "fx"},
+            )
+
+    def _ambiguous_presentments(self) -> None:
+        """Presentments of the ambiguous authorizations tagged by ambiguous_auths (E2-S8)."""
+        rng = self.rng("ambiguous-network")
+        groups: dict[tuple, list] = {}
+        for a in self.auths:
+            if "_ambig" in a:
+                groups.setdefault(a["_ambig"][:2], []).append(a)
+        for key, auths in sorted(groups.items(), key=lambda kv: kv[0]):
+            kind = key[0]
+            if kind == "twin":
+                pday = _d(auths[0]["day"], 1)
+                ids = [a["auth_id"] for a in auths]
+                for a in auths:
+                    p = self._presentment(rng, a, pday, a["txn_minor"], a["bill_minor"])
+                    p["auth_ref"], p["_anomaly"] = "", "ambiguous_twin_purchase"
+                    self.presentments.append(p)
+                    self._truth(
+                        "ambiguous_twin_purchase",
+                        "presentment",
+                        p["presentment_id"],
+                        pday,
+                        p["billing_amount_minor"],
+                        p["billing_currency"],
+                        {"auth_ids": ids, "true_auth_id": a["auth_id"]},
+                    )
+            elif kind == "multi":
+                (a,) = auths
+                other = a["_ambig"][2]
+                pday = _d(a["day"], rng.choice([0, 1, 2]))
+                p = self._presentment(rng, a, pday, a["txn_minor"], a["bill_minor"])
+                p["auth_ref"], p["_anomaly"] = "", "ambiguous_multi_candidate"
+                self.presentments.append(p)
+                self._truth(
+                    "ambiguous_multi_candidate",
+                    "presentment",
+                    p["presentment_id"],
+                    pday,
+                    p["billing_amount_minor"],
+                    p["billing_currency"],
+                    {
+                        "auth_ids": [a["auth_id"], other],
+                        "true_auth_id": a["auth_id"],
+                        "never_presented": other,
+                    },
+                )
+            elif kind == "partial":
+                (a,) = auths
+                pday = _d(a["day"], 1)
+                share = rng.uniform(0.3, 0.7)
+                t1 = max(1, int(a["txn_minor"] * share))
+                b1 = max(1, int(a["bill_minor"] * share))
+                if 2 * t1 == a["txn_minor"]:  # two equal halves would look like a duplicate, not a partial
+                    t1 += 1
+                parts = [(t1, b1), (a["txn_minor"] - t1, a["bill_minor"] - b1)]
+                ps = [self._presentment(rng, a, pday, t, b) for t, b in parts]
+                for p in ps:
+                    p["auth_ref"], p["_anomaly"] = a["approval_code"], "ambiguous_partial_presentments"
+                    self.presentments.append(p)
+                for p in ps:
+                    self._truth(
+                        "ambiguous_partial_presentments",
+                        "presentment",
+                        p["presentment_id"],
+                        pday,
+                        p["billing_amount_minor"],
+                        p["billing_currency"],
+                        {
+                            "auth_ids": [a["auth_id"]],
+                            "true_auth_id": a["auth_id"],
+                            "presentment_ids": [x["presentment_id"] for x in ps],
+                        },
+                    )
+            elif kind == "late_out":
+                (a,) = auths
+                lag = rng.randint(MATCH_WINDOW_DAYS + 1, MATCH_WINDOW_DAYS + 2)
+                pday = _d(a["day"], lag)
+                p = self._presentment(rng, a, pday, a["txn_minor"], a["bill_minor"])
+                p["auth_ref"], p["_anomaly"] = "", "late_out_of_window"
+                self.presentments.append(p)
+                self._truth(
+                    "late_out_of_window",
+                    "presentment",
+                    p["presentment_id"],
+                    pday,
+                    p["billing_amount_minor"],
+                    p["billing_currency"],
+                    {"auth_ids": [a["auth_id"]], "true_auth_id": a["auth_id"], "lag_days": lag},
+                )
 
     @staticmethod
     def _fee(bill_minor: int) -> int:
@@ -919,9 +1155,21 @@ class Generator:
                 ("day", pa.string()),
                 ("amount_minor", pa.int64()),
                 ("currency", pa.string()),
+                ("detail", pa.string()),
             ]
         )
         pq.write_table(pa.Table.from_pylist(self.truth, schema=schema), tdir / "anomalies.parquet")
+        # which authorization each presentment really belongs to (None: orphan). Only the verifier reads it.
+        links = [
+            {"presentment_id": p["presentment_id"], "auth_id": p["_auth"]["auth_id"]}
+            for p in sorted(self.presentments, key=lambda p: p["presentment_id"])
+        ]
+        pq.write_table(
+            pa.Table.from_pylist(
+                links, schema=pa.schema([("presentment_id", pa.string()), ("auth_id", pa.string())])
+            ),
+            tdir / "presentment_links.parquet",
+        )
         self.counts["truth_anomalies"] = len(self.truth)
         self.counts["events"] = len(self.events)
         return dict(self.counts)
@@ -939,6 +1187,7 @@ class Generator:
     def run(self, lake: Path) -> dict:
         self.entities()
         self.authorizations()
+        self.ambiguous_auths()
         self.credit()
         self.network()
         self.event_anomalies()
