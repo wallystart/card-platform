@@ -1,8 +1,8 @@
-"""Ingesta landing → bronze (E3-S3).
+"""Ingest landing → bronze (E3-S3).
 
-Por fecha de negocio: valida contra contrato, tokeniza PAN, agrega metadata, deduplica por event_id (incluso entre
-regiones) y escribe Parquet particionado. Lo inválido va a lake/_dlq/ con el motivo. Re-ingestar un día reescribe
-su partición (idempotente). Una marca de agua por fuente registra hasta qué día se ingirió.
+Per business day: validates against the contract, tokenizes the PAN, adds metadata, deduplicates by event_id (also
+across regions) and writes partitioned Parquet. Invalid records go to lake/_dlq/ with the reason. Ingesting a day
+again rewrites its partition (idempotent). A watermark per source records up to which day it was ingested.
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ FILE_INTS = {
 
 
 def _write(table_dir: Path, rows: list[dict], schema: pa.Schema) -> int:
-    """Borrar-y-reescribir la partición: idempotente por construcción."""
+    """Delete and rewrite the partition: idempotent by construction."""
     if table_dir.exists():
         shutil.rmtree(table_dir)
     table_dir.mkdir(parents=True, exist_ok=True)
@@ -80,7 +80,7 @@ class Ingestor:
     # ---------------------------------------------------------------- eventos internos
     def events(self, day: str) -> dict:
         src_dir = self.paths.landing / "internal" / "events" / f"date={day}"
-        # events.jsonl (autorizador) + console.jsonl / api.jsonl (acciones de operaciones que vuelven al pipeline)
+        # events.jsonl (authorizer) + console.jsonl / api.jsonl (operations actions that come back to the pipeline)
         files = sorted(src_dir.glob("region=*/*.jsonl")) if src_dir.exists() else []
         accepted: dict[str, list] = defaultdict(list)
         dlq, dupes, alerts = [], [], defaultdict(lambda: {"count": 0, "fields": set()})
@@ -105,7 +105,7 @@ class Ingestor:
                     }
                 )
                 continue
-            seen[eid] = region  # dedupe antes de validar: un duplicado inválido no entra dos veces a la DLQ
+            seen[eid] = region  # dedupe before validating: an invalid duplicate does not enter the DLQ twice
             contract = C.contract_for(rec.get("event_type", ""))
             version = rec.get("schema_version", "v1")
             info = C.version_info("events", contract, version)
@@ -180,7 +180,7 @@ class Ingestor:
         return counts
 
     def _prior_event_ids(self, day: str) -> set[str]:
-        """event_id ya ingeridos en OTRAS particiones (dedupe entre días)."""
+        """event_ids already ingested in OTHER partitions (dedupe across days)."""
         base = self.paths.bronze / "events"
         files = [p for p in base.glob("*/date=*/data.parquet") if p.parent.name != f"date={day}"]
         if not files:
@@ -210,7 +210,7 @@ class Ingestor:
         elif p.exists():
             p.unlink()
 
-    # ---------------------------------------------------------------- archivos de red y usdc
+    # ---------------------------------------------------------------- network and usdc files
     def _read_csv(self, path: Path, contract: str, vault: TokenVault | None, day: str) -> tuple[list, list]:
         ok, bad = [], []
         if not path.exists():
@@ -225,7 +225,7 @@ class Ingestor:
             errs = C.errors("files", contract, "v1", rec)
             if "pan" in rec:
                 if errs:
-                    rec["pan"] = mask_pan(rec["pan"] or "")  # nunca un PAN en la DLQ
+                    rec["pan"] = mask_pan(rec["pan"] or "")  # never a PAN in the DLQ
                 else:
                     rec.update(vault.tokenize(rec.pop("pan"), rec.get("card_id")))
             if errs:
@@ -303,7 +303,7 @@ class Ingestor:
         _dlq(self.paths, day, "usdc", bad)
         return counts
 
-    # ---------------------------------------------------------------- snapshots de entidades y referencia
+    # ---------------------------------------------------------------- entity and reference snapshots
     def snapshots(self) -> dict:
         counts = {}
         ent = self.paths.landing / "internal" / "entities"

@@ -1,5 +1,5 @@
-"""Tablero de negocio (E11-S3): KPIs por programa con SQL y confianza, AR nominal vs real, conciliación diaria e
-impacto de escenarios (cepo on/off, devaluación, inflación). Valores SINTÉTICOS."""
+"""Business dashboard (E11-S3): KPIs per program with SQL and confidence, AR nominal vs real, daily reconciliation and
+scenario impact (FX controls on/off, devaluation, inflation). SYNTHETIC values."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Contratos versionados: validación JSON Schema, registro y esquema Arrow derivado del contrato."""
+"""Versioned contracts: JSON Schema validation, registry and an Arrow schema derived from the contract."""
 
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ def _arrow_type(prop: dict) -> pa.DataType:
 
 
 def arrow_schema(kind: str, name: str, versions: list[str] | None = None, drop=(), extra=()) -> pa.Schema:
-    """Unión de campos de las versiones aceptadas (los opcionales nuevos quedan nulos en filas viejas)."""
+    """Union of the fields of the accepted versions (new optional fields are null in old rows)."""
     versions = versions or [v for v, i in registry()[kind][name]["versions"].items() if i["accepted"]]
     fields: dict[str, pa.DataType] = {}
     for v in versions:

@@ -1,8 +1,8 @@
-"""Resolvedor: playbook de cliente ∩ playbook de mercado → ProgramConfig propuesto + conflictos.
+"""Resolver: client playbook ∩ market playbook → proposed ProgramConfig + conflicts.
 
-Regla de negocio: el resolvedor PROPONE una configuración remediada (siempre válida contra las reglas del mercado);
-los conflictos `block` quedan pendientes de aprobación humana (status=blocked). Nunca se auto-aprueban.
-Las fórmulas de métricas de costo son SINTÉTICAS (factor impositivo inventado por mercado).
+Business rule: the resolver PROPOSES a remediated configuration (always valid against the market rules);
+`block` conflicts wait for a human decision (status=blocked). They are never approved automatically.
+The cost metric formulas are SYNTHETIC (a made-up tax factor per market).
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from cardplat.playbooks.models import PLAYBOOKS, ClientPlaybook, MarketPlaybook
 
 Severity = Literal["block", "warn"]
 
-# Factor impositivo y puntos fijos SINTÉTICOS por métrica local de costo.
+# SYNTHETIC tax factor and fixed points per local cost metric.
 METRIC_ADJ = {"CFT": (1.21, 0.0), "CAT": (1.16, 0.0), "CET": (1.0, 3.38), "EA": (1.0, 0.0), "APR": (1.0, 0.0)}
 HIGH_INFLATION_MONTHLY_PCT = 2.0
 
@@ -37,13 +37,13 @@ def disclosed_rate_pct(apr_pct: float, metric: str) -> float:
 
 
 def max_apr_for_cap(cap_pct: float, metric: str) -> float:
-    """APR máximo cuyo costo divulgado no supera el tope (búsqueda binaria; monótona)."""
+    """Highest APR whose disclosed cost stays within the cap (binary search; monotonic)."""
     lo, hi = 0.0, 500.0
     for _ in range(80):
         mid = (lo + hi) / 2
         if (
             disclosed_rate_pct(mid, metric) <= cap_pct - 1e-4
-        ):  # margen: el valor se publica redondeado a 4 dec
+        ):  # margin: the value is published rounded to 4 decimals
             lo = mid
         else:
             hi = mid
@@ -62,7 +62,7 @@ class ProgramConfig(BaseModel):
     program_id: str
     client: str
     country: str
-    market: str  # mercado cuyas reglas aplican (GLOBAL si no hay emisión local)
+    market: str  # market whose rules apply (GLOBAL without local issuing)
     product: str
     billing_currency: str
     settlement_rail: Literal["local_fiat", "usd", "usdc"]
@@ -118,7 +118,7 @@ def resolve(
 
     billing_ccy = rules.currency
     fx = rules.fx_regime
-    # 1) Pricing en moneda extranjera en mercado con control cambiario
+    # 1) Pricing in a foreign currency in a market with FX controls
     if client.pricing_currency != rules.currency and fx.type == "controlled":
         conflicts.append(
             Conflict(
@@ -131,7 +131,7 @@ def resolve(
             )
         )
 
-    # 2) Métrica de costo
+    # 2) Cost metric
     metric = rules.cost_disclosure_metric
     apr = client.apr_pct
     if metric != client.pricing_model:
@@ -145,9 +145,9 @@ def resolve(
             )
         )
 
-    # 3) Tope de tasa
+    # 3) Rate cap
     cap = rules.max_rate_cap_pct
-    if cap is not None and round(disclosed_rate_pct(apr, metric), 4) > cap:  # se compara lo que se publica
+    if cap is not None and round(disclosed_rate_pct(apr, metric), 4) > cap:  # compare what is published
         new_apr = max_apr_for_cap(cap, metric)
         conflicts.append(
             Conflict(
@@ -189,7 +189,7 @@ def resolve(
         )
         kyc = rules.kyc_level_required
 
-    # 6) Línea de crédito en moneda local y erosión por inflación
+    # 6) Credit line in local currency and inflation erosion
     line_ccy = client.credit_policy.initial_line.currency
     line_minor = client.credit_policy.initial_line.amount_minor
     if line_ccy != billing_ccy:

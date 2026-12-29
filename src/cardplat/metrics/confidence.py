@@ -1,5 +1,5 @@
-"""Confianza calculada de cada métrica (E4-S4): % de filas que pasaron tests de calidad en sus tablas fuente ×
-% de transacciones conciliadas del período. No se inventa: sale de run_results de dbt y de la conciliación."""
+"""Computed confidence of each metric (E4-S4): % of rows that passed the quality tests in its source tables ×
+% of reconciled transactions in the period. Not made up: it comes from the dbt run_results and the reconciliation."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def load_dictionary() -> list[dict]:
 
 
 def _test_failures(paths: Paths) -> dict[str, list[int]]:
-    """modelo → lista de filas fallidas por test (de los run_results guardados por capa)."""
+    """model → list of failed rows per test (from the run_results saved per layer)."""
     man_p = paths.state / "dbt_target" / "manifest.json"
     if not man_p.exists():
         return {}

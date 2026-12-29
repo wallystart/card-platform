@@ -1,4 +1,4 @@
-"""Esquemas de playbooks. TODOS los valores de mercado son SINTÉTICOS: no representan la regulación real."""
+"""Playbook schemas. ALL market values are SYNTHETIC: they do not represent real regulation."""
 
 from __future__ import annotations
 

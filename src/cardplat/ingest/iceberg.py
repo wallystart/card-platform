@@ -1,5 +1,5 @@
-"""E3-S4 (opcional): bronze/silver también como tablas Apache Iceberg (pyiceberg + catálogo SQL sobre SQLite).
-Un snapshot por día de negocio → time travel: "¿qué sabía el lake al cierre del día X?"."""
+"""E3-S4 (optional): bronze/silver also as Apache Iceberg tables (pyiceberg + SQL catalog on SQLite).
+One snapshot per business day → time travel: "what did the lake know at the close of day X?"."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def _strip_meta(tbl: pa.Table) -> pa.Table:
 
 
 def publish_bronze_presentments(paths: Paths, days: list[str]) -> list[dict]:
-    """Agrega cada día de bronze.presentments como un snapshot (append) de la tabla Iceberg."""
+    """Adds each day of bronze.presentments as a snapshot (append) of the Iceberg table."""
     cat = catalog(paths)
     ident = f"{NS}.bronze_presentments"
     if cat.table_exists(ident):
