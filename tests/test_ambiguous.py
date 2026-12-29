@@ -169,3 +169,22 @@ def test_e9_s5_ac3_ambigua_diaria_por_candidatos(pipeline_home, tmp_path):
     rows[i]["evidence"] = json.dumps(ev)
     pq.write_table(tbl.from_pylist(rows, schema=tbl.schema), p)
     assert amb()["precision"] < 1.0
+
+
+def test_e9_s5_ac4_match_equivocado_da_fail(pipeline_home, tmp_path):
+    dst = tmp_path / "h"
+    shutil.copytree(
+        pipeline_home.home, dst, ignore=shutil.ignore_patterns("*.duckdb", "dbt_target", "dbt_logs")
+    )
+    home = get_paths(dst)
+    assert score(home)["pass"]
+    p = home.lake / "recon/recon_matches.parquet"
+    tbl = pq.read_table(p)
+    rows = tbl.to_pylist()
+    i = next(i for i, r in enumerate(rows) if r["outcome"] == "exact")
+    j = next(j for j, r in enumerate(rows) if r["outcome"] == "exact" and r["auth_id"] != rows[i]["auth_id"])
+    rows[i]["auth_id"] = rows[j]["auth_id"]
+    pq.write_table(tbl.from_pylist(rows, schema=tbl.schema), p)
+    s = score(home)
+    assert not s["pass"] and all(r["pass"] is not False for r in s["by_type"])
+    assert K.v5_quality(home).status == "FAIL"

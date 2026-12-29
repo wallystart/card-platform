@@ -1,4 +1,4 @@
-# card-platform-agents
+# card-platform
 
 Plataforma de datos de un emisor y procesador de tarjetas, operada por un equipo de agentes con roles y cerrada por un
 verificador independiente. Es un proyecto de práctica end-to-end: todos los datos, clientes y parámetros de mercado

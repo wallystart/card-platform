@@ -26,10 +26,18 @@ NORMAL_MAX_LAG = 3
 USDC_CONFIRMATION_TOLERANCE_DAYS = 2
 TIP_TOLERANCE = {"5814": 0.20, "5812": 0.25, "4121": 0.20}  # maximum tip % per MCC (policy)
 HEURISTIC_WINDOW_DAYS = 10
-# MCCs whose authorization can grow after the purchase (incremental authorization). The synthetic data has rides
-# (4121); hotels (7011) and car rentals (7512) work the same way, but the generator has no such merchants.
-INCREMENT_MCCS = {"4121"}
-INCREMENT_WAIT_DAYS = 1  # an increment arrives at most the next day (a ride that crosses midnight)
+# Days to wait for an incremental authorization, per MCC (E5-S7). Configurable in config/increment_windows.yaml.
+INCREMENT_WINDOWS_FILE = Path(__file__).resolve().parents[3] / "config" / "increment_windows.yaml"
+
+
+def load_increment_windows(path: Path = INCREMENT_WINDOWS_FILE) -> dict[str, int]:
+    import yaml
+
+    if not path.exists():
+        return {}
+    return {str(mcc): int(days) for mcc, days in (yaml.safe_load(path.read_text()) or {}).items()}
+
+
 FX_TOLERANCE_MINOR = 1
 
 ACTIONS = {
@@ -114,8 +122,11 @@ class ReconResult:
 
 
 class Reconciler:
-    def __init__(self, paths: Paths, as_of: str | None = None):
+    def __init__(
+        self, paths: Paths, as_of: str | None = None, increment_windows: dict[str, int] | None = None
+    ):
         self.paths = paths
+        self.increment_windows = load_increment_windows() if increment_windows is None else increment_windows
         s = paths.silver
         q = lambda sql: duckdb.sql(sql).fetchall()  # noqa: E731
         cols = lambda sql: [d[0] for d in duckdb.sql(sql).description]  # noqa: E731
@@ -472,12 +483,9 @@ class Reconciler:
             )
         if dtx == 0 and dbill == 0:
             return "exact"
-        if (
-            dtx > 0
-            and a["mcc"] in INCREMENT_MCCS
-            and not a.get("incremental_txn_minor")
-            and _d(self.as_of) < _d(a["auth_date"]) + timedelta(days=INCREMENT_WAIT_DAYS)
-        ):
+        wait = self.increment_windows.get(str(a["mcc"]), 0)
+        until = _d(a["auth_date"]) + timedelta(days=wait)
+        if dtx > 0 and wait and not a.get("incremental_txn_minor") and _d(self.as_of) < until:
             # the difference can be an increment that has not arrived yet: wait, do not call it a tip (E5-S7)
             self.add_exc(
                 "LATE_INCREMENT",
@@ -489,9 +497,8 @@ class Reconciler:
                 status="pending",
                 evidence={
                     **ev,
-                    "espera_incremento_hasta": (
-                        _d(a["auth_date"]) + timedelta(days=INCREMENT_WAIT_DAYS)
-                    ).isoformat(),
+                    "espera_incremento_hasta": until.isoformat(),
+                    "ventana_dias_mcc": wait,
                 },
                 **refs,
             )

@@ -7,7 +7,7 @@ Las historias marcadas **(G)** corren en Gilbert. Las marcadas **(opc)** son opc
 Estructura objetivo del repo:
 
 ```
-card-platform-agents/
+card-platform/
   CLAUDE.md  BACKLOG.md  Makefile  pyproject.toml
   docs/        CONTEXTO.md DECISIONES.md ESTADO.md BLOQUEOS.md GILBERT.md DEMO.md
   specs/       TEMPLATE.md + una spec por historia

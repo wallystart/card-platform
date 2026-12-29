@@ -423,8 +423,9 @@ def v5_quality(paths: Paths) -> Check:
     s = score(paths)
     c.evidence.update(s)
     if not s["pass"]:
-        bad = [r["type"] for r in s["by_type"] if not r["pass"]]
-        return c.fail(f"tipos bajo umbral: {bad}")
+        bad = [r["type"] for r in s["by_type"] if r["pass"] is False]
+        wrong = (s.get("links") or {}).get("matches_equivocados", 0)
+        return c.fail(f"tipos bajo umbral: {bad}; emparejamientos equivocados: {wrong}")
     gated = [r for r in s["by_type"] if r["gated"]]
     minp = min(r["precision"] for r in gated)
     minr = min(r["recall"] for r in gated)

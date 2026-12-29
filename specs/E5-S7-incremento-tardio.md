@@ -8,8 +8,9 @@ incluye el incremento. Llamar propina a esa diferencia es una falsa alarma; espe
 - El generador deja que el incremento caiga al día siguiente y registra el caso en la verdad
   (`incremental_after_midnight`).
 - El conciliador respeta el corte también para los incrementos: un incremento posterior al corte no existe todavía.
-- Si la presentación de un MCC con incrementos (`INCREMENT_MCCS`: 4121) supera la autorización y no llegó ningún
-  incremento dentro de `INCREMENT_WAIT_DAYS` (1 día), el conciliador marca `LATE_INCREMENT` pendiente, sin propuesta.
+- La ventana de espera es por MCC, en `config/increment_windows.yaml`: 4121 espera 1 día; un MCC que no está no espera.
+- Si la presentación de un MCC con ventana supera la autorización y no llegó ningún incremento dentro de la ventana, el
+  conciliador marca `LATE_INCREMENT` pendiente, sin propuesta.
 - Cuando el incremento llega, la excepción queda resuelta (`RESOLVED_LATE_ARRIVAL`). Si no llega dentro de la ventana,
   el conciliador clasifica la diferencia como siempre (propina o sin explicar).
 
@@ -22,6 +23,9 @@ incluye el incremento. Llamar propina a esa diferencia es una falsa alarma; espe
   excepción de monto (`AMOUNT_MISMATCH_TIP` o `AMOUNT_MISMATCH_UNEXPLAINED`) y no `LATE_INCREMENT`.
 - **AC-4** Dada la generación con semilla 42, cuando leo la verdad, entonces el caso está como
   `incremental_after_midnight`, con el incremento al día siguiente de la presentación.
+
+- **AC-5** Dada la configuración, cuando la cargo, entonces 4121 espera 1 día; con una ventana de 0 días para 4121, el
+  caso del 2026-12-03 con corte 2026-12-03 es una excepción de monto y no `LATE_INCREMENT`.
 
 ## Fuera de alcance
 - Varios incrementos por autorización con fechas distintas (el generador produce uno).

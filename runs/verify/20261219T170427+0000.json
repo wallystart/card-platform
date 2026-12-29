@@ -11,7 +11,7 @@
         "objetos_escaneados": 2452,
         "hallazgos": [
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/state/dbt_target/run_results.json",
+            "donde": "state/dbt_target/run_results.json",
             "pan": 3,
             "email": 0,
             "documento": 0

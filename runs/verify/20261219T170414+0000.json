@@ -34,79 +34,79 @@
         "objetos_escaneados": 2448,
         "hallazgos": [
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/silver/transactions.parquet:auth_id",
+            "donde": "lake/silver/transactions.parquet:auth_id",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/recon/recon_transactions.parquet:auth_id",
+            "donde": "lake/recon/recon_transactions.parquet:auth_id",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/recon/recon_matches.parquet:auth_id",
+            "donde": "lake/recon/recon_matches.parquet:auth_id",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/landing/internal/events/date=2026-12-07/region=us-west-2/events.jsonl",
+            "donde": "lake/landing/internal/events/date=2026-12-07/region=us-west-2/events.jsonl",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/landing/internal/events/date=2026-12-01/region=us-west-2/events.jsonl",
+            "donde": "lake/landing/internal/events/date=2026-12-01/region=us-west-2/events.jsonl",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/landing/internal/events/date=2026-12-06/region=us-west-2/events.jsonl",
+            "donde": "lake/landing/internal/events/date=2026-12-06/region=us-west-2/events.jsonl",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/landing/internal/events/date=2026-12-05/region=us-east-1/events.jsonl",
+            "donde": "lake/landing/internal/events/date=2026-12-05/region=us-east-1/events.jsonl",
             "pan": 2,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_response/date=2026-12-06/data.parquet:event_id",
+            "donde": "lake/bronze/events/auth_response/date=2026-12-06/data.parquet:event_id",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_response/date=2026-12-05/data.parquet:auth_id",
+            "donde": "lake/bronze/events/auth_response/date=2026-12-05/data.parquet:auth_id",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_request/date=2026-12-07/data.parquet:event_id",
+            "donde": "lake/bronze/events/auth_request/date=2026-12-07/data.parquet:event_id",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_request/date=2026-12-01/data.parquet:event_id",
+            "donde": "lake/bronze/events/auth_request/date=2026-12-01/data.parquet:event_id",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/lake/bronze/events/auth_request/date=2026-12-05/data.parquet:auth_id",
+            "donde": "lake/bronze/events/auth_request/date=2026-12-05/data.parquet:auth_id",
             "pan": 1,
             "email": 0,
             "documento": 0
           },
           {
-            "donde": "/Users/julian/Documents/projects/card-platform-agents/state/dbt_target/run_results.json",
+            "donde": "state/dbt_target/run_results.json",
             "pan": 3,
             "email": 0,
             "documento": 0

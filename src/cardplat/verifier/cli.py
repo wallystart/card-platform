@@ -7,7 +7,7 @@ import json
 import sys
 from datetime import UTC, datetime
 
-from cardplat.core.paths import get_paths
+from cardplat.core.paths import get_paths, relativize
 from cardplat.verifier import checks as K
 
 
@@ -79,10 +79,10 @@ def write_report(paths, rep: dict) -> tuple:
     d.mkdir(parents=True, exist_ok=True)
     stamp = rep["ts"].replace(":", "").replace("-", "")
     j, m = d / f"{stamp}.json", d / f"{stamp}.md"
-    j.write_text(json.dumps(rep, indent=2, ensure_ascii=False, default=str))
-    m.write_text(render_md(rep))
-    (d / "latest.md").write_text(render_md(rep))
-    (d / "latest.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False, default=str))
+    js = relativize(json.dumps(rep, indent=2, ensure_ascii=False, default=str), paths.home)
+    md = relativize(render_md(rep), paths.home)
+    for path, text in ((j, js), (m, md), (d / "latest.json", js), (d / "latest.md", md)):
+        path.write_text(text)
     return j, m
 
 
@@ -97,7 +97,7 @@ def main(argv=None) -> int:
     j, m = write_report(paths, rep)
     for c in rep["checks"]:
         print(f"{c['id']:3} {c['status']:4}  {c['name']}: {c['summary']}")
-    print(f"\nVEREDICTO: {rep['verdict']}  →  {m}")
+    print(f"\nVEREDICTO: {rep['verdict']}  →  {relativize(str(m), paths.home)}")
     return 0 if rep["verdict"] == "PASS" else 1
 
 

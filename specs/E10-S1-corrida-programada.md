@@ -12,8 +12,9 @@ Producción no depende de que alguien apriete un botón: el equipo de agentes co
 ## Criterios
 - **AC-1** Dada una marca de agua, cuando calculo el próximo día de negocio, entonces es el siguiente dentro del
   horizonte, el inicio si no hay marca, o `DONE` al final.
-- **AC-2** Dado Gilbert, cuando reviso el crontab y la carpeta del proyecto, entonces está la ejecución programada y el
-  ledger tiene días de negocio procesados. El test se saltea si Gilbert no está en la red.
+- **AC-2** Dado Gilbert, cuando reviso la programación, entonces está activa: una línea de cron sin comentar que corre
+  `scripts/gilbert_day.sh`, o el DAG `cardplat_daily` de Airflow despausado con el scheduler sano. Además, el ledger tiene
+  días de negocio procesados. El test se saltea si Gilbert no está en la red.
 
 ## Fuera de alcance
 - systemd timers y alertas por email.
