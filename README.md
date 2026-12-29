@@ -92,6 +92,18 @@ la nombran, una ejecución real con evidencia en `runs/` y pasa por el verificad
 [`BACKLOG.md`](BACKLOG.md) y [`CLAUDE.md`](CLAUDE.md); el contexto de dominio, en
 [`docs/CONTEXTO.md`](docs/CONTEXTO.md).
 
+Hay dos equipos de agentes, y conviene no confundirlos:
+
+- **Equipo de construcción**, en [`.claude/agents/`](.claude/agents/): 3 subagentes de Claude Code
+  (`forja-builder`, `lupa-tester` y `juez-verifier`) que construyeron el proyecto historia por historia. No forman
+  parte de la plataforma que corre.
+- **Equipo de operación**, en [`src/cardplat/agents/`](src/cardplat/agents/): los 8 agentes que operan la
+  plataforma todos los días (Atlas, Aduana, Forja, Lupa, Balanza, Mapa, Brújula y Juez). Cada uno tiene su Agent
+  Card en [`cards/`](src/cardplat/agents/cards/); son los que corren en Airflow y aparecen en el tablero.
+
+Algunos nombres se repiten porque los dos equipos escriben en el mismo ledger. Así el tablero muestra tanto el
+trabajo de construir el proyecto como el de operarlo.
+
 ## Límites
 
 - Datos y parámetros de mercado sintéticos: no reflejan regulación real.
